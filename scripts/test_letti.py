@@ -109,3 +109,90 @@ def test_sanitize_redacts_surnames_in_room_name():
     assert "Besana" not in rname
     assert rname == "Doppia F. & B."
 
+
+
+# ---------------------------------------------------------------------------
+# Card compatte (/letti): "Doppia (2)" + "Paolo+Diana+2" + niente date di default
+# ---------------------------------------------------------------------------
+
+def _occ(*names):
+    return [{"display_name": n, "nickname": "", "check_in": "2026-12-29", "check_out": "2026-12-30", "nights": 1} for n in names]
+
+
+def test_short_room_type_keeps_type_and_capacity_only():
+    assert letti.short_room_type("Doppia Letti Separati (2)", 2) == "Doppia (2)"
+    assert letti.short_room_type("Matrimoniale (2)", 2) == "Matrimoniale (2)"
+    assert letti.short_room_type("Tripla 2+1 (1 Matr + 1 Sing)", 4) == "Tripla (4)"
+    assert letti.short_room_type("1 Piazza e Mezzo (1-2)", 2) == "Piazza e Mezzo (2)"
+    assert letti.short_room_type("Appartamento", 4) == "Appartamento (4)"
+    assert letti.short_room_type("", 3) == "Camera (3)"
+
+
+def test_short_room_type_mixed_block_becomes_generic_camere():
+    assert letti.short_room_type("Singola / Matr / Tripla (Garusola)", 20) == "Camere (20)"
+    assert letti.short_room_type("Appartamento / Quadrupla (4)", 4) == "Appartamento (4)"  # sinonimi, non misto
+
+
+def test_compact_occupants_single_person_uses_first_name_only():
+    assert letti.compact_occupants(_occ("Francesco B.")) == "Francesco"
+
+
+def test_compact_occupants_two_friends_are_joined_with_plus():
+    assert letti.compact_occupants(_occ("Fabio M.", "Luca F.")) == "Fabio + Luca"
+    assert letti.compact_occupants(_occ("Luca F.", "Ludovico B.")) == "Luca + Ludovico"
+
+
+def test_compact_occupants_family_nucleus_collapses_to_head_plus_n():
+    # stesso cognome (iniziale) o senza cognome = nucleo famigliare
+    assert letti.compact_occupants(_occ("Riccardo C.", "Kate", "Ale", "Seby")) == "Riccardo+3"
+    assert letti.compact_occupants(_occ("Victoria A.", "Simon A.")) == "Victoria+1"
+    assert letti.compact_occupants(_occ("Nicola R.", "Familiare N.", "Familiare N.")) == "Nicola+2"
+
+
+def test_compact_occupants_partner_with_different_surname_is_named():
+    assert letti.compact_occupants(_occ("Paolo P.", "Diana L.", "Sofia P.", "Patricia P.")) == "Paolo+Diana+2"
+
+
+def test_compact_occupants_empty_room():
+    assert letti.compact_occupants([]) == ""
+
+
+def test_stay_label_is_empty_for_default_party_night():
+    assert letti.stay_label("2026-12-29", "2026-12-30") == ""
+
+
+def test_stay_label_shows_only_deviations_from_default():
+    assert letti.stay_label("2026-12-28", "2026-12-30") == "dal 28"
+    assert letti.stay_label("2026-12-28", "2026-12-29") == "28→29"
+    assert letti.stay_label("2026-12-29", "2026-12-31") == "fino al 31"
+
+
+def test_sanitize_rooms_exposes_compact_fields_for_public_cards():
+    rooms = [{
+        "StanzaID": "DOSSI-T2", "Struttura": "Ristorante Ai Dossi", "NomeStanza": "Tripla 2 • Famiglia Pizzorni",
+        "Tipologia": "Tripla 2+1 (1 Matr + 1 Sing)", "PostiMax": "4",
+        "Ospiti": "Paolo Pizzorni, Diana Lombardi, Sofia Pizzorni (dal 28), Patricia Pizzorni",
+        "Soprannomi": "", "PostiOccupati": "4", "CheckIn": "2026-12-29", "CheckOut": "2026-12-30", "Notti": "1",
+        "EmailContatto": "x@y.z", "Stato": "🟢 CONFERMATO", "Note": "",
+    }]
+    room = letti.sanitize_rooms_for_public(rooms)["rooms"][0]
+    assert room["short_type"] == "Tripla (4)"
+    assert room["compact_label"] == "Paolo+Diana+2"
+    assert [o["stay_label"] for o in room["occupants"]] == ["", "", "dal 28", ""]
+
+
+def test_stay_notes_room_level_when_everyone_deviates():
+    occ = _occ("Victoria A.", "Simon A.")
+    for o in occ:
+        o["check_in"] = "2026-12-28"
+    assert letti.stay_notes(occ) == ["dal 28"]
+
+
+def test_stay_notes_names_only_the_deviating_guests():
+    occ = _occ("Fabio M.", "Luca F.")
+    occ[0]["check_in"] = "2026-12-28"
+    assert letti.stay_notes(occ) == ["dal 28: Fabio"]
+
+
+def test_stay_notes_empty_for_default_nights():
+    assert letti.stay_notes(_occ("Dario V.", "Behidzhe N. M.")) == []

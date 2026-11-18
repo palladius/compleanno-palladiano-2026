@@ -114,6 +114,10 @@ const faqs = [
           <p class="dossi-lead" lang-en>
             The official venue hosting both the evening banquet and the overnight guest rooms.
           </p>
+          <p class="dossi-address">
+            📍 <a href={gmapsUrl} target="_blank" rel="noopener noreferrer">Via 8 Settembre 1944, 28 – 44011 Argenta (FE)</a>
+            &nbsp;·&nbsp; ☎️ <a href="tel:+390532856241">0532 856241</a>
+          </p>
         </div>
 
         <div class="ai-dossi-features">
@@ -385,8 +389,18 @@ const faqs = [
     color: var(--text-muted);
     font-size: 1.15rem;
     max-width: 650px;
-    margin: 0 auto 2.2rem;
+    margin: 0 auto 1rem;
     line-height: 1.5;
+  }
+
+  .dossi-address {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin: 0 auto 2.2rem;
+  }
+  .dossi-address a {
+    color: inherit;
+    text-decoration: underline dotted;
   }
 
   .ai-dossi-features {

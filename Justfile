@@ -56,8 +56,12 @@ letti-email:
 	uv run scripts/letti.py email
 
 test:
-	uv run --with pytest pytest scripts/test_crunch_csv.py scripts/test_invitati.py scripts/test_letti.py
+	uv run --with pytest pytest scripts/test_crunch_csv.py scripts/test_invitati.py scripts/test_letti.py scripts/test_cars.py scripts/test_pages.py
 	npx astro check
+
+# Test pagine incluso ping del sito live su GitHub Pages (richiede rete)
+test-live:
+	LIVE=1 PAGES_REBUILD=1 uv run --with pytest pytest scripts/test_pages.py -v
 
 # Avvia il server di sviluppo Astro in locale (http://localhost:4321/compleanno-palladiano-2026/invitati)
 dev:

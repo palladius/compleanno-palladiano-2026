@@ -41,6 +41,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Tripla 1 (2+1 Di Fronte) • Noi 4 C.",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
+      "short_type": "Tripla (4)",
+      "compact_label": "Riccardo+3",
+      "stay_notes": [],
       "capacity": 4,
       "occupied": 4,
       "status": "confirmed",
@@ -55,28 +58,32 @@
           "nickname": "Palladius",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Kate",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Ale",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Seby",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -85,6 +92,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Tripla 2 (2+1 Di Fronte) • Famiglia P.",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
+      "short_type": "Tripla (4)",
+      "compact_label": "Paolo+Diana+2",
+      "stay_notes": [],
       "capacity": 4,
       "occupied": 4,
       "status": "confirmed",
@@ -99,28 +109,32 @@
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Diana L.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Sofia P.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Patricia P.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -129,6 +143,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Tripla 3 (2+1 Di Fronte) • Famiglia Nicola + 3 🐶",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
+      "short_type": "Tripla (4)",
+      "compact_label": "Nicola+3",
+      "stay_notes": [],
       "capacity": 4,
       "occupied": 4,
       "status": "confirmed",
@@ -143,28 +160,32 @@
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Familiare N.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Familiare N.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Familiare N.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -173,6 +194,11 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Tripla 4 (2+1 Separati) • Burattino & Marche (dal 28)",
       "room_type": "Doppia Letti Separati (2)",
+      "short_type": "Doppia (3)",
+      "compact_label": "Fabio + Luca",
+      "stay_notes": [
+        "dal 28: Fabio"
+      ],
       "capacity": 3,
       "occupied": 2,
       "status": "confirmed",
@@ -187,14 +213,16 @@
           "nickname": "Burattino",
           "check_in": "2026-12-28",
           "check_out": "2026-12-30",
-          "nights": 2
+          "nights": 2,
+          "stay_label": "dal 28"
         },
         {
           "display_name": "Luca F.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -203,6 +231,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Tripla 5 (2+1 Separati) • Milano Express",
       "room_type": "Doppia Letti Separati (2)",
+      "short_type": "Doppia (3)",
+      "compact_label": "Luca + Ludovico",
+      "stay_notes": [],
       "capacity": 3,
       "occupied": 2,
       "status": "confirmed",
@@ -217,14 +248,16 @@
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Ludovico B.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -233,6 +266,11 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Matrimoniale 1 (Di Fronte) • Vienna (dal 28)",
       "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "Victoria+1",
+      "stay_notes": [
+        "dal 28"
+      ],
       "capacity": 2,
       "occupied": 2,
       "status": "confirmed",
@@ -247,14 +285,16 @@
           "nickname": "Vicky",
           "check_in": "2026-12-28",
           "check_out": "2026-12-30",
-          "nights": 2
+          "nights": 2,
+          "stay_label": "dal 28"
         },
         {
           "display_name": "Simon A.",
           "nickname": "",
           "check_in": "2026-12-28",
           "check_out": "2026-12-30",
-          "nights": 2
+          "nights": 2,
+          "stay_label": "dal 28"
         }
       ]
     },
@@ -263,6 +303,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Matrimoniale 2 (Di Fronte) • Zurigo / Fano",
       "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "Andrea + Viktoriya",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 2,
       "status": "confirmed",
@@ -277,14 +320,16 @@
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Viktoriya S.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -293,6 +338,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Matrimoniale 3 (Di Fronte) • Carovana Sabauda",
       "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "Dario + Behidzhe",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 2,
       "status": "confirmed",
@@ -307,14 +355,16 @@
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         },
         {
           "display_name": "Behidzhe N. M.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -323,6 +373,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Piazza e Mezzo 1 (Di Fronte) • Equipaggio Riviera",
       "room_type": "1 Piazza e Mezzo (1-2)",
+      "short_type": "Piazza e Mezzo (2)",
+      "compact_label": "Francesco",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 1,
       "status": "maybe",
@@ -337,7 +390,8 @@
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
-          "nights": 1
+          "nights": 1,
+          "stay_label": ""
         }
       ]
     },
@@ -346,6 +400,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Piazza e Mezzo 2 (Di Fronte) • Disponibile / Appoggio",
       "room_type": "1 Piazza e Mezzo (1-2)",
+      "short_type": "Piazza e Mezzo (2)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 0,
       "status": "free",
@@ -361,6 +418,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Piazza e Mezzo 3 (Di Fronte) • Disponibile / Appoggio",
       "room_type": "1 Piazza e Mezzo (1-2)",
+      "short_type": "Piazza e Mezzo (2)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 0,
       "status": "free",
@@ -376,6 +436,9 @@
       "structure": "Ristorante Ai Dossi",
       "room_name": "Piazza e Mezzo 4 (Di Fronte) • Disponibile",
       "room_type": "1 Piazza e Mezzo (1-2)",
+      "short_type": "Piazza e Mezzo (2)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 0,
       "status": "free",
@@ -391,6 +454,9 @@
       "structure": "B&B 1 • Filo",
       "room_name": "Doppia/Matrimoniale 1 • Disponibile",
       "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 0,
       "status": "free",
@@ -406,6 +472,9 @@
       "structure": "B&B 1 • Filo",
       "room_name": "Doppia/Matrimoniale 2 • Disponibile",
       "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 0,
       "status": "free",
@@ -421,6 +490,9 @@
       "structure": "B&B 1 • Filo",
       "room_name": "Doppia/Matrimoniale 3 • Disponibile",
       "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 0,
       "status": "free",
@@ -436,6 +508,9 @@
       "structure": "B&B 2 • Tenuta Garusola",
       "room_name": "Appartamento (4+ pax) • Disponibile (Opzione Famiglia / Dog-Friendly 🐶)",
       "room_type": "Appartamento / Quadrupla (4)",
+      "short_type": "Appartamento (4)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 4,
       "occupied": 0,
       "status": "free",
@@ -451,6 +526,9 @@
       "structure": "B&B 2 • Tenuta Garusola",
       "room_name": "10 Camere (Singole, Matrimoniali e Triple) • Disponibili",
       "room_type": "Singola / Matr / Tripla (Garusola)",
+      "short_type": "Camere (20)",
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 20,
       "occupied": 0,
       "status": "free",

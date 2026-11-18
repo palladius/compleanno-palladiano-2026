@@ -1,9 +1,12 @@
 {
   "venue": {
     "name": "Albergo Ristorante Ai Dossi",
-    "location": "Conselice / San Patrizio (RA)",
-    "coordinates": [44.5876103, 11.9251564],
-    "address": "Via Dossi 1, 48017 Conselice (RA)",
+    "location": "Argenta (FE)",
+    "coordinates": [
+      44.5876103,
+      11.9251564
+    ],
+    "address": "Via 8 Settembre 1944, 28 – 44011 Argenta (FE)",
     "maps_url": "https://www.google.com/maps/place/Ai+Dossi+Ristorante+Albergo/@44.5876103,11.9251564,17z/data=!4m6!3m5!1s0x477e114004cd3f2f:0xc1734f9bdd22ff6e!8m2!3d44.5876103!4d11.9251564!16s%2Fg%2F119wmhxcn"
   },
   "summary": {
@@ -17,42 +20,45 @@
       "id": "zurigo-swiss",
       "city": "Svizzera (Lugano/Zurigo)",
       "region": "Svizzera 🇨🇭",
-      "coordinates": [46.0037, 8.9511],
+      "coordinates": [
+        46.0037,
+        8.9511
+      ],
       "cars_count": 2,
       "people_count": 9,
       "status": "confirmed",
       "status_label_it": "Sicuro (9 persone: 3 equipaggi confermati)",
       "status_label_en": "Confirmed (9 people: 3 confirmed crews)",
       "color": "green",
-      "driver_or_group": "Carovana Elvetica (Palladius + Pizzorni + Patrignani)",
+      "driver_or_group": "Carovana Elvetica (Riccardo C. + Paolo P. + Andrea P.)",
       "hover_text": "Zurigo / Svizzera: 2-3 Auto (9 persone confermate!) 🟢🇨🇭🍫",
       "hover_text_en": "Zurich / Switzerland: 2-3 Cars (9 people confirmed!) 🟢🇨🇭🍫",
-      "details_it": "Grande discesa transalpina confermata: Riccardo C. (4), Paolo Pizzorni da Oberbuchsiten (3) e Andrea Patrignani (2) via San Gottardo / Chiasso / A1.",
-      "details_en": "Major confirmed transalpine convoy: Riccardo C. (4), Paolo Pizzorni from Oberbuchsiten (3) and Andrea Patrignani (2) via Gotthard / Chiasso / A1.",
+      "details_it": "Grande discesa transalpina confermata: Riccardo C. (4), Paolo P. da Oberbuchsiten (3) e Andrea P. (2) via San Gottardo / Chiasso / A1.",
+      "details_en": "Major confirmed transalpine convoy: Riccardo C. (4), Paolo P. from Oberbuchsiten (3) and Andrea P. (2) via Gotthard / Chiasso / A1.",
       "cars": [
         {
-          "name": "Auto 1 - Swiss Express (Palladius)",
-          "driver": "Riccardo Carlesso",
-          "tag": "Sicuro (4 posti) 🏔️",
+          "name": "Zurigo · Riccardo C. · 1 libero",
+          "driver": "Riccardo C.",
+          "tag": "🟢 Confermata · 4/5",
           "seats_estimate": "4 posti",
-          "note_it": "Carica di cioccolato svizzero e famiglia Palladiana al completo.",
-          "note_en": "Loaded with Swiss chocolate and the full Palladiano crew."
+          "note_it": "Riccardo, Kate, Ale e Seby (4). Via San Gottardo / Chiasso / A1. 1 posto libero.",
+          "note_en": "Riccardo, Kate, Ale and Seby (4). Via Gotthard / Chiasso / A1. 1 free seat."
         },
         {
-          "name": "Auto 2 - Solothurn Express",
-          "driver": "Paolo Pizzorni",
-          "tag": "Sicuro (3 posti) 🎸",
+          "name": "Oberbuchsiten (CH) · Paolo P. · 2 liberi",
+          "driver": "Paolo P.",
+          "tag": "🟢 Confermata · 3/5",
           "seats_estimate": "3 posti",
-          "note_it": "Famiglia Pizzorni in arrivo da Oberbuchsiten (CH).",
-          "note_en": "Pizzorni family traveling from Oberbuchsiten (CH)."
+          "note_it": "Famiglia di Paolo P. (3) da Oberbuchsiten (Soletta). 2 posti liberi.",
+          "note_en": "Paolo P.'s family (3) from Oberbuchsiten (Solothurn). 2 free seats."
         },
         {
-          "name": "Auto 3 - Shuttle Patrignani",
-          "driver": "Andrea Patrignani",
-          "tag": "Sicuro (2 posti) 🚗",
+          "name": "Zurigo / Fano · Andrea P. · 3 liberi",
+          "driver": "Andrea P.",
+          "tag": "🟢 Confermata · 2/5",
           "seats_estimate": "2 posti",
-          "note_it": "Discesa confermata da Zurigo / Fano per 2 persone.",
-          "note_en": "Confirmed trip from Zurich / Fano for 2 people."
+          "note_it": "Andrea P. + Viktoriya (2). Partenza da Zurigo o da Fano: 3 posti liberi.",
+          "note_en": "Andrea P. + Viktoriya (2). Leaving from Zurich or Fano: 3 free seats."
         }
       ]
     },
@@ -60,7 +66,10 @@
       "id": "milano-ludovico",
       "city": "Milano",
       "region": "Lombardia",
-      "coordinates": [45.4642, 9.1900],
+      "coordinates": [
+        45.4642,
+        9.19
+      ],
       "cars_count": 1,
       "people_count": 2,
       "status": "confirmed",
@@ -74,12 +83,12 @@
       "details_en": "Departure from Milan via A1 highway to Romagna with Ludovico (+ dad maybe). Luca F. is also confirmed from Milan!",
       "cars": [
         {
-          "name": "Auto 1 - Milano Express",
-          "driver": "Ludovico",
-          "tag": "Sicuro (A1 Sud) 🛣️",
+          "name": "Milano · Ludovico B. · 3 liberi",
+          "driver": "Ludovico B.",
+          "tag": "🟢 Confermata · 2/5",
           "seats_estimate": "4-5 posti",
-          "note_it": "Macchina confermata da Milano con Ludovico (+1 in forse). Possibile carpooling con Luca F.",
-          "note_en": "Confirmed car from Milan with Ludovico (+1 maybe). Potential carpool with Luca F."
+          "note_it": "Ludovico (+ papà in forse) via A1. Possibile passaggio per Luca F. 3 posti liberi.",
+          "note_en": "Ludovico (+ dad maybe) via A1. Possible ride for Luca F. 3 free seats."
         }
       ]
     },
@@ -87,7 +96,10 @@
       "id": "bologna-karaoke",
       "city": "Bologna",
       "region": "Emilia-Romagna",
-      "coordinates": [44.4949, 11.3426],
+      "coordinates": [
+        44.4949,
+        11.3426
+      ],
       "cars_count": 1,
       "people_count": 4,
       "status": "confirmed",
@@ -95,18 +107,18 @@
       "status_label_en": "Confirmed (+ 1 maybe)",
       "color": "green",
       "driver_or_group": "Naser e Karaoke (più bolognesi)",
-      "hover_text": "Bologna: Naser e Karaoke 🎤🚗 (Tacchini, Marchigiani + Guernelli)",
-      "hover_text_en": "Bologna: Naser & Karaoke 🎤🚗 (Tacchini, Marchigiani + Guernelli)",
-      "details_it": "Partenza da Bologna. Carovana karaoke itinerante sulla Via Emilia: Alessandro Tacchini, Guido Marchigiani (Castel Guelfo) e Federico Guernelli (in forse)!",
-      "details_en": "Departure from Bologna. Roadside karaoke convoy along Via Emilia: Alessandro Tacchini, Guido Marchigiani (Castel Guelfo) and Federico Guernelli (maybe)!",
+      "hover_text": "Bologna: Naser e Karaoke 🎤🚗 (Alessandro T., Guido M. + Federico G.)",
+      "hover_text_en": "Bologna: Naser & Karaoke 🎤🚗 (Alessandro T., Guido M. + Federico G.)",
+      "details_it": "Partenza da Bologna. Carovana karaoke itinerante sulla Via Emilia: Alessandro T., Guido M. (Castel Guelfo) e Federico G. (in forse)!",
+      "details_en": "Departure from Bologna. Roadside karaoke convoy along Via Emilia: Alessandro T., Guido M. (Castel Guelfo) and Federico G. (maybe)!",
       "cars": [
         {
-          "name": "Auto 1 - Carovana Karaoke",
+          "name": "Bologna · Naser · 1 libero",
           "driver": "Naser",
-          "tag": "Karaoke Mobile 🎤",
+          "tag": "🟢 Confermata · 4/5",
           "seats_estimate": "3-4 posti",
-          "note_it": "Musica a palla, microfoni pronti e riscaldamento vocale pre-compleanno.",
-          "note_en": "Loud tunes, open mics, and vocal warm-up before the birthday bash."
+          "note_it": "Naser, Alessandro T., Guido M. (Castel Guelfo) + Federico G. in forse. Via Emilia / A14. 1 posto libero.",
+          "note_en": "Naser, Alessandro T., Guido M. (Castel Guelfo) + Federico G. (maybe). Via Emilia / A14. 1 free seat."
         }
       ]
     },
@@ -114,7 +126,10 @@
       "id": "torino-sabaudo",
       "city": "Torino",
       "region": "Piemonte",
-      "coordinates": [45.0703, 7.6869],
+      "coordinates": [
+        45.0703,
+        7.6869
+      ],
       "cars_count": 2,
       "people_count": 5,
       "status": "maybe",
@@ -128,20 +143,20 @@
       "details_en": "2 cars traveling from Turin via A21 / A14 highway to Romagna: Lord O and Dario with a 2-person car.",
       "cars": [
         {
-          "name": "Auto 1 - Torino Express",
+          "name": "Torino · Lord O · 2 liberi",
           "driver": "Lord O",
-          "tag": "Pomeridiana Relax 🛏️",
+          "tag": "🟡 In forse · 3/5",
           "seats_estimate": "3-4 posti",
-          "note_it": "Partenza ore 14:00 circa per arrivo con doccia e relax pomeridiano.",
-          "note_en": "Departure around 14:00 for early check-in, hot shower, and chill."
+          "note_it": "Partenza ~14:00 via A21 / A14, arrivo per il check-in pomeridiano. 2 posti liberi.",
+          "note_en": "Leaving ~14:00 via A21 / A14, arriving for afternoon check-in. 2 free seats."
         },
         {
-          "name": "Auto 2 - Torino (Dario)",
-          "driver": "Dario",
-          "tag": "2 posti 🚗",
+          "name": "Torino · Dario V. · pieno",
+          "driver": "Dario V.",
+          "tag": "🟡 In forse · 2/2",
           "seats_estimate": "2 posti",
-          "note_it": "Macchina da 2 persone in arrivo da Torino con Dario.",
-          "note_en": "2-person car traveling from Turin with Dario."
+          "note_it": "Dario + Behidzhe. Auto da 2 posti, piena.",
+          "note_en": "Dario + Behidzhe. 2-seater, full."
         }
       ]
     },
@@ -149,7 +164,10 @@
       "id": "perugia-umbria",
       "city": "Perugia",
       "region": "Umbria",
-      "coordinates": [43.1107, 12.3908],
+      "coordinates": [
+        43.1107,
+        12.3908
+      ],
       "cars_count": 1,
       "people_count": 3,
       "status": "maybe",
@@ -163,12 +181,12 @@
       "details_en": "Driving up from the Umbrian hills to Romagna via E45 highway with Sonanimalo (pending confirmation).",
       "cars": [
         {
-          "name": "Auto 1 - Grifone Express",
+          "name": "Perugia · Sonanimalo · 2 liberi",
           "driver": "Sonanimalo",
-          "tag": "E45 Highway 🛣️",
+          "tag": "🟡 In forse · 3/5",
           "seats_estimate": "3-4 posti",
-          "note_it": "Valigie cariche di buon umore e specialità umbre.",
-          "note_en": "Trunk packed with festive spirit and Umbrian treats."
+          "note_it": "Via E45 Perugia → Cesena → A14. 2 posti liberi, da confermare.",
+          "note_en": "Via E45 Perugia → Cesena → A14. 2 free seats, to be confirmed."
         }
       ]
     },
@@ -176,26 +194,29 @@
       "id": "rimini-riviera",
       "city": "Rimini",
       "region": "Emilia-Romagna 🏖️",
-      "coordinates": [44.0594, 12.5683],
+      "coordinates": [
+        44.0594,
+        12.5683
+      ],
       "cars_count": 1,
       "people_count": 3,
       "status": "maybe",
       "status_label_it": "In Forse ⏳",
       "status_label_en": "Maybe ⏳",
       "color": "yellow",
-      "driver_or_group": "Equipaggio Riviera (Andrea Degli Angeli + Bullini + Fabio Mattei)",
-      "hover_text": "Rimini: 1 Macchina (Degli Angeli + Bullini + Mattei) 🟡🏖️",
-      "hover_text_en": "Rimini: 1 Car (Degli Angeli + Bullini + Mattei) 🟡🏖️",
-      "details_it": "Punto di convergenza per la Riviera: Andrea Degli Angeli (San Marino), Francesco Bullini (Parigi) e Fabio Mattei (in treno da Raiano -> Rimini).",
-      "details_en": "Convergence hub for the Riviera: Andrea Degli Angeli (San Marino), Francesco Bullini (Paris), and Fabio Mattei (train from Raiano -> Rimini).",
+      "driver_or_group": "Equipaggio Riviera (Andrea D. A. + Francesco B. + Fabio M.)",
+      "hover_text": "Rimini: 1 Macchina (Andrea D. A. + Francesco B. + Fabio M.) 🟡🏖️",
+      "hover_text_en": "Rimini: 1 Car (Andrea D. A. + Francesco B. + Fabio M.) 🟡🏖️",
+      "details_it": "Punto di convergenza per la Riviera: Andrea D. A. (San Marino), Francesco B. (Parigi) e Fabio M. (in treno da Raiano -> Rimini).",
+      "details_en": "Convergence hub for the Riviera: Andrea D. A. (San Marino), Francesco B. (Paris), and Fabio M. (train from Raiano -> Rimini).",
       "cars": [
         {
-          "name": "Auto 1 - Riviera Express",
-          "driver": "Andrea Degli Angeli",
-          "tag": "In Forse ⏳",
+          "name": "Rimini · Andrea D. A. · 2 liberi",
+          "driver": "Andrea D. A.",
+          "tag": "🟡 In forse · 3/5",
           "seats_estimate": "3-4 posti",
-          "note_it": "Passeggeri: Andrea Degli Angeli, Francesco Bullini e Fabio Mattei (arriva in treno da Raiano e sale in auto a Rimini).",
-          "note_en": "Passengers: Andrea Degli Angeli, Francesco Bullini, and Fabio Mattei (train from Raiano to Rimini, then joins car to Conselice)."
+          "note_it": "Andrea D. A. (San Marino), Francesco B. (da Parigi), Fabio M. (treno Raiano → Rimini). 2 posti liberi.",
+          "note_en": "Andrea D. A. (San Marino), Francesco B. (from Paris), Fabio M. (train Raiano → Rimini). 2 free seats."
         }
       ]
     }

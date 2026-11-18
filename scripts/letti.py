@@ -455,6 +455,86 @@ def parse_occupants(
     return occupants
 
 
+DEFAULT_CHECKIN = "2026-12-29"
+DEFAULT_CHECKOUT = "2026-12-30"
+_ROOM_TYPE_KEYWORDS = ["piazza e mezzo", "matrimoniale", "appartamento", "quadrupla", "tripla", "doppia", "singola"]
+
+
+def short_room_type(room_type: str, capacity: int) -> str:
+    """'Doppia Letti Separati (2)' -> 'Doppia (2)'. Solo tipologia + posti, niente dettagli.
+    Blocchi misti ('Singola / Matr / Tripla') diventano 'Camere (N)'."""
+    base = re.sub(r"\([^)]*\)", "", room_type or "").strip().lower()
+    found = [kw for kw in _ROOM_TYPE_KEYWORDS if kw in base]
+    if len(found) > 1 and "appartamento" not in found:
+        label = "camere"
+    elif found:
+        label = found[0]
+    else:
+        label = re.sub(r"^\d+\s*", "", base).strip() or "camera"
+    pretty = " ".join(w if w == "e" else w.capitalize() for w in label.split())
+    return f"{pretty} ({capacity})"
+
+
+def _split_display(display_name: str) -> tuple[str, str]:
+    """'Paolo P.' -> ('Paolo', 'P'); 'Kate' -> ('Kate', ''); 'Familiare N.' -> ('Familiare', '')."""
+    parts = (display_name or "").split()
+    if not parts:
+        return "", ""
+    first = parts[0]
+    if first.lower() == "familiare":
+        return first, ""
+    initials = [p.rstrip(".") for p in parts[1:] if re.fullmatch(r"[A-Za-zÀ-ÿ]\.?", p)]
+    return first, (initials[0].upper() if initials else "")
+
+
+def compact_occupants(occupants: list[dict]) -> str:
+    """Etichetta minima: 'Paolo+3' (nucleo), 'Paolo+Diana+2' (partner + figli), 'Fabio + Luca' (amici)."""
+    people = [_split_display(o.get("display_name", "")) for o in occupants]
+    people = [p for p in people if p[0]]
+    if not people:
+        return ""
+    head_first, head_init = people[0]
+    rest = people[1:]
+    if not rest:
+        return head_first
+    same = [p for p in rest if not p[1] or (head_init and p[1] == head_init)]
+    diff = [p for p in rest if p not in same]
+    if not diff:
+        return f"{head_first}+{len(same)}"
+    if not same:
+        return " + ".join([head_first] + [p[0] for p in diff])
+    return "+".join([head_first] + [p[0] for p in diff] + [str(len(same))])
+
+
+def stay_label(check_in: str, check_out: str) -> str:
+    """Vuoto per la notte di default (29→30); altrimenti solo la deviazione."""
+    ci = (check_in or DEFAULT_CHECKIN)[8:]
+    co = (check_out or DEFAULT_CHECKOUT)[8:]
+    if ci == DEFAULT_CHECKIN[8:] and co == DEFAULT_CHECKOUT[8:]:
+        return ""
+    if co == DEFAULT_CHECKOUT[8:]:
+        return f"dal {int(ci)}"
+    if ci == DEFAULT_CHECKIN[8:]:
+        return f"fino al {int(co)}"
+    return f"{int(ci)}→{int(co)}"
+
+
+def stay_notes(occupants: list[dict]) -> list[str]:
+    """Note di soggiorno a livello stanza: ['dal 28'] se vale per tutti, ['dal 28: Fabio'] se solo per alcuni."""
+    labelled = [(stay_label(o.get("check_in", ""), o.get("check_out", "")), _split_display(o.get("display_name", ""))[0]) for o in occupants]
+    by_label: dict[str, list[str]] = {}
+    for label, first in labelled:
+        if label:
+            by_label.setdefault(label, []).append(first)
+    notes = []
+    for label, names in by_label.items():
+        if len(names) == len(occupants):
+            notes.append(label)
+        else:
+            notes.append(f"{label}: {', '.join(names)}")
+    return notes
+
+
 def _extract_surnames(rooms: list[dict[str, str]]) -> list[str]:
     """Estrae i cognomi dagli ospiti per proteggere anche NomeStanza da fughe involontarie."""
     surnames: set[str] = set()
@@ -545,11 +625,16 @@ def sanitize_rooms_for_public(rooms: list[dict[str, str]]) -> dict:
 
         has_early = any(o["check_in"] == "2026-12-28" for o in occupants) or checkin == "2026-12-28"
         safe_room_name = _redact_surnames(r.get("NomeStanza", "").strip(), known_surnames)
+        for occ in occupants:
+            occ["stay_label"] = stay_label(occ["check_in"], occ["check_out"])
         public_rooms.append({
             "id": r.get("StanzaID", "").strip(),
             "structure": struttura,
             "room_name": safe_room_name,
             "room_type": r.get("Tipologia", "").strip(),
+            "short_type": short_room_type(r.get("Tipologia", ""), posti_max),
+            "compact_label": compact_occupants(occupants),
+            "stay_notes": stay_notes(occupants),
             "capacity": posti_max,
             "occupied": posti_occ,
             "status": status_code,

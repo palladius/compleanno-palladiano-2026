@@ -1,5 +1,11 @@
 # Changelog 📝✨
 
+## [1.3.2] - 2026-11-18
+### Changed 🔄
+- 🛏️ **Card `/letti` compatte**: titolo = tipologia + posti (`Matrimoniale (2)`, `Piazza e Mezzo (2)`), occupanti in una riga minima (`Riccardo+3` nucleo, `Paolo+Diana+2` partner+figli, `Fabio + Luca` amici), **niente più date `29→30/12` di default** (solo deviazioni: `🌙 dal 28` o `dal 28: Fabio`). Nuove funzioni pure testate in `scripts/letti.py`: `short_room_type`, `compact_occupants`, `stay_label`, `stay_notes`; `beds.json` espone `short_type`, `compact_label`, `stay_notes`, `occupants[].stay_label`. Grid 190px, status a pallino.
+- 🚗 **Nomi auto senza slop** in `cars.json`/`macchine.csv`: da `Auto 1 - Swiss Express (Palladius)` a **`Zurigo · Riccardo C. · 1 libero`** (partenza · autista · posti liberi), tag = stato + occupazione (`🟢 Confermata · 4/5`), note con passeggeri/percorso reali, autisti e testi mappa in `Nome C.` (zero cognomi interi).
+- 🧪 **Nuove suite TDD**: `scripts/test_pages.py` (builda `dist/`, verifica che le 7 pagine esistano e contengano indirizzo Argenta, data, link WhatsApp/Telegram, etichette compatte, niente `Conselice`/cognomi; `LIVE=1` o `just test-live` pinga GitHub Pages) e `scripts/test_cars.py` (formato nomi, posti liberi coerenti col CSV, niente cognomi). `just test` ora lancia 80 test.
+
 ## [1.3.1] - 2026-11-18
 ### Added 🚀
 - 🪄 **Integrazione Live col «Trix Magico Ragionato» (`1bJ5Ae1zAyR9NfkM9BUQIo6JBO8Pp0uxKGX0tiZlangM`)**:
@@ -27,6 +33,7 @@
 - 🗣️ Aggiornamenti a voce del 18/11: **Matteo A.** (❌ NON CI SONO, gruppo *Argenta / Estero*), **Antonella T.** (✅, *Argenta*), **Davide S.** (⏳, *Argenta*, nota: Riccardo non sa chi sia).
 
 ### Fixed 🐛
+- 📍 **Indirizzo Ai Dossi corretto** (grazie Ridge!): era `Via Dossi 1, 48017 Conselice (RA)`, ora **Via 8 Settembre 1944, 28 – 44011 Argenta (FE)** in `src/data/cars.json`, `src/data/macchine.csv`, etichette/pill di `/map` (Destinazione FE) e nuova riga indirizzo + ☎️ `0532 856241` nella card hotel di `/dormire`.
 - 🔗 **Fix 404 su `/invitati` e `/letti` su GitHub Pages**: Tracciati in Git tutti i file pagina e dati (`src/pages/invitati.astro`, `src/pages/letti.astro`, `src/data/guests.json`, `src/data/beds.json`, `src/data/invitati.csv`, `src/data/nicknames.csv`, `src/data/verbal_guests.csv`, `public/images/amici_cretini_bologna.jpg`, `scripts/invitati.py`, `scripts/letti.py`) che erano rimasti untracked nel commit precedente.
 
 ## [1.2.2] - 2026-10-15

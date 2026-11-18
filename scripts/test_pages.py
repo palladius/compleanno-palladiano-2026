@@ -1,0 +1,89 @@
+"""Smoke test delle pagine pubbliche: il sito si builda, le pagine esistono e contengono le info chiave.
+
+- Di default testa l'output statico in `dist/` (lo builda se manca o se PAGES_REBUILD=1).
+- Con `LIVE=1` pinga anche il sito pubblicato su GitHub Pages (richiede rete).
+"""
+
+import os
+import shutil
+import subprocess
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parent.parent
+DIST = REPO / "dist"
+BASE = "/compleanno-palladiano-2026"
+LIVE_URL = "https://palladius.github.io" + BASE
+PAGES = ["", "dormire", "map", "invitati", "letti", "stats", "contatti"]
+
+
+@pytest.fixture(scope="session")
+def dist() -> Path:
+    if os.environ.get("PAGES_REBUILD") == "1" or not (DIST / "index.html").exists():
+        npm = shutil.which("npm")
+        if not npm:
+            pytest.skip("npm non trovato nel PATH: lancia `just build` prima dei test pagine")
+        subprocess.run([npm, "run", "build"], cwd=REPO, check=True, capture_output=True)
+    return DIST
+
+
+def _page(dist: Path, slug: str) -> str:
+    html = dist / slug / "index.html" if slug else dist / "index.html"
+    assert html.exists(), f"pagina /{slug} non generata ({html})"
+    return html.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("slug", PAGES)
+def test_page_is_built(dist, slug):
+    assert len(_page(dist, slug)) > 1000
+
+
+def test_home_has_party_date_and_rsvp_channels(dist):
+    html = _page(dist, "")
+    assert "29 Dicembre 2026" in html
+    assert "chat.whatsapp.com/BCQDijWNCa45A6srlXpZjo" in html
+    assert "t.me/+kx-bUGjBoFs0ODlk" in html
+
+
+def test_dormire_shows_real_venue_address(dist):
+    html = _page(dist, "dormire")
+    assert "Via 8 Settembre 1944, 28" in html
+    assert "44011 Argenta (FE)" in html
+    assert "0532 856241" in html
+
+
+@pytest.mark.parametrize("slug", ["dormire", "map", "letti"])
+def test_no_page_mentions_wrong_town_conselice(dist, slug):
+    assert "Conselice" not in _page(dist, slug)
+
+
+def test_letti_cards_use_compact_labels(dist):
+    html = _page(dist, "letti")
+    assert "Paolo+Diana+2" in html          # nucleo famigliare compattato
+    assert "Riccardo+3" in html
+    assert "Fabio + Luca" in html           # due amici
+    assert "Matrimoniale (2)" in html       # tipologia + posti
+    assert "Piazza e Mezzo (2)" in html
+    assert "Letti Separati" not in html     # niente dettagli nel titolo card
+
+
+def test_letti_cards_hide_default_party_night_dates(dist):
+    html = _page(dist, "letti")
+    assert "29→30/12" not in html
+    assert "dal 28" in html                 # le deviazioni restano visibili
+
+
+def test_letti_does_not_leak_full_surnames(dist):
+    html = _page(dist, "letti")
+    for surname in ["Pizzorni", "Carlesso", "Patrignani", "Verrecchia"]:
+        assert surname not in html
+
+
+@pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")
+@pytest.mark.parametrize("slug", PAGES)
+def test_live_page_responds_200(slug):
+    url = f"{LIVE_URL}/{slug}/" if slug else f"{LIVE_URL}/"
+    with urllib.request.urlopen(url, timeout=15) as resp:  # noqa: S310 (URL fissa)
+        assert resp.status == 200

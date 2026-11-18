@@ -222,26 +222,27 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
                 <div class="room-card-header">
                   <div class="room-id-row">
                     <span class="room-id-pill">{room.id}</span>
-                    <span class="room-type-pill">{room.room_type}</span>
-                    {room.has_early_arrival && (
-                      <span class="early-pill" title="Check-in anticipato 28 Dicembre">
-                        🌙 <span lang-it>dal 28/12</span><span lang-en>from Dec 28</span>
-                      </span>
-                    )}
+                    <span class={`status-dot dot-${room.status}`} title={room.status_label} aria-label={room.status_label}></span>
                   </div>
-                  <span class={`status-pill pill-${room.status}`}>
-                    {room.status_label}
-                  </span>
+                  <span class="bed-count-text">{room.occupied}/{room.capacity}</span>
                 </div>
 
-                <h3 class="room-name">{room.room_name}</h3>
+                <h3 class="room-name" title={room.room_name}>{room.short_type}</h3>
 
-                <!-- VISUAL BED SLOTS -->
+                <p class="room-people" title={room.occupants.map((o) => `${o.display_name}${o.nickname ? ` «${o.nickname}»` : ''}`).join(', ') || 'Libera'}>
+                  {room.compact_label || <span class="room-free" lang-it>libera</span>}
+                  {!room.compact_label && <span class="room-free" lang-en>free</span>}
+                </p>
+
+                {room.stay_notes.length > 0 && (
+                  <p class="room-stay">🌙 {room.stay_notes.join(' · ')}</p>
+                )}
+
                 <div class="bed-slots-row" aria-label={`${room.occupied} su ${room.capacity} posti occupati`}>
                   {room.occupants.map((occ) => (
                     <span
                       class={`bed-slot occupied ${occ.check_in === '2026-12-28' ? 'slot-early' : ''} ${room.status === 'maybe' ? 'slot-maybe' : ''}`}
-                      title={`${occ.display_name}${occ.nickname ? ` «${occ.nickname}»` : ''} (${occ.nights} ${occ.nights === 1 ? 'notte' : 'notti'})`}
+                      title={`${occ.display_name}${occ.nickname ? ` «${occ.nickname}»` : ''}${occ.stay_label ? ` (${occ.stay_label})` : ''}`}
                     >
                       🛏️
                     </span>
@@ -249,30 +250,7 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
                   {Array.from({ length: emptySlots }).map(() => (
                     <span class="bed-slot free" title="Posto libero">⬜</span>
                   ))}
-                  <span class="bed-count-text">
-                    {room.occupied}/{room.capacity} pax
-                  </span>
                 </div>
-
-                <!-- OCCUPANTS LIST -->
-                <ul class="occupants-list">
-                  {room.occupants.map((occ) => (
-                    <li class="occupant-row">
-                      <div class="occ-identity">
-                        <span class="occ-avatar">
-                          {occ.nickname === 'Palladius' ? '👑' : occ.nickname ? '🎭' : '🛌'}
-                        </span>
-                        <div class="occ-names">
-                          <span class="occ-name">{occ.display_name}</span>
-                          {occ.nickname && <span class="occ-nick">«{occ.nickname}»</span>}
-                        </div>
-                      </div>
-                      <span class={`occ-stay ${occ.nights > 1 ? 'stay-2n' : 'stay-1n'}`}>
-                        {occ.check_in.slice(8)}→{occ.check_out.slice(8)}/12 ({occ.nights}n)
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </article>
             );
           })}
@@ -662,18 +640,18 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
   /* ROOM CARDS */
   .rooms-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.75rem;
   }
 
   .room-card {
     background: linear-gradient(155deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.95));
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-    padding: 1.3rem 1.35rem;
+    border-radius: 14px;
+    padding: 0.75rem 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.4rem;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -763,19 +741,54 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
 
   .room-name {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.12rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--text-light);
-    line-height: 1.3;
+    line-height: 1.2;
+    margin: 0;
   }
+
+  .room-people {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .room-free {
+    font-style: italic;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .room-stay {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin: 0;
+  }
+
+  .status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  }
+  .dot-confirmed { background: #34d399; }
+  .dot-maybe { background: #fbbf24; }
+  .dot-free { background: rgba(148, 163, 184, 0.6); }
 
   /* VISUAL BED SLOTS */
   .bed-slots-row {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 0.7rem;
-    border-radius: 10px;
+    gap: 0.25rem;
+    padding: 0.3rem 0.45rem;
+    border-radius: 8px;
     background: rgba(0, 0, 0, 0.25);
   }
 
