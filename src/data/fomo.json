@@ -1,8 +1,8 @@
 {
-  "total_records": 30,
-  "respondents": 22,
+  "total_records": 31,
+  "respondents": 23,
   "maybe_respondents": 6,
-  "confirmed": 40,
+  "confirmed": 42,
   "maybe": 7,
   "confirmed_beds": 21,
   "maybe_beds": 2,
@@ -17,7 +17,7 @@
   "cities": {
     "Svizzera": 3,
     "Ferrara": 2,
-    "Bologna": 7,
+    "Bologna": 8,
     "Rimini": 2,
     "Milano": 2
   },
