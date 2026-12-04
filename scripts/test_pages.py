@@ -112,6 +112,38 @@ def test_programma_has_hover_clear_and_click_blurb(dist):
     assert "mosaici bizantini fighissimi" in html
 
 
+def test_header_keeps_primary_nav_always_visible_and_hides_secondary_in_drawer(dist):
+    css = "\n".join(p.read_text(encoding="utf-8") for p in (dist / "_astro").glob("*.css"))
+    for slug in ["", "invitati", "programma"]:
+        html = _page(dist, slug)
+        header_start = html.index("<header class=\"site-header\"")
+        drawer_start = html.index("id=\"mobileDrawer\"")
+        drawer_end = html.index("</header>")
+
+        top_bar_html = html[header_start:drawer_start]
+        drawer_html = html[drawer_start:drawer_end]
+
+        # Sempre visibili nella barra in alto
+        assert ">Home<" in top_bar_html or "🏠" in top_bar_html
+        assert "/programma" in top_bar_html
+        assert "/menu" in top_bar_html
+        assert "COMPLEANNO4AGENTS.md" in top_bar_html
+        assert "Claude/Google" in top_bar_html
+        assert "id=\"btnLangIt\"" in top_bar_html
+        assert "id=\"btnLangEn\"" in top_bar_html
+        assert "id=\"mobileMenuBtn\"" in top_bar_html
+
+        # I link secondari NON devono affollare la barra superiore
+        for secondary in ["/letti", "/dormire", "/map", "/invitati", "/contatti", "btnShareModalDrawer"]:
+            assert secondary not in top_bar_html
+            assert secondary in drawer_html
+
+        assert "nav-btn-rsvp" not in top_bar_html
+
+    # Il bottone a 3 righe (.mobile-toggle) deve restare visibile anche su desktop (display: flex)
+    assert ".mobile-toggle{display:flex" in css or ".mobile-toggle {\n    display: flex" in css or "display:flex" in css
+
+
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")
 @pytest.mark.parametrize("slug", PAGES)
 def test_live_page_responds_200(slug):
