@@ -44,13 +44,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class="stat-numbers">
             <div class="stat-row">
               <span class="stat-val">{fomoStats.respondents}</span>
-              <span class="stat-lbl" lang-it>Si, ci saro!</span>
-              <span class="stat-lbl" lang-en>Yes, I&apos;ll be there</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-yes.png`} alt="Sì" class="stat-avatar" /> Si, ci saro!</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-yes.png`} alt="Yes" class="stat-avatar" /> Yes, I&apos;ll be there</span>
             </div>
             <div class="stat-row">
               <span class="stat-val">{fomoStats.maybe_respondents}</span>
-              <span class="stat-lbl" lang-it>In Forse</span>
-              <span class="stat-lbl" lang-en>Maybe</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-maybe.png`} alt="In forse" class="stat-avatar" /> In Forse</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-maybe.png`} alt="Maybe" class="stat-avatar" /> Maybe</span>
             </div>
             <div class="stat-row highlight">
               <span class="stat-val">{fomoStats.respondents + fomoStats.maybe_respondents}</span>
@@ -75,18 +75,18 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class="stat-numbers">
             <div class="stat-row">
               <span class="stat-val">{fomoStats.confirmed}</span>
-              <span class="stat-lbl" lang-it>Ospiti Confermati</span>
-              <span class="stat-lbl" lang-en>Confirmed Guests</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-yes.png`} alt="Confermati" class="stat-avatar" /> Ospiti Confermati</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-yes.png`} alt="Confirmed" class="stat-avatar" /> Confirmed Guests</span>
             </div>
             <div class="stat-row">
               <span class="stat-val">{fomoStats.maybe}</span>
-              <span class="stat-lbl" lang-it>In Forse</span>
-              <span class="stat-lbl" lang-en>Maybe</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-maybe.png`} alt="In forse" class="stat-avatar" /> In Forse</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-maybe.png`} alt="Maybe" class="stat-avatar" /> Maybe</span>
             </div>
             <div class="stat-row highlight">
               <span class="stat-val">{fomoStats.rompicoglioni}</span>
-              <span class="stat-lbl" lang-it>Diete Particolari (Celiaci: {fomoStats.dietary_breakdown.celiaci}, Vegani: {fomoStats.dietary_breakdown.vegani}, Vegetariani: {fomoStats.dietary_breakdown.vegetariani}, Altro: {fomoStats.dietary_breakdown.altro}) 🥦</span>
-              <span class="stat-lbl" lang-en>Special Diets (Celiacs: {fomoStats.dietary_breakdown.celiaci}, Vegans: {fomoStats.dietary_breakdown.vegani}, Vegetarians: {fomoStats.dietary_breakdown.vegetariani}, Other: {fomoStats.dietary_breakdown.altro}) 🥦</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-diets.png`} alt="Diete" class="stat-avatar" /> Diete Particolari (Celiaci: {fomoStats.dietary_breakdown.celiaci}, Vegani: {fomoStats.dietary_breakdown.vegani}, Vegetariani: {fomoStats.dietary_breakdown.vegetariani}, Altro: {fomoStats.dietary_breakdown.altro}) 🥦</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-diets.png`} alt="Diets" class="stat-avatar" /> Special Diets (Celiacs: {fomoStats.dietary_breakdown.celiaci}, Vegans: {fomoStats.dietary_breakdown.vegani}, Vegetarians: {fomoStats.dietary_breakdown.vegetariani}, Other: {fomoStats.dietary_breakdown.altro}) 🥦</span>
             </div>
             <div class="stat-row">
               <span class="stat-val">{fomoStats.total_seats}</span>
@@ -116,13 +116,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class="stat-numbers">
             <div class="stat-row">
               <span class="stat-val">{fomoStats.confirmed_beds ?? fomoStats.need_accomodation}</span>
-              <span class="stat-lbl" lang-it>🟢 Letti Confermati</span>
-              <span class="stat-lbl" lang-en>🟢 Confirmed Beds</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-yes.png`} alt="Letti confermati" class="stat-avatar" /> Letti Confermati</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-yes.png`} alt="Confirmed beds" class="stat-avatar" /> Confirmed Beds</span>
             </div>
             <div class="stat-row">
               <span class="stat-val">{fomoStats.maybe_beds ?? 0}</span>
-              <span class="stat-lbl" lang-it>🟡 Letti In Forse</span>
-              <span class="stat-lbl" lang-en>🟡 Maybe Beds</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-it><img src={`${baseUrl}/images/stat-maybe.png`} alt="Letti in forse" class="stat-avatar" /> Letti In Forse</span>
+              <span class="stat-lbl stat-lbl-avatar" lang-en><img src={`${baseUrl}/images/stat-maybe.png`} alt="Maybe beds" class="stat-avatar" /> Maybe Beds</span>
             </div>
             <div class="stat-row">
               <span class="stat-val">{fomoStats.total_accomodation}</span>
@@ -199,6 +199,20 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
     color: #e2e8f0;
     background: rgba(15, 23, 42, 0.92);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .stat-lbl-avatar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .stat-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(245, 158, 11, 0.55);
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   .stats-grid {
