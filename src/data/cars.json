@@ -10,10 +10,10 @@
     "maps_url": "https://www.google.com/maps/place/Ai+Dossi+Ristorante+Albergo/@44.5876103,11.9251564,17z/data=!4m6!3m5!1s0x477e114004cd3f2f:0xc1734f9bdd22ff6e!8m2!3d44.5876103!4d11.9251564!16s%2Fg%2F119wmhxcn"
   },
   "summary": {
-    "total_cars": 9,
-    "confirmed_cars": 6,
-    "maybe_cars": 3,
-    "cities_count": 6
+    "total_cars": 7,
+    "confirmed_cars": 7,
+    "maybe_cars": 0,
+    "cities_count": 5
   },
   "rides": [
     {
@@ -76,19 +76,19 @@
       "status_label_it": "Sicuro (Ludovico + 1 in forse)",
       "status_label_en": "Confirmed (Ludovico + 1 maybe)",
       "color": "green",
-      "driver_or_group": "Ludovico (+ papà in forse / Luca F.)",
+      "driver_or_group": "Ludovico (+ papà in forse / Luca Fr.)",
       "hover_text": "Milano: 1 Macchina (Ludovico) 🟢🚗",
       "hover_text_en": "Milan: 1 Car (Ludovico) 🟢🚗",
-      "details_it": "Partenza da Milano via A1 verso la Romagna con Ludovico (+ papà in forse). Da Milano è confermato anche Luca F.!",
-      "details_en": "Departure from Milan via A1 highway to Romagna with Ludovico (+ dad maybe). Luca F. is also confirmed from Milan!",
+      "details_it": "Partenza da Milano via A1 verso la Romagna con Ludovico (+ papà in forse). Da Milano è confermato anche Luca Fr.!",
+      "details_en": "Departure from Milan via A1 highway to Romagna with Ludovico (+ dad maybe). Luca Fr. is also confirmed from Milan!",
       "cars": [
         {
           "name": "Milano · Ludovico B. · 3 liberi",
           "driver": "Ludovico B.",
           "tag": "🟢 Confermata · 2/5",
           "seats_estimate": "4-5 posti",
-          "note_it": "Ludovico (+ papà in forse) via A1. Possibile passaggio per Luca F. 3 posti liberi.",
-          "note_en": "Ludovico (+ dad maybe) via A1. Possible ride for Luca F. 3 free seats."
+          "note_it": "Ludovico (+ papà in forse) via A1. Possibile passaggio per Luca Fr. 3 posti liberi.",
+          "note_en": "Ludovico (+ dad maybe) via A1. Possible ride for Luca Fr. 3 free seats."
         }
       ]
     },
@@ -130,63 +130,25 @@
         45.0703,
         7.6869
       ],
-      "cars_count": 2,
-      "people_count": 5,
-      "status": "maybe",
-      "status_label_it": "In Forse ⏳",
-      "status_label_en": "Maybe ⏳",
-      "color": "yellow",
-      "driver_or_group": "Lord O & Dario",
-      "hover_text": "Torino: 2 Macchine (Lord O & Dario) 🟡🚗💨",
-      "hover_text_en": "Turin: 2 Cars (Lord O & Dario) 🟡🚗💨",
-      "details_it": "2 vetture in rotta da Torino via A21 / A14 verso la Romagna: Lord O e Dario con macchina da 2 persone.",
-      "details_en": "2 cars traveling from Turin via A21 / A14 highway to Romagna: Lord O and Dario with a 2-person car.",
+      "cars_count": 1,
+      "people_count": 2,
+      "status": "confirmed",
+      "status_label_it": "Sicuro (Dario V. +1)",
+      "status_label_en": "Confirmed (Dario V. +1)",
+      "color": "green",
+      "driver_or_group": "Dario V. («Girarrostus»)",
+      "hover_text": "Torino: 1 Macchina (Dario V. - piena) 🟢🚗💨",
+      "hover_text_en": "Turin: 1 Car (Dario V. - full) 🟢🚗💨",
+      "details_it": "1 vettura confermata da Torino via A21 / A14 verso la Romagna: Dario V. + Behidzhe (macchina da 2 persone, piena). Musica: Ricky Le Roy!",
+      "details_en": "1 confirmed car from Turin via A21 / A14 highway to Romagna: Dario V. + Behidzhe (2-seater, full). Soundtrack: Ricky Le Roy!",
       "cars": [
-        {
-          "name": "Torino · Lord O · 2 liberi",
-          "driver": "Lord O",
-          "tag": "🟡 In forse · 3/5",
-          "seats_estimate": "3-4 posti",
-          "note_it": "Partenza ~14:00 via A21 / A14, arrivo per il check-in pomeridiano. 2 posti liberi.",
-          "note_en": "Leaving ~14:00 via A21 / A14, arriving for afternoon check-in. 2 free seats."
-        },
         {
           "name": "Torino · Dario V. · pieno",
           "driver": "Dario V.",
-          "tag": "🟡 In forse · 2/2",
+          "tag": "🟢 Confermata · 2/2",
           "seats_estimate": "2 posti",
           "note_it": "Dario + Behidzhe. Auto da 2 posti, piena.",
           "note_en": "Dario + Behidzhe. 2-seater, full."
-        }
-      ]
-    },
-    {
-      "id": "perugia-umbria",
-      "city": "Perugia",
-      "region": "Umbria",
-      "coordinates": [
-        43.1107,
-        12.3908
-      ],
-      "cars_count": 1,
-      "people_count": 3,
-      "status": "maybe",
-      "status_label_it": "In Forse ⏳",
-      "status_label_en": "Maybe ⏳",
-      "color": "yellow",
-      "driver_or_group": "Sonanimalo (tentative)",
-      "hover_text": "Perugia: 1 Macchina (Sonanimalo - in forse) 🟡🌲",
-      "hover_text_en": "Perugia: 1 Car (Sonanimalo - maybe) 🟡🌲",
-      "details_it": "In risalita dagli Appennini umbri verso la pianura romagnola via E45 con Sonanimalo (in definizione).",
-      "details_en": "Driving up from the Umbrian hills to Romagna via E45 highway with Sonanimalo (pending confirmation).",
-      "cars": [
-        {
-          "name": "Perugia · Sonanimalo · 2 liberi",
-          "driver": "Sonanimalo",
-          "tag": "🟡 In forse · 3/5",
-          "seats_estimate": "3-4 posti",
-          "note_it": "Via E45 Perugia → Cesena → A14. 2 posti liberi, da confermare.",
-          "note_en": "Via E45 Perugia → Cesena → A14. 2 free seats, to be confirmed."
         }
       ]
     },
@@ -199,24 +161,24 @@
         12.5683
       ],
       "cars_count": 1,
-      "people_count": 3,
-      "status": "maybe",
-      "status_label_it": "In Forse ⏳",
-      "status_label_en": "Maybe ⏳",
-      "color": "yellow",
-      "driver_or_group": "Equipaggio Riviera (Andrea D. A. + Francesco B. + Fabio M.)",
-      "hover_text": "Rimini: 1 Macchina (Andrea D. A. + Francesco B. + Fabio M.) 🟡🏖️",
-      "hover_text_en": "Rimini: 1 Car (Andrea D. A. + Francesco B. + Fabio M.) 🟡🏖️",
-      "details_it": "Punto di convergenza per la Riviera: Andrea D. A. (San Marino), Francesco B. (Parigi) e Fabio M. (in treno da Raiano -> Rimini).",
-      "details_en": "Convergence hub for the Riviera: Andrea D. A. (San Marino), Francesco B. (Paris), and Fabio M. (train from Raiano -> Rimini).",
+      "people_count": 2,
+      "status": "confirmed",
+      "status_label_it": "Sicuro (Francesco B. + Fabio M., Andrea D. A. 20%)",
+      "status_label_en": "Confirmed (Francesco B. + Fabio M., Andrea D. A. 20%)",
+      "color": "green",
+      "driver_or_group": "Equipaggio Riviera (Francesco B. + Fabio M., + Andrea D. A. 20%)",
+      "hover_text": "Rimini: 1 Macchina (Francesco B. + Fabio M.) 🟢🏖️",
+      "hover_text_en": "Rimini: 1 Car (Francesco B. + Fabio M.) 🟢🏖️",
+      "details_it": "Equipaggio Riviera confermato da Rimini: Francesco B. (Parigi → Rimini) + Fabio M. (treno da Raiano → Rimini), con Andrea D. A. da San Marino al 20% in forse.",
+      "details_en": "Confirmed Riviera crew from Rimini: Francesco B. (Paris → Rimini) + Fabio M. (train from Raiano → Rimini), with Andrea D. A. from San Marino at 20% maybe.",
       "cars": [
         {
-          "name": "Rimini · Andrea D. A. · 2 liberi",
-          "driver": "Andrea D. A.",
-          "tag": "🟡 In forse · 3/5",
-          "seats_estimate": "3-4 posti",
-          "note_it": "Andrea D. A. (San Marino), Francesco B. (da Parigi), Fabio M. (treno Raiano → Rimini). 2 posti liberi.",
-          "note_en": "Andrea D. A. (San Marino), Francesco B. (from Paris), Fabio M. (train Raiano → Rimini). 2 free seats."
+          "name": "Rimini · Francesco B. · 3 liberi",
+          "driver": "Francesco B.",
+          "tag": "🟢 Confermata · 2/5",
+          "seats_estimate": "3 posti liberi",
+          "note_it": "Francesco B. (Parigi → Rimini, confermato) + Fabio M. (treno Raiano → Rimini, confermato) + Andrea D. A. (20% in forse). 3 posti liberi.",
+          "note_en": "Francesco B. (Paris → Rimini, confirmed) + Fabio M. (train Raiano → Rimini, confirmed) + Andrea D. A. (20% maybe). 3 free seats."
         }
       ]
     }

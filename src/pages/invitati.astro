@@ -36,12 +36,16 @@ function stripEmoji(s: string): string {
 }
 
 function extractHashtags(g: any, status: 'confirmed' | 'maybe' | 'verbal'): string[] {
-  const tags = new Set<string>();
+  const explicit: string[] = Array.isArray(g.hashtags)
+    ? g.hashtags.map((t: string) => String(t || '').replace(/^#/, '').trim().toLowerCase()).filter(Boolean)
+    : [];
+  const tags = new Set<string>(explicit);
   const grp = stripEmoji(g.group || '').toLowerCase();
   const city = stripEmoji(g.city || g.region || '').toLowerCase();
   const reg = stripEmoji(g.region || '').toLowerCase();
 
   if (grp.includes('goliardia') || grp.includes('amici cretini')) tags.add('goliardia');
+  if (grp.includes('labs')) tags.add('labs');
   if (grp.includes('karaoke')) tags.add('karaoke');
   if (grp.includes('elvetica')) tags.add('elvetica');
   if (grp.includes('sabauda')) tags.add('sabauda');
@@ -413,12 +417,22 @@ const topHashtags = Array.from(tagCounts.entries())
 
     <!-- COMPACT BOTTOM CTA -->
     <section class="bottom-strip">
-      <span lang-it>Non vedi il tuo nome o vuoi aggiungere un soprannome goliardico?</span>
-      <span lang-en>Missing your name or want to add a goliardic nickname?</span>
+      <div>
+        <strong style="display: block; color: var(--text-light); margin-bottom: 0.2rem;">
+          <span lang-it>🥂 Vieni a cena (o passa per un saluto!) • 🎁 Regali? DAVVERO, NON SERVE!</span>
+          <span lang-en>🥂 Join for dinner (or drop by to say hi!) • 🎁 Gifts? REALLY, NO NEED!</span>
+        </strong>
+        <span lang-it>Se non puoi venire, carica sull'album condiviso una foto di noi + un video di 2–3 min su come ci siamo conosciuti (parolacce ben accette! 🤬).</span>
+        <span lang-en>If you can't make it, upload a photo of us + a 2–3 min video on how we met to our shared album (swearing welcome! 🤬).</span>
+      </div>
       <div class="bottom-actions">
         <a href={publicFormUrl} target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-gold">
-          <span lang-it>Compila RSVP</span>
-          <span lang-en>Fill RSVP</span>
+          <span lang-it>Compila RSVP ✍️</span>
+          <span lang-en>Fill RSVP ✍️</span>
+        </a>
+        <a href="https://photos.app.goo.gl/Et6YYn91dYCkNxH36" target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-gold">
+          <span lang-it>📸 Carica Foto &amp; Video</span>
+          <span lang-en>📸 Upload Photo &amp; Video</span>
         </a>
         <a href={`${baseUrl}/map`} class="btn-mini">
           <span lang-it>Mappa Auto</span>

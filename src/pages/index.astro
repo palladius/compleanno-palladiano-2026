@@ -472,6 +472,78 @@ const dishes = [
       </div>
     </section>
 
+    <!-- MANIFESTO 3 CARDS: VIENI / REGALI DAVVERO NON SERVE / FOTO & VIDEO -->
+    <section id="manifesto" class="section">
+      <div class="section-header">
+        <span class="tag-gold">💛 LE 3 REGOLE D'ORO DEL 50°</span>
+        <h2 lang-it>Vieni, Zero Regali & Video-Ricordi</h2>
+        <h2 lang-en>Come Along, Zero Gifts & Video Memories</h2>
+        <p class="section-desc">
+          <span lang-it>Al mio matrimonio mia moglie mi aveva imposto un numero piccolissimo di invitati: per i miei 50 anni voglio finalmente esaudire il sogno di invitare <strong>tutti i miei amici, vicini e lontani</strong>!</span>
+          <span lang-en>At my wedding we had a tiny guest list limit: for my 50th birthday I finally want to fulfill my dream of inviting <strong>all my friends, near and far</strong>!</span>
+        </p>
+      </div>
+
+      <div class="highlights-grid manifesto-grid">
+        <!-- CARD 1: VIENI O PASSA PER UN SALUTO -->
+        <div class="highlight-card manifesto-card card-come">
+          <div class="card-icon">🥂</div>
+          <span class="manifesto-pill pill-green" lang-it>SE PUOI VENIRE</span>
+          <span class="manifesto-pill pill-green" lang-en>IF YOU CAN MAKE IT</span>
+          <h3 lang-it>Vieni a Cena (o Passa per un Saluto!)</h3>
+          <h3 lang-en>Join for Dinner (or Drop By to Say Hi!)</h3>
+          <p lang-it>
+            Se puoi venire, <strong>VIENI</strong> e mi fa un piacere immenso! Se invece non vuoi/puoi fermarti a cena e <strong>abiti vicino</strong>, passa anche solo a fare un saluto e un brindisi (alle <strong>18:00</strong> per l'aperitivo o dalle <strong>21:45</strong> per la Luisona &amp; Rock '80).
+          </p>
+          <p lang-en>
+            If you can make it, <strong>COME</strong> — it will make me truly happy! And if you <strong>live nearby</strong> and can't stay for dinner, just drop by to say hi and clink glasses (at <strong>18:00</strong> for aperitivo or from <strong>21:45</strong> for cake &amp; 80s Rock).
+          </p>
+          <a href="#rsvp" class="card-link">
+            <span lang-it>Compila l'RSVP ✍️</span>
+            <span lang-en>Fill Out RSVP ✍️</span>
+          </a>
+        </div>
+
+        <!-- CARD 2: REGALI? DAVVERO, NON SERVE! -->
+        <div class="highlight-card manifesto-card card-nogifts">
+          <div class="card-icon">🎁</div>
+          <span class="manifesto-pill pill-gold" lang-it>ZERO REGALI</span>
+          <span class="manifesto-pill pill-gold" lang-en>NO GIFTS NEEDED</span>
+          <h3 lang-it>Regali? «DAVVERO, NON SERVE!»</h3>
+          <h3 lang-en>Gifts? «REALLY, NO NEED!»</h3>
+          <p lang-it>
+            Se puoi venire, <strong>non c'è assolutamente bisogno di portare regali</strong>: la tua presenza (e il viaggio che fai per esserci) è il mio più grande regalo. Non è una frase di circostanza: <strong>DAVVERO, NON SERVE!</strong> 💛
+          </p>
+          <p lang-en>
+            If you can attend, <strong>there is absolutely no need to bring any gift</strong>: your presence is the greatest gift I could ask for. This isn't just a polite phrase: <strong>REALLY, NO NEED!</strong> 💛
+          </p>
+          <a href={`${baseUrl}/faq#regali`} class="card-link">
+            <span lang-it>Leggi nelle FAQ ❓</span>
+            <span lang-en>Read in the FAQs ❓</span>
+          </a>
+        </div>
+
+        <!-- CARD 3: SE NON PUOI VENIRE -> FOTO & VIDEO -->
+        <div class="highlight-card manifesto-card card-video">
+          <div class="card-icon">📸</div>
+          <span class="manifesto-pill pill-blue" lang-it>SE NON PUOI VENIRE</span>
+          <span class="manifesto-pill pill-blue" lang-en>IF YOU CAN'T MAKE IT</span>
+          <h3 lang-it>Carica una Foto &amp; un Video-Ricordo!</h3>
+          <h3 lang-en>Upload a Photo &amp; a Video Memory!</h3>
+          <p lang-it>
+            Se <strong>NON puoi venire</strong>, per favore carica sull'album condiviso una <strong>foto o un video di noi</strong>, più un <strong>video di te</strong> (2–3 min) in cui mi racconti di quando ci siamo conosciuti o di un episodio esilarante che ci riguarda. <strong>Parolacce ben accette! 🤬</strong>
+          </p>
+          <p lang-en>
+            If you <strong>CANNOT make it</strong>, please upload to our shared album a <strong>photo or video of us</strong>, plus a short <strong>selfie video of you</strong> (2–3 min) telling the story of when we met or a hilarious memory of us. <strong>Swearing warmly welcome! 🤬</strong>
+          </p>
+          <a href="https://photos.app.goo.gl/Et6YYn91dYCkNxH36" target="_blank" rel="noopener noreferrer" class="card-link card-link-gold">
+            <span lang-it>Carica su Google Photos 📸↗</span>
+            <span lang-en>Upload to Google Photos 📸↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- RSVP SECTION -->
     <section id="rsvp" class="section">
       <div class="rsvp-card">
@@ -504,10 +576,14 @@ const dishes = [
         </div>
 
         <p lang-it>
-          Compila il modulo qui sotto per farci sapere se verrai, quanti sarete e se hai bisogno di uno dei posti letto rimasti all'Albergo Ai Dossi.
+          Compila il modulo qui sotto (semplicissimo: <em>vieni a cena sì/no? ti serve un posto letto sì/no?</em>).
+          <br />
+          <strong style="color: var(--accent-gold);">⚠️ Nota sul posto letto:</strong> i posti letto gratuiti sono limitati e assegnati con priorità a chi viene da più lontano — <strong>richiedere il posto letto nel form NON lo garantisce automaticamente</strong> (<a href={`${baseUrl}/letti`} class="gold-link">vedi il Piano Letti aggiornato</a>).
         </p>
         <p lang-en>
-          Fill out the form below to let us know if you are coming, party size, and if you need one of the remaining beds!
+          Fill out the quick form below (super simple: <em>joining for dinner yes/no? need a bed yes/no?</em>).
+          <br />
+          <strong style="color: var(--accent-gold);">⚠️ Note on guest beds:</strong> free beds are limited and prioritized by travel distance — <strong>requesting a bed in the form does NOT automatically guarantee it</strong> (<a href={`${baseUrl}/letti`} class="gold-link">see the live Bed Planner</a>).
         </p>
         
         <div class="embedded-form-wrapper">
@@ -1421,6 +1497,58 @@ const dishes = [
   .highlight-card:hover {
     transform: translateY(-5px);
     border-color: var(--accent-gold);
+  }
+
+  .manifesto-card {
+    position: relative;
+  }
+
+  .manifesto-card.card-nogifts {
+    border-color: rgba(245, 158, 11, 0.55);
+    box-shadow: 0 12px 35px rgba(245, 158, 11, 0.14);
+  }
+
+  .manifesto-card.card-video {
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+
+  .manifesto-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .manifesto-pill.pill-green {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  .manifesto-pill.pill-gold {
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+
+  .manifesto-pill.pill-blue {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+
+  .card-link-gold {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.18));
+    border: 1px solid var(--accent-gold);
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    margin-top: auto;
+    align-self: flex-start;
   }
 
   .card-icon {

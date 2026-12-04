@@ -45,6 +45,16 @@ def test_home_has_party_date_and_rsvp_channels(dist):
     assert "29 Dicembre 2026" in html
     assert "chat.whatsapp.com/BCQDijWNCa45A6srlXpZjo" in html
     assert "t.me/+kx-bUGjBoFs0ODlk" in html
+    assert "photos.app.goo.gl/Et6YYn91dYCkNxH36" in html
+    assert "DAVVERO, NON SERVE" in html
+    assert "NON lo garantisce automaticamente" in html
+
+
+def test_faq_and_invitati_have_photos_link_and_no_gifts(dist):
+    for slug in ["faq", "invitati"]:
+        html = _page(dist, slug)
+        assert "photos.app.goo.gl/Et6YYn91dYCkNxH36" in html
+        assert "DAVVERO, NON SERVE" in html
 
 
 def test_dormire_shows_real_venue_address(dist):
@@ -77,8 +87,19 @@ def test_letti_cards_hide_default_party_night_dates(dist):
 
 def test_letti_does_not_leak_full_surnames(dist):
     html = _page(dist, "letti")
-    for surname in ["Pizzorni", "Carlesso", "Patrignani", "Verrecchia"]:
+    for surname in ["Pizzorni", "Carlesso", "Patrignani", "Verrecchia", "Angeli", "Bullini"]:
         assert surname not in html
+
+
+def test_letti_has_terse_28_29_matrix(dist):
+    html = _page(dist, "letti")
+    assert "Matrice camere 28 vs 29 Dicembre" in html
+    assert "Room Matrix Dec 28 vs 29" in html
+    assert "Notte 28 Dicembre" in html
+    assert "Notte 29 Dicembre" in html
+    assert "Martijn B." in html
+    assert "Francesco B. (singola)" in html
+    assert "Andrea D. A. (forse)" in html
 
 
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")

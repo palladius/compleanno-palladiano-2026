@@ -31,6 +31,8 @@ DEFAULT_CITY_NORMALIZATION = [
     {"pattern": "bologna", "location": "Bologna", "lat": 44.4949, "lng": 11.3426},
     {"pattern": "arzenta", "location": "Ferrara", "lat": 44.8381, "lng": 11.6198},
     {"pattern": "argenta", "location": "Ferrara", "lat": 44.8381, "lng": 11.6198},
+    {"pattern": "silver town", "location": "Ferrara", "lat": 44.8381, "lng": 11.6198},
+    {"pattern": "silvertown", "location": "Ferrara", "lat": 44.8381, "lng": 11.6198},
     {"pattern": "conselice", "location": "Ravenna", "lat": 44.4178, "lng": 12.2035},
     {"pattern": "san patrizio", "location": "Ravenna", "lat": 44.4178, "lng": 12.2035},
     {"pattern": "lugo", "location": "Ravenna", "lat": 44.4178, "lng": 12.2035},
@@ -101,8 +103,8 @@ def normalize_city(c, mappings=None):
     return loc
 
 
-def abbreviate_name(full_name: str) -> str:
-    """Converte 'Nome Cognome' in 'Nome C.' per privacy (es. 'Riccardo Carlesso' -> 'Riccardo C.')."""
+def abbreviate_name(full_name: str, surname_chars: int = 1) -> str:
+    """Converte 'Nome Cognome' in 'Nome C.' (o 'Nome Co.' con surname_chars>=2 per disambiguare)."""
     cleaned = re.sub(r"\d+", "", str(full_name or "")).strip()
     parts = [p.strip() for p in cleaned.split() if p.strip()]
     if not parts:
@@ -110,8 +112,66 @@ def abbreviate_name(full_name: str) -> str:
     if len(parts) == 1:
         return parts[0].title()
     first_name = parts[0].title()
-    initials = " ".join(f"{p[0].upper()}." for p in parts[1:] if p)
+    n = max(1, int(surname_chars))
+    if n == 1:
+        initials = " ".join(f"{p[0].upper()}." for p in parts[1:] if p)
+    else:
+        initials_list = [f"{p[0].upper()}." for p in parts[1:-1] if p]
+        last = parts[-1]
+        prefix = last[:n].capitalize()
+        initials_list.append(f"{prefix}.")
+        initials = " ".join(initials_list)
     return f"{first_name} {initials}"
+
+
+def _clean_name_key(full_name: str) -> str:
+    cleaned = re.sub(r"\d+", "", str(full_name or "")).strip()
+    return " ".join(cleaned.split()).lower()
+
+
+def abbreviate_names_unique(raw_names) -> dict[str, str]:
+    """Mappa _clean_name_key(nome) -> 'Nome C.', espandendo a 'Nome Co.' solo in caso di collisione."""
+    distinct: dict[str, str] = {}
+    for raw in raw_names:
+        key = _clean_name_key(raw)
+        if key and key not in distinct:
+            distinct[key] = raw
+
+    chars_by_key: dict[str, int] = {k: 1 for k in distinct}
+    for _ in range(10):
+        by_abbr: dict[str, list[str]] = {}
+        for k, raw in distinct.items():
+            abbr = abbreviate_name(raw, surname_chars=chars_by_key[k]).lower()
+            by_abbr.setdefault(abbr, []).append(k)
+        colliding = [k for ks in by_abbr.values() if len(ks) > 1 for k in ks]
+        if not colliding:
+            break
+        progressed = False
+        for k in colliding:
+            parts = [p for p in re.sub(r"\d+", "", distinct[k]).split() if p]
+            max_len = len(parts[-1]) if len(parts) >= 2 else 1
+            if chars_by_key[k] < max_len:
+                chars_by_key[k] += 1
+                progressed = True
+        if not progressed:
+            break
+
+    return {
+        k: abbreviate_name(raw, surname_chars=chars_by_key[k])
+        for k, raw in distinct.items()
+    }
+
+
+def parse_hashtags(raw: str) -> list[str]:
+    """Converte 'labs, bologna, #goliardia' in ['labs', 'bologna', 'goliardia']."""
+    if not raw:
+        return []
+    out: list[str] = []
+    for tok in re.split(r"[,;\s]+", str(raw)):
+        t = tok.strip().lstrip("#").lower()
+        if t and t not in out:
+            out.append(t)
+    return out
 
 
 def load_nicknames(file_path=NICKNAMES_FILE) -> dict[str, dict[str, str]]:
@@ -157,6 +217,21 @@ def build_guests_data(
     nicknames_map = load_nicknames(nicknames_path)
     verbal_rows = load_verbal_guests(verbal_path)
 
+    all_raw_names: list[str] = []
+    for row in rows:
+        att = str(row.get("Ci sarai martedi 29 Dicembre 2026?", "")).lower()
+        if not ("si" in att or "sì" in att or "forse" in att):
+            continue
+        rn = str(row.get("Nome e Cognome", "")).strip()
+        if rn:
+            all_raw_names.append(rn)
+        comp_raw = str(row.get("Nomi degli eventuali accompagnatori (+1 e/o figli)", "")).strip()
+        if comp_raw:
+            for comp_line in re.split(r"[\n,;]+", comp_raw):
+                if comp_line.strip():
+                    all_raw_names.append(comp_line.strip())
+    unique_abbr_map = abbreviate_names_unique(all_raw_names)
+
     confirmed_list = []
     maybe_form_list = []
     seen_names_c = set()
@@ -172,15 +247,21 @@ def build_guests_data(
             continue
 
         raw_name = str(row.get("Nome e Cognome", "")).strip()
-        nome_c = abbreviate_name(raw_name)
+        base_abbr = abbreviate_name(raw_name)
+        nome_c = unique_abbr_map.get(_clean_name_key(raw_name)) or base_abbr
         if not nome_c:
             continue
 
-        meta = nicknames_map.get(nome_c.lower(), {})
+        meta = (
+            nicknames_map.get(raw_name.lower())
+            or nicknames_map.get(nome_c.lower())
+            or nicknames_map.get(base_abbr.lower(), {})
+        )
         nickname = meta.get("nickname", "")
         group = meta.get("gruppo", "")
         role_badge = meta.get("role_badge", "")
         music_note = meta.get("music_note", "")
+        explicit_hashtags = parse_hashtags(meta.get("hashtags", ""))
 
         raw_city = str(row.get("Da dove vieni/viaggi?", "")).strip()
         region, _ = resolve_location(raw_city, mappings)
@@ -198,10 +279,15 @@ def build_guests_data(
         promoted_friends = []
         if companions_raw:
             for comp_line in re.split(r"[\n,;]+", companions_raw):
-                comp_abbr = abbreviate_name(comp_line)
+                comp_base = abbreviate_name(comp_line)
+                comp_abbr = unique_abbr_map.get(_clean_name_key(comp_line)) or comp_base
                 if not comp_abbr:
                     continue
-                comp_meta = nicknames_map.get(comp_abbr.lower(), {})
+                comp_meta = (
+                    nicknames_map.get(comp_line.strip().lower())
+                    or nicknames_map.get(comp_abbr.lower())
+                    or nicknames_map.get(comp_base.lower(), {})
+                )
                 if comp_meta.get("promote_companion", "").lower() == "true":
                     promoted_friends.append((comp_abbr, comp_meta))
 
@@ -242,6 +328,7 @@ def build_guests_data(
             "group": group,
             "role_badge": role_badge,
             "music_note": music_note,
+            "hashtags": explicit_hashtags,
         }
 
         target_list = confirmed_list if status == "confirmed" else maybe_form_list
@@ -270,6 +357,7 @@ def build_guests_data(
                 "group": friend_meta.get("gruppo", ""),
                 "role_badge": friend_meta.get("role_badge", ""),
                 "music_note": friend_meta.get("music_note", ""),
+                "hashtags": parse_hashtags(friend_meta.get("hashtags", "")),
             }
             target_list.append(f_entry)
             seen_names_c.add(friend_abbr.lower())
@@ -306,6 +394,7 @@ def build_guests_data(
             "role_badge": "",
             "music_note": "",
             "emoji": v.get("emoji", "⏳"),
+            "hashtags": parse_hashtags(v.get("hashtags", "")),
         })
 
     confirmed_heads = sum(g["party_size"] for g in confirmed_list)

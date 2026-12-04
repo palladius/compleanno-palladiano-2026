@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-12-04",
   "summary": {
-    "total_rooms": 17,
-    "total_capacity": 62,
-    "confirmed_beds": 22,
+    "total_rooms": 18,
+    "total_capacity": 72,
+    "confirmed_beds": 24,
     "maybe_beds": 1,
-    "allocated_beds": 23,
-    "dec28_guests": 3,
-    "dec29_guests": 23,
+    "allocated_beds": 25,
+    "dec28_guests": 4,
+    "dec29_guests": 25,
     "structures": [
       {
         "name": "Ristorante Ai Dossi",
         "rooms_count": 12,
         "capacity": 32,
-        "occupied": 23,
-        "confirmed": 22,
+        "occupied": 25,
+        "confirmed": 24,
         "maybe": 1
       },
       {
@@ -29,6 +29,14 @@
         "name": "B&B 2 • Tenuta Garusola",
         "rooms_count": 2,
         "capacity": 24,
+        "occupied": 0,
+        "confirmed": 0,
+        "maybe": 0
+      },
+      {
+        "name": "Albergo di Argenta • Hotel Centrale",
+        "rooms_count": 1,
+        "capacity": 10,
         "occupied": 0,
         "confirmed": 0,
         "maybe": 0
@@ -141,7 +149,7 @@
     {
       "id": "DOSSI-T3",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 3 (2+1 Di Fronte) • Famiglia Nicola + 3 🐶",
+      "room_name": "Tripla 3 (2+1 Di Fronte) • Famiglia Nicola G. + 3 🐶",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
       "compact_label": "Nicola+3",
@@ -156,7 +164,7 @@
       "has_early_arrival": false,
       "occupants": [
         {
-          "display_name": "Nicola",
+          "display_name": "Nicola G.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
@@ -195,7 +203,7 @@
       "room_name": "Tripla 4 (2+1 Separati) • Burattino & Marche (dal 28)",
       "room_type": "Doppia Letti Separati (2)",
       "short_type": "Doppia (3)",
-      "compact_label": "Fabio + Luca",
+      "compact_label": "Fabio + Luca Fe.",
       "stay_notes": [
         "dal 28: Fabio"
       ],
@@ -217,7 +225,7 @@
           "stay_label": "dal 28"
         },
         {
-          "display_name": "Luca F.",
+          "display_name": "Luca Fe.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
@@ -232,7 +240,7 @@
       "room_name": "Tripla 5 (2+1 Separati) • Milano Express",
       "room_type": "Doppia Letti Separati (2)",
       "short_type": "Doppia (3)",
-      "compact_label": "Luca + Ludovico",
+      "compact_label": "Luca Fr. + Ludovico",
       "stay_notes": [],
       "capacity": 3,
       "occupied": 2,
@@ -244,7 +252,7 @@
       "has_early_arrival": false,
       "occupants": [
         {
-          "display_name": "Luca F.",
+          "display_name": "Luca Fr.",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",
@@ -378,8 +386,8 @@
       "stay_notes": [],
       "capacity": 2,
       "occupied": 1,
-      "status": "maybe",
-      "status_label": "🟡 IN FORSE",
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
@@ -398,20 +406,29 @@
     {
       "id": "DOSSI-P2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Disponibile / Appoggio",
+      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Equipaggio Riviera (20%)",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
-      "compact_label": "",
+      "compact_label": "Andrea",
       "stay_notes": [],
       "capacity": 2,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
+      "occupied": 1,
+      "status": "maybe",
+      "status_label": "🟡 IN FORSE",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": []
+      "occupants": [
+        {
+          "display_name": "Andrea D. A.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        }
+      ]
     },
     {
       "id": "DOSSI-P3",
@@ -434,20 +451,31 @@
     {
       "id": "DOSSI-P4",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 4 (Di Fronte) • Disponibile",
+      "room_name": "Piazza e Mezzo 4 (Di Fronte) • Martijn (dal 28)",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
-      "compact_label": "",
-      "stay_notes": [],
+      "compact_label": "Martijn",
+      "stay_notes": [
+        "dal 28"
+      ],
       "capacity": 2,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
-      "check_in": "2026-12-29",
+      "occupied": 1,
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
+      "check_in": "2026-12-28",
       "check_out": "2026-12-30",
-      "nights": 1,
-      "has_early_arrival": false,
-      "occupants": []
+      "nights": 2,
+      "has_early_arrival": true,
+      "occupants": [
+        {
+          "display_name": "Martijn B.",
+          "nickname": "",
+          "check_in": "2026-12-28",
+          "check_out": "2026-12-30",
+          "nights": 2,
+          "stay_label": "dal 28"
+        }
+      ]
     },
     {
       "id": "BNB1-1",
@@ -530,6 +558,24 @@
       "compact_label": "",
       "stay_notes": [],
       "capacity": 20,
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
+      "check_in": "2026-12-29",
+      "check_out": "2026-12-30",
+      "nights": 1,
+      "has_early_arrival": false,
+      "occupants": []
+    },
+    {
+      "id": "ARG-01..05",
+      "structure": "Albergo di Argenta • Hotel Centrale",
+      "room_name": "Camere Backup Sicurezza • Hotel Centrale Argenta",
+      "room_type": "Singola / Matr / Tripla (Garusola)",
+      "short_type": "Camere (10)",
+      "compact_label": "",
+      "stay_notes": [],
+      "capacity": 10,
       "occupied": 0,
       "status": "free",
       "status_label": "⚪ LIBERA",

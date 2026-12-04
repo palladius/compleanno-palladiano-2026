@@ -8,36 +8,112 @@ const publicFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe7pxMlIpxkDulRh
 
 const { summary, rooms, updated_at } = bedsData;
 
-const STRUCTURE_META: Record<string, { icon: string; slug: string; desc_it: string; desc_en: string }> = {
+interface StructureMeta {
+  icon: string;
+  slug: string;
+  subtitle?: string;
+  desc_it: string;
+  desc_en: string;
+  address?: string;
+  maps_url?: string;
+  phone?: string;
+  phone_tel?: string;
+  website_url?: string;
+  website_label?: string;
+  distance_it?: string;
+  distance_en?: string;
+}
+
+const STRUCTURE_META: Record<string, StructureMeta> = {
   "Ristorante Ai Dossi": {
     icon: "🍽️",
     slug: "dossi",
-    desc_it: "12 camere sopra la location (5 Triple 2+1, 3 Matrimoniali, 4 a 1 Piazza e Mezzo = 25–29 posti) — zero passi dopo il brindisi!",
-    desc_en: "12 rooms right above the venue (5 Triples 2+1, 3 Doubles, 4 French/Queen = 25–29 beds) — zero steps after the toast!",
+    subtitle: "Albergo Ristorante Ai Dossi (Sede Festa)",
+    desc_it: "12 camere direttamente di fronte/sopra la sala del banchetto (5 Triple 2+1, 3 Matrimoniali, 4 a 1 Piazza e Mezzo = 25–29 posti) — zero passi dopo il brindisi!",
+    desc_en: "12 rooms right across/above the banquet hall (5 Triples 2+1, 3 Doubles, 4 French/Queen = 25–29 beds) — zero steps after the toast!",
+    address: "Via 8 Settembre 1944, 28 – 44011 Filo di Argenta (FE)",
+    maps_url: "https://www.google.com/maps/place/Ai+Dossi+Ristorante+Albergo/@44.5876103,11.9251564,17z/data=!4m6!3m5!1s0x477e114004cd3f2f:0xc1734f9bdd22ff6e!8m2!3d44.5876103!4d11.9251564!16s%2Fg%2F119wmhxcn",
+    phone: "0532 856241",
+    phone_tel: "+390532856241",
+    website_url: "https://www.aidossi.it/albergo.html",
+    website_label: "aidossi.it/albergo.html",
+    distance_it: "0 m • Di fronte al Ristorante!",
+    distance_en: "0 m • On-site at the Restaurant!",
   },
   "B&B 1 • Filo": {
     icon: "🏡",
     slug: "bb",
-    desc_it: "B&B convenzionato a Filo: 3 camere matrimoniali trasformabili in doppie a letti separati (6 posti letto).",
-    desc_en: "Partner B&B in Filo: 3 double rooms convertible into twin beds (6 beds total).",
+    subtitle: "B&B Agli Ulivi (5.0 ⭐)",
+    desc_it: "B&B Agli Ulivi a Filo: 3 camere matrimoniali trasformabili in doppie a letti separati (6 posti letto).",
+    desc_en: "B&B Agli Ulivi in Filo: 3 double rooms convertible into twin beds (6 beds total).",
+    address: "Via Maria Margotti, 138 – 44011 Filo di Argenta (FE)",
+    maps_url: "https://www.google.com/maps/search/?api=1&query=B%26b+Agli+Ulivi+Via+Maria+Margotti+138+Argenta+FE",
+    phone: "+39 370 316 8245",
+    phone_tel: "+393703168245",
+    website_url: "https://hotelsemiliaromagna.net/",
+    website_label: "hotelsemiliaromagna.net",
+    distance_it: "~650 m dal Ristorante (1 min in auto / 8 min a piedi)",
+    distance_en: "~650 m from Restaurant (1 min drive / 8 min walk)",
   },
   "B&B 2 • Tenuta Garusola": {
     icon: "🌾",
     slug: "garusiola",
+    subtitle: "Tenuta Garusola (Agriturismo & Appartamento)",
     desc_it: "Tenuta Garusola: 1 Appartamento (4+ pax) + 10 camere tra singole, matrimoniali e triple (~24+ posti).",
     desc_en: "Tenuta Garusola: 1 Apartment (4+ guests) + 10 single, double, and triple rooms (~24+ beds).",
+    address: "Via Garusola, 3 – 44011 Filo di Argenta (FE)",
+    maps_url: "https://www.google.com/maps/search/?api=1&query=Tenuta+Garusola+Via+Garusola+3+Filo+Argenta+FE",
+    phone: "0532 806092",
+    phone_tel: "+390532806092",
+    website_url: "https://www.tenutagarusola.it/",
+    website_label: "tenutagarusola.it",
+    distance_it: "~1,8 km dal Ristorante (3 min in auto)",
+    distance_en: "~1.8 km from Restaurant (3 min drive)",
+  },
+  "Albergo di Argenta • Hotel Centrale": {
+    icon: "🏨",
+    slug: "argenta",
+    subtitle: "Hotel Centrale Argenta (Backup di Sicurezza)",
+    desc_it: "Albergo di sicurezza nel centro di Argenta per eventuale overflow o prenotazioni autonome.",
+    desc_en: "Backup hotel in downtown Argenta for extra overflow or independent bookings.",
+    address: "Via Gustavo Bianchi, 1/D – 44011 Argenta (FE)",
+    maps_url: "https://www.google.com/maps/search/?api=1&query=Hotel+Centrale+Via+Gustavo+Bianchi+1D+Argenta+FE",
+    phone: "0532 852694",
+    phone_tel: "+390532852694",
+    website_url: "https://www.google.com/maps/search/?api=1&query=Hotel+Centrale+Via+Gustavo+Bianchi+1D+Argenta+FE",
+    website_label: "Scheda Google Maps",
+    distance_it: "~13 km dal Ristorante (15 min in auto lungo SP48)",
+    distance_en: "~13 km from Restaurant (15 min drive via SP48)",
   },
   "B&B": {
     icon: "🏡",
     slug: "bb",
-    desc_it: "Alloggi B&B convenzionati a Filo (3 camere matrimoniali/doppie = 6 posti).",
-    desc_en: "Partner B&B rooms in Filo (3 double/twin rooms = 6 beds).",
+    subtitle: "B&B Agli Ulivi (Filo)",
+    desc_it: "Alloggi B&B Agli Ulivi a Filo (3 camere matrimoniali/doppie = 6 posti).",
+    desc_en: "Partner B&B Agli Ulivi in Filo (3 double/twin rooms = 6 beds).",
+    address: "Via Maria Margotti, 138 – 44011 Filo di Argenta (FE)",
+    maps_url: "https://www.google.com/maps/search/?api=1&query=B%26b+Agli+Ulivi+Via+Maria+Margotti+138+Argenta+FE",
+    phone: "+39 370 316 8245",
+    phone_tel: "+393703168245",
+    website_url: "https://hotelsemiliaromagna.net/",
+    website_label: "hotelsemiliaromagna.net",
+    distance_it: "~650 m dal Ristorante (1 min in auto / 8 min a piedi)",
+    distance_en: "~650 m from Restaurant (1 min drive / 8 min walk)",
   },
   "Garusiola": {
     icon: "🌾",
     slug: "garusiola",
+    subtitle: "Tenuta Garusola",
     desc_it: "Tenuta Garusola: 1 Appartamento + 10 camere tra singole, matrimoniali e triple.",
     desc_en: "Tenuta Garusola: 1 Apartment + 10 single, double, and triple rooms.",
+    address: "Via Garusola, 3 – 44011 Filo di Argenta (FE)",
+    maps_url: "https://www.google.com/maps/search/?api=1&query=Tenuta+Garusola+Via+Garusola+3+Filo+Argenta+FE",
+    phone: "0532 806092",
+    phone_tel: "+390532806092",
+    website_url: "https://www.tenutagarusola.it/",
+    website_label: "tenutagarusola.it",
+    distance_it: "~1,8 km dal Ristorante (3 min in auto)",
+    distance_en: "~1.8 km from Restaurant (3 min drive)",
   },
   "Da Assegnare": {
     icon: "🧭",
@@ -54,6 +130,43 @@ const groupedStructures = summary.structures.map((st) => ({
 }));
 
 const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summary.allocated_beds);
+
+const dossiRooms = rooms.filter((r) => r.structure === 'Ristorante Ai Dossi');
+const dossiCap = dossiRooms.reduce((acc, r) => acc + r.capacity, 0);
+const dossiOccupiedRooms28 = dossiRooms.filter((r) =>
+  r.occupants.some((o) => o.check_in <= '2026-12-28' && o.check_out > '2026-12-28')
+).length;
+const dossiOccupiedRooms29 = dossiRooms.filter((r) =>
+  r.occupants.some((o) => o.check_in <= '2026-12-29' && o.check_out > '2026-12-29')
+).length;
+
+function nightStatsForRoom(room: (typeof rooms)[number], nightDate: string) {
+  const present = room.occupants.filter(
+    (o) => o.check_in <= nightDate && o.check_out > nightDate
+  );
+  const conf = room.status === 'maybe' ? 0 : present.length;
+  const maybe = room.status === 'maybe' ? present.length : 0;
+  const names = present.map((o) => o.display_name).join(', ');
+  return { present, conf, maybe, total: present.length, names };
+}
+
+const dossiMatrixRows = dossiRooms.map((room) => ({
+  room,
+  n28: nightStatsForRoom(room, '2026-12-28'),
+  n29: nightStatsForRoom(room, '2026-12-29'),
+}));
+
+const dossi28Conf = dossiMatrixRows.reduce((acc, r) => acc + r.n28.conf, 0);
+const dossi28Maybe = dossiMatrixRows.reduce((acc, r) => acc + r.n28.maybe, 0);
+const dossi28Total = dossi28Conf + dossi28Maybe;
+
+const dossi29Conf = dossiMatrixRows.reduce((acc, r) => acc + r.n29.conf, 0);
+const dossi29Maybe = dossiMatrixRows.reduce((acc, r) => acc + r.n29.maybe, 0);
+const dossi29Total = dossi29Conf + dossi29Maybe;
+
+const externalStructures = groupedStructures.filter((st) => st.name !== 'Ristorante Ai Dossi');
+const externalCap = externalStructures.reduce((acc, st) => acc + st.capacity, 0);
+const externalOcc = externalStructures.reduce((acc, st) => acc + st.occupied, 0);
 ---
 
 <Layout title="Piano Letti & Camere | 50° Compleanno Palladiano 🛏️" currentPage="letti">
@@ -139,6 +252,136 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
       </div>
     </section>
 
+    <!-- TERSE 28 vs 29 ROOM OCCUPANCY MATRIX -->
+    <section class="terse-matrix-section" aria-label="Matrice camere 28 vs 29 Dicembre">
+      <div class="matrix-summary-grid">
+        <div class="matrix-day-card">
+          <div class="matrix-day-head">
+            <span class="matrix-day-title" lang-it>Notte 28 Dicembre</span>
+            <span class="matrix-day-title" lang-en>Night of Dec 28</span>
+            <span class="matrix-day-stat"><strong>{dossi28Total}</strong> / {dossiCap} Dossi</span>
+          </div>
+          <div class="matrix-bar-track" aria-hidden="true">
+            {dossi28Conf > 0 && (
+              <div class="matrix-seg-conf" style={`width: ${(dossi28Conf / dossiCap) * 100}%`}></div>
+            )}
+            {dossi28Maybe > 0 && (
+              <div class="matrix-seg-maybe" style={`width: ${(dossi28Maybe / dossiCap) * 100}%`}></div>
+            )}
+          </div>
+          <p class="matrix-day-sub">
+            <span lang-it>{dossiOccupiedRooms28} camere su {dossiRooms.length} • {dossiCap - dossi28Total} letti liberi</span>
+            <span lang-en>{dossiOccupiedRooms28} of {dossiRooms.length} rooms • {dossiCap - dossi28Total} beds free</span>
+          </p>
+        </div>
+
+        <div class="matrix-day-card">
+          <div class="matrix-day-head">
+            <span class="matrix-day-title" lang-it>Notte 29 Dicembre</span>
+            <span class="matrix-day-title" lang-en>Night of Dec 29</span>
+            <span class="matrix-day-stat"><strong>{dossi29Total}</strong> / {dossiCap} Dossi</span>
+          </div>
+          <div class="matrix-bar-track" aria-hidden="true">
+            {dossi29Conf > 0 && (
+              <div class="matrix-seg-conf" style={`width: ${(dossi29Conf / dossiCap) * 100}%`}></div>
+            )}
+            {dossi29Maybe > 0 && (
+              <div class="matrix-seg-maybe" style={`width: ${(dossi29Maybe / dossiCap) * 100}%`}></div>
+            )}
+          </div>
+          <p class="matrix-day-sub">
+            <span lang-it>{dossi29Conf} confermati + {dossi29Maybe} in forse • {dossiOccupiedRooms29}/{dossiRooms.length} camere ({dossiCap - dossi29Total} posti liberi)</span>
+            <span lang-en>{dossi29Conf} confirmed + {dossi29Maybe} maybe • {dossiOccupiedRooms29}/{dossiRooms.length} rooms ({dossiCap - dossi29Total} beds free)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="matrix-card">
+        <div class="matrix-header">
+          <h2 class="matrix-heading">
+            <span lang-it>Ai Dossi — Matrice camere 28 vs 29 Dicembre</span>
+            <span lang-en>Ai Dossi — Room Matrix Dec 28 vs 29</span>
+          </h2>
+          <div class="matrix-legend">
+            <span class="matrix-leg"><span class="mpip mpip-c"></span><span lang-it>Conf.</span><span lang-en>Conf.</span></span>
+            <span class="matrix-leg"><span class="mpip mpip-m"></span><span lang-it>Forse</span><span lang-en>Maybe</span></span>
+            <span class="matrix-leg"><span class="mpip mpip-f"></span><span lang-it>Libero</span><span lang-en>Free</span></span>
+          </div>
+        </div>
+
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>
+                  <span lang-it>Camera</span>
+                  <span lang-en>Room</span>
+                </th>
+                <th>
+                  <span lang-it>28 Dic ({dossi28Total} pax)</span>
+                  <span lang-en>Dec 28 ({dossi28Total} pax)</span>
+                </th>
+                <th>
+                  <span lang-it>29 Dic ({dossi29Total} pax)</span>
+                  <span lang-en>Dec 29 ({dossi29Total} pax)</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {dossiMatrixRows.map(({ room, n28, n29 }) => (
+                <tr>
+                  <td class="matrix-cam-cell">
+                    <span class="matrix-cid">{room.id}</span>
+                    <span class="matrix-ctype">{room.short_type}</span>
+                  </td>
+                  <td>
+                    <div class="matrix-night-cell">
+                      <span class="matrix-pips" aria-label={`${n28.total} su ${room.capacity} occupati il 28 dicembre`}>
+                        {Array.from({ length: room.capacity }).map((_, i) => (
+                          <span class={`mpip ${i < n28.conf ? 'mpip-c' : i < n28.total ? 'mpip-m' : 'mpip-f'}`}></span>
+                        ))}
+                      </span>
+                      <span class={`matrix-who ${n28.total === 0 ? 'dim' : ''}`}>
+                        {n28.names || '—'}
+                      </span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="matrix-night-cell">
+                      <span class="matrix-pips" aria-label={`${n29.total} su ${room.capacity} occupati il 29 dicembre`}>
+                        {Array.from({ length: room.capacity }).map((_, i) => (
+                          <span class={`mpip ${i < n29.conf ? 'mpip-c' : i < n29.total ? 'mpip-m' : 'mpip-f'}`}></span>
+                        ))}
+                      </span>
+                      <span class={`matrix-who ${n29.total === 0 ? 'dim' : ''}`}>
+                        {n29.names
+                          ? `${n29.names}${room.status === 'maybe' ? ' (forse)' : room.short_type.startsWith('Piazza e Mezzo') && n29.total === 1 ? ' (singola)' : ''}`
+                          : <><span lang-it>Libera</span><span lang-en>Free</span></>}
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="matrix-ext-strip">
+          <span class="matrix-ext-label">
+            <span lang-it><strong>Backup esterni</strong> ({externalOcc} / {externalCap} posti usati):</span>
+            <span lang-en><strong>External backup</strong> ({externalOcc} / {externalCap} beds used):</span>
+          </span>
+          <div class="matrix-ext-pills">
+            {externalStructures.map((st) => (
+              <button type="button" class="matrix-ext-pill" data-jump-structure={st.meta.slug}>
+                {st.meta.icon} {st.name}: {st.occupied}/{st.capacity}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FILTER & SEARCH CONTROLS -->
     <section class="controls-bar">
       <div class="filter-pills" role="tablist" aria-label="Filtra camere">
@@ -184,16 +427,43 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
           <div class="structure-title-row">
             <span class="structure-emoji">{st.meta.icon}</span>
             <div>
-              <h2>{st.name}</h2>
+              <div class="structure-heading-line">
+                <h2>{st.name}</h2>
+                {st.meta.subtitle && <span class="structure-subtitle-pill">{st.meta.subtitle}</span>}
+              </div>
               <p class="structure-desc">
                 <span lang-it>{st.meta.desc_it}</span>
                 <span lang-en>{st.meta.desc_en}</span>
               </p>
+              {(st.meta.address || st.meta.phone || st.meta.website_url || st.meta.distance_it) && (
+                <div class="structure-logistics-bar">
+                  {st.meta.distance_it && (
+                    <span class="logistics-pill pill-distance" title="Distanza dal Ristorante Ai Dossi">
+                      🚗 <span lang-it>{st.meta.distance_it}</span><span lang-en>{st.meta.distance_en || st.meta.distance_it}</span>
+                    </span>
+                  )}
+                  {st.meta.address && (
+                    <a href={st.meta.maps_url} target="_blank" rel="noopener noreferrer" class="logistics-pill pill-address" title="Apri indirizzo su Google Maps">
+                      📍 {st.meta.address}
+                    </a>
+                  )}
+                  {st.meta.phone && (
+                    <a href={`tel:${st.meta.phone_tel || st.meta.phone}`} class="logistics-pill pill-phone" title="Chiama la struttura">
+                      ☎️ {st.meta.phone}
+                    </a>
+                  )}
+                  {st.meta.website_url && (
+                    <a href={st.meta.website_url} target="_blank" rel="noopener noreferrer" class="logistics-pill pill-web" title="Visita il sito o la scheda della struttura">
+                      🌐 {st.meta.website_label || 'Sito Web'} ↗
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
           <div class="structure-totals">
             <span class="total-badge">{st.rooms_count} {st.rooms_count === 1 ? 'camera' : 'camere'}</span>
-            <span class="total-badge gold">{st.occupied} {st.occupied === 1 ? 'letto' : 'letti'}</span>
+            <span class="total-badge gold">{st.occupied} / {st.capacity} {st.capacity === 1 ? 'letto' : 'letti'}</span>
           </div>
         </div>
 
@@ -293,7 +563,7 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
   <script is:inline>
     (function () {
       const filterBtns = document.querySelectorAll('.filter-pill');
-      const jumpChips = document.querySelectorAll('.structure-chip');
+      const jumpChips = document.querySelectorAll('[data-jump-structure]');
       const searchInput = document.getElementById('bedSearchInput');
       const sections = document.querySelectorAll('.structure-section');
       const noResults = document.getElementById('noBedsFound');
@@ -616,6 +886,65 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
     font-size: 0.92rem;
   }
 
+  .structure-heading-line {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.2rem;
+  }
+
+  .structure-subtitle-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 0.18rem 0.65rem;
+    border-radius: 9999px;
+  }
+
+  .structure-logistics-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .logistics-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+
+  a.logistics-pill:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .logistics-pill.pill-distance {
+    background: rgba(16, 185, 129, 0.13);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #34d399;
+    font-weight: 700;
+  }
+
+  .logistics-pill.pill-web {
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+  }
+
   .structure-totals {
     display: flex;
     gap: 0.5rem;
@@ -934,5 +1263,249 @@ const freeTargetBeds = Math.max(0, (fomoStats.total_accomodation || 25) - summar
     background: rgba(245, 158, 11, 0.12);
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
+  }
+
+  /* TERSE 28 vs 29 MATRIX */
+  .terse-matrix-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .matrix-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .matrix-day-card,
+  .matrix-card {
+    background: linear-gradient(150deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+  }
+
+  .matrix-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .matrix-day-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+
+  .matrix-day-stat {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .matrix-day-stat strong {
+    font-size: 1.15rem;
+    color: var(--text-light);
+  }
+
+  .matrix-bar-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .matrix-seg-conf {
+    background: #10b981;
+    height: 100%;
+  }
+
+  .matrix-seg-maybe {
+    background: #f59e0b;
+    height: 100%;
+  }
+
+  .matrix-day-sub {
+    margin: 0.45rem 0 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .matrix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .matrix-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  .matrix-legend {
+    display: flex;
+    gap: 0.85rem;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .matrix-leg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .mpip {
+    width: 10px;
+    height: 10px;
+    border-radius: 2.5px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .mpip-c {
+    background: #10b981;
+  }
+
+  .mpip-m {
+    background: #f59e0b;
+  }
+
+  .mpip-f {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .matrix-table-wrap {
+    overflow-x: auto;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+
+  .matrix-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: 0 0.5rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .matrix-table td {
+    padding: 0.42rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: middle;
+  }
+
+  .matrix-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .matrix-cam-cell {
+    white-space: nowrap;
+  }
+
+  .matrix-cid {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    display: inline-block;
+    min-width: 74px;
+  }
+
+  .matrix-ctype {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-left: 0.35rem;
+  }
+
+  .matrix-night-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 150px;
+  }
+
+  .matrix-pips {
+    display: inline-flex;
+    gap: 3px;
+    min-width: 50px;
+    flex-shrink: 0;
+  }
+
+  .matrix-who {
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .matrix-who.dim {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .matrix-ext-strip {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .matrix-ext-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .matrix-ext-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .matrix-ext-pill:hover {
+    border-color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  @media (max-width: 680px) {
+    .matrix-summary-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .matrix-ctype {
+      display: none;
+    }
   }
 </style>

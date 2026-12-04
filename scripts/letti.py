@@ -38,7 +38,7 @@ try:
 except ImportError:  # pragma: no cover
     pass
 
-from crunch_csv import abbreviate_name
+from crunch_csv import abbreviate_name, abbreviate_names_unique, _clean_name_key
 
 DEFAULT_TRIX_MAGICO_ID = "1bJ5Ae1zAyR9NfkM9BUQIo6JBO8Pp0uxKGX0tiZlangM"
 SHEET_ID = os.getenv("LETTI_SHEET_ID") or os.getenv("TRIX_MAGICO_ID") or DEFAULT_TRIX_MAGICO_ID
@@ -71,6 +71,7 @@ STRUTTURE = [
     "Ristorante Ai Dossi",
     "B&B 1 • Filo",
     "B&B 2 • Tenuta Garusola",
+    "Albergo di Argenta • Hotel Centrale",
     "Da Assegnare",
 ]
 
@@ -136,10 +137,10 @@ DEFAULT_ROOMS: list[dict[str, str]] = [
     {
         "StanzaID": "DOSSI-T3",
         "Struttura": "Ristorante Ai Dossi",
-        "NomeStanza": "Tripla 3 (2+1 Di Fronte) • Famiglia Nicola + 3 🐶",
+        "NomeStanza": "Tripla 3 (2+1 Di Fronte) • Famiglia Nicola Guglielmi + 3 🐶",
         "Tipologia": "Tripla 2+1 (1 Matr + 1 Sing)",
         "PostiMax": "4",
-        "Ospiti": "Nicola, Familiare Nicola 2, Familiare Nicola 3, Familiare Nicola 4",
+        "Ospiti": "Nicola Guglielmi, Familiare Nicola 2, Familiare Nicola 3, Familiare Nicola 4",
         "Soprannomi": "",
         "PostiOccupati": "4",
         "CheckIn": "2026-12-29",
@@ -147,7 +148,7 @@ DEFAULT_ROOMS: list[dict[str, str]] = [
         "Notti": "1",
         "EmailContatto": "TODO_EMAIL_NICOLA",
         "Stato": "🟢 CONFERMATO",
-        "Note": "Nicola + 3 famiglia (+ cane 🐶?): Tripla 2+1 di fronte (o + DOSSI-P2 / Appartamento Garusola). Chiedere a Jasmin se è dog-friendly; mancano email + nomi dei 3",
+        "Note": "Nicola Guglielmi + 3 famiglia (+ cane 🐶?): Tripla 2+1 di fronte (o + DOSSI-P2 / Appartamento Garusola). Chiedere a Jasmin se è dog-friendly; mancano email + nomi dei 3",
     },
     {
         "StanzaID": "DOSSI-T4",
@@ -375,6 +376,23 @@ DEFAULT_ROOMS: list[dict[str, str]] = [
         "Stato": "⚪ LIBERA",
         "Note": "10 camere aggiuntive (singole, matrimoniali e triple) alla Tenuta Garusola (~20+ posti)",
     },
+    # --- 4. ALBERGO DI ARGENTA • HOTEL CENTRALE (Backup di sicurezza a ~13 km / 15 min) ---
+    {
+        "StanzaID": "ARG-01..05",
+        "Struttura": "Albergo di Argenta • Hotel Centrale",
+        "NomeStanza": "Camere Backup Sicurezza • Hotel Centrale Argenta",
+        "Tipologia": "Singola / Matr / Tripla (Garusola)",
+        "PostiMax": "10",
+        "Ospiti": "",
+        "Soprannomi": "",
+        "PostiOccupati": "0",
+        "CheckIn": "2026-12-29",
+        "CheckOut": "2026-12-30",
+        "Notti": "1",
+        "EmailContatto": "",
+        "Stato": "⚪ LIBERA",
+        "Note": "Backup di sicurezza ad Argenta centro (Via Gustavo Bianchi 1/D, tel. 0532 852694, ~13 km / 15 min da Ai Dossi)",
+    },
 ]
 
 
@@ -415,6 +433,7 @@ def parse_occupants(
     default_checkin: str,
     default_checkout: str,
     default_nights: int,
+    name_map: dict[str, str] | None = None,
 ) -> list[dict]:
     """Parsa la stringa 'Ospiti' e produce la lista sanitizzata per il sito pubblico."""
     names = [p.strip() for p in re.split(r"[,;\n]+", raw_ospiti or "") if p.strip()]
@@ -442,7 +461,7 @@ def parse_occupants(
             else:
                 display = "Familiare"
         else:
-            display = abbreviate_name(cleaned)
+            display = (name_map or {}).get(_clean_name_key(cleaned)) or abbreviate_name(cleaned)
 
         nick = nicks[idx] if idx < len(nicks) else ""
         occupants.append({
@@ -476,15 +495,22 @@ def short_room_type(room_type: str, capacity: int) -> str:
 
 
 def _split_display(display_name: str) -> tuple[str, str]:
-    """'Paolo P.' -> ('Paolo', 'P'); 'Kate' -> ('Kate', ''); 'Familiare N.' -> ('Familiare', '')."""
+    """'Paolo P.' -> ('Paolo', 'P'); 'Luca Fe.' -> ('Luca', 'FE'); 'Kate' -> ('Kate', '')."""
     parts = (display_name or "").split()
     if not parts:
         return "", ""
     first = parts[0]
     if first.lower() == "familiare":
         return first, ""
-    initials = [p.rstrip(".") for p in parts[1:] if re.fullmatch(r"[A-Za-zÀ-ÿ]\.?", p)]
+    initials = [p.rstrip(".") for p in parts[1:] if re.fullmatch(r"[A-Za-zÀ-ÿ]{1,6}\.?", p)]
     return first, (initials[0].upper() if initials else "")
+
+
+def _compact_person_label(first: str, init: str) -> str:
+    """Usa solo il nome se iniziale a 1 lettera ('Fabio'), oppure 'Luca Fe.' se disambiguato."""
+    if len(init) > 1:
+        return f"{first} {init.capitalize()}."
+    return first
 
 
 def compact_occupants(occupants: list[dict]) -> str:
@@ -494,16 +520,17 @@ def compact_occupants(occupants: list[dict]) -> str:
     if not people:
         return ""
     head_first, head_init = people[0]
+    head_lbl = _compact_person_label(head_first, head_init)
     rest = people[1:]
     if not rest:
-        return head_first
+        return head_lbl
     same = [p for p in rest if not p[1] or (head_init and p[1] == head_init)]
     diff = [p for p in rest if p not in same]
     if not diff:
         return f"{head_first}+{len(same)}"
     if not same:
-        return " + ".join([head_first] + [p[0] for p in diff])
-    return "+".join([head_first] + [p[0] for p in diff] + [str(len(same))])
+        return " + ".join([head_lbl] + [_compact_person_label(p[0], p[1]) for p in diff])
+    return "+".join([head_lbl] + [_compact_person_label(p[0], p[1]) for p in diff] + [str(len(same))])
 
 
 def stay_label(check_in: str, check_out: str) -> str:
@@ -521,7 +548,10 @@ def stay_label(check_in: str, check_out: str) -> str:
 
 def stay_notes(occupants: list[dict]) -> list[str]:
     """Note di soggiorno a livello stanza: ['dal 28'] se vale per tutti, ['dal 28: Fabio'] se solo per alcuni."""
-    labelled = [(stay_label(o.get("check_in", ""), o.get("check_out", "")), _split_display(o.get("display_name", ""))[0]) for o in occupants]
+    labelled = [
+        (stay_label(o.get("check_in", ""), o.get("check_out", "")), _compact_person_label(*_split_display(o.get("display_name", ""))))
+        for o in occupants
+    ]
     by_label: dict[str, list[str]] = {}
     for label, first in labelled:
         if label:
@@ -569,6 +599,14 @@ def sanitize_rooms_for_public(rooms: list[dict[str, str]]) -> dict:
     dec29_guests = 0
     known_surnames = _extract_surnames(rooms)
 
+    all_guest_names: list[str] = []
+    for r in rooms:
+        for raw in re.split(r"[,;\n]+", r.get("Ospiti", "") or ""):
+            cleaned = re.sub(r"\([^)]*\)", "", raw).strip()
+            if cleaned and not cleaned.lower().startswith("familiare "):
+                all_guest_names.append(cleaned)
+    name_map = abbreviate_names_unique(all_guest_names)
+
     for r in rooms:
         stato = r.get("Stato", STATI["conf"]).strip()
         if "CONFERMAT" in stato.upper():
@@ -590,6 +628,7 @@ def sanitize_rooms_for_public(rooms: list[dict[str, str]]) -> dict:
             checkin,
             checkout,
             nights,
+            name_map=name_map,
         )
 
         for occ in occupants:

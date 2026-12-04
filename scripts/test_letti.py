@@ -196,3 +196,14 @@ def test_stay_notes_names_only_the_deviating_guests():
 
 def test_stay_notes_empty_for_default_nights():
     assert letti.stay_notes(_occ("Dario V.", "Behidzhe N. M.")) == []
+
+
+def test_sanitize_rooms_disambiguates_luca_fe_and_luca_fr():
+    pub = letti.sanitize_rooms_for_public(letti.DEFAULT_ROOMS)
+    t4 = next(r for r in pub["rooms"] if r["id"] == "DOSSI-T4")
+    t5 = next(r for r in pub["rooms"] if r["id"] == "DOSSI-T5")
+    assert [o["display_name"] for o in t4["occupants"]] == ["Fabio M.", "Luca Fe."]
+    assert [o["display_name"] for o in t5["occupants"]] == ["Luca Fr.", "Ludovico B."]
+    assert t4["compact_label"] == "Fabio + Luca Fe."
+    assert t5["compact_label"] == "Luca Fr. + Ludovico"
+

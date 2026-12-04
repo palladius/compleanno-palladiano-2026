@@ -1,26 +1,29 @@
-nome_c,nickname,gruppo,city_override,promote_companion,role_badge,music_note
-Riccardo C.,Palladius,Famiglia Palladiana 👑,Zurigo 🇨🇭,false,👑 Festeggiato,🐧 Pinguini Tattici Nucleari
-Barbara N.,,Goliardia,,false,,
-Stefano G.,Giua',Goliardia,,true,🎭 Goliardia,
-Riccardo B.,,,,false,,
-Alessandro V.,,,,false,,
-Michele T.,,,,false,,
-Paolo P.,,Carovana Elvetica 🇨🇭,Oberbuchsiten 🇨🇭,false,,🎸 Guns N' Roses & Queen
-Antonella T.,,,Argenta (FE),false,,🕺 Disco Inferno!
-Alessandro T.,,Carovana Karaoke 🎤,Bologna,false,,🎧 Gigi DJ Playlist
-Guido M.,,Carovana Karaoke 🎤,Castel Guelfo (BO),false,,
-Federico G.,,Carovana Karaoke 🎤,Bologna,false,,
-Maurizio G.,Fraffo,Amici Cretini • Goliardia BO 🍻,Bologna,false,🍻 Amici Cretini,
-Andrea L.,Aladano,Amici Cretini • Goliardia BO 🍻,Bologna,false,🍻 Amici Cretini,
-Fabio M.,Burattino,Equipaggio Riviera 🏖️,Raiano (AQ),false,🎭,🎵 500 Miles
-Andrea D. A.,,Equipaggio Riviera 🏖️,San Marino 🇸🇲,false,,
-Francesco B.,,Equipaggio Riviera 🏖️,Parigi 🇫🇷 → Rimini,false,,
-Andrea P.,,Carovana Elvetica 🇨🇭,Zurigo / Fano,false,,
-Dario V.,,Carovana Sabauda 🏔️,Torino,false,,
-Ludovico B.,,Milano Express 🚗,Milano,false,,
-Emiliano D. C.,,,Modena,false,,
-Victoria A.,,,Vienna 🇦🇹,false,,
-Silvia C.,,,Roma,false,,
-Francesco C.,,,Bologna,false,,🎹 Bohemian Rhapsody (Ric al Piano!)
-Carlo P.,,,Bologna,false,,🍀 Fairytale of New York (The Pogues)
-Massimiliano G.,,,Bologna,false,,🎸 On Every Street (Dire Straits)
+nome_c,nickname,gruppo,city_override,promote_companion,role_badge,music_note,hashtags
+Riccardo C.,Palladius,Famiglia Palladiana 👑,Zurigo 🇨🇭,false,👑 Festeggiato,🐧 Pinguini Tattici Nucleari,"festeggiato, svizzera, famiglia"
+Barbara N.,,Goliardia,,false,,,"goliardia, argenta"
+Stefano G.,Giua',Goliardia,,true,🎭 Goliardia,,"goliardia, argenta"
+Riccardo B.,Ridge,Argenta,Argenta (FE),false,,,"argenta, ferrara"
+Alessandro V.,,,Ferrara,false,,,"ferrara, famiglia"
+Michele T.,Michelino,Argenta,Argenta (FE),false,,,"argenta, ferrara"
+Paolo P.,,Carovana Elvetica 🇨🇭,Oberbuchsiten 🇨🇭,false,,🎸 Guns N' Roses & Queen,"elvetica, svizzera, famiglia"
+Antonella T.,,,Argenta (FE),false,,🕺 Disco Inferno!,"argenta, ferrara"
+Alessandro T.,,Carovana Karaoke 🎤,Bologna,false,,🎧 Gigi DJ Playlist,"karaoke, bologna"
+Guido M.,,Carovana Karaoke 🎤,Castel Guelfo (BO),false,,,"karaoke, bologna"
+Federico G.,,Carovana Karaoke 🎤,Bologna,false,,,"karaoke, bologna"
+Maurizio G.,Fraffo,Amici Cretini • Goliardia BO 🍻,Bologna,false,🍻 Amici Cretini,,"goliardia, cretini, bologna"
+Andrea L.,Aladano,Amici Cretini • Goliardia BO 🍻,Bologna,false,🍻 Amici Cretini,,"goliardia, cretini, bologna"
+Fabio M.,Burattino,Equipaggio Riviera 🏖️,Raiano (AQ),false,🎭,🎵 500 Miles,"riviera, abruzzo"
+Andrea D. A.,,Equipaggio Riviera 🏖️,San Marino 🇸🇲,false,,,"riviera"
+Francesco B.,,Equipaggio Riviera 🏖️,Parigi 🇫🇷 → Rimini,false,,,"riviera, estero"
+Andrea P.,,Carovana Elvetica 🇨🇭,Zurigo / Fano,false,,,"elvetica, svizzera"
+Dario V.,Girarrostus,Carovana Sabauda 🏔️,Torino,false,🎭 Goliardia,🎧 Ricky Le Roy,"sabauda, torino, goliardia"
+Ludovico B.,Spadino,Community • Ruby & DevFest 💻💎,Milano,false,💻 Community,,"community, ruby, devfest, milano"
+Luca Ferroni,El Fero,Labs 🧪,Fabriano (AN),false,🧪 Labs,,"labs, ancona"
+Luca Fregoso,,Community • Ruby & DevFest 💻💎,Milano,false,💻 Community,,"community, ruby, devfest, milano"
+Emiliano D. C.,,Community • Ruby & DevFest 💻💎,Modena,false,💻 Community,,"community, ruby, devfest, modena"
+Victoria A.,Vicky,,Vienna 🇦🇹,false,,,"estero, vienna"
+Silvia C.,,,Roma,false,,,"roma"
+Francesco C.,Franz,,Bologna,false,,🎹 Bohemian Rhapsody (Ric al Piano!),"bologna"
+Carlo P.,Il Penti,Labs 🧪,Bologna,false,🧪 Labs,🍀 Fairytale of New York (The Pogues),"labs, bologna"
+Massimiliano G.,Max,Labs 🧪,Bologna,false,🧪 Labs,🎸 On Every Street (Dire Straits),"labs, bologna"
+monia,,Classe76 Argenta 🏫,Argenta (FE),false,,,"classe76, argenta, ferrara"

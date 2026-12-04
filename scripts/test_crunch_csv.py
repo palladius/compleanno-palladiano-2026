@@ -1,5 +1,5 @@
 import pytest
-from crunch_csv import crunch_data, normalize_city, resolve_location, load_mappings, abbreviate_name, build_guests_data, reconcile_cars
+from crunch_csv import crunch_data, normalize_city, resolve_location, load_mappings, abbreviate_name, abbreviate_names_unique, build_guests_data, reconcile_cars
 
 def test_load_mappings_fallback():
     mappings = load_mappings("non_existent_file.csv")
@@ -15,6 +15,10 @@ def test_resolve_location():
     loc, coords = resolve_location("San marino RSM")
     assert loc == "Rimini"
     assert coords == [44.0594, 12.5683]
+
+    loc, coords = resolve_location("silver town ")
+    assert loc == "Ferrara"
+    assert coords == [44.8381, 11.6198]
 
     loc, coords = resolve_location("Posto Sconosciuto")
     assert loc == "Posto Sconosciuto"
@@ -176,5 +180,38 @@ def test_reconcile_cars_milano_covered():
     warnings = reconcile_cars(guests_data)
     assert not any("Milano" in w for w in warnings)
     assert any("Modena" in w for w in warnings)
+
+
+def test_abbreviate_names_unique_disambiguates_luca_fe_and_luca_fr():
+    assert abbreviate_name("Luca Ferroni", surname_chars=2) == "Luca Fe."
+    assert abbreviate_name("Luca Fregoso", surname_chars=2) == "Luca Fr."
+    mapping = abbreviate_names_unique(["Luca Ferroni", "Luca Fregoso", "Fabio Mattei"])
+    assert mapping["luca ferroni"] == "Luca Fe."
+    assert mapping["luca fregoso"] == "Luca Fr."
+    assert mapping["fabio mattei"] == "Fabio M."
+
+
+def test_build_guests_data_disambiguates_colliding_names():
+    rows = [
+        {
+            "Nome e Cognome": "Luca Ferroni",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Da dove vieni/viaggi?": "Fabriano, IT",
+        },
+        {
+            "Nome e Cognome": "Luca Fregoso",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Da dove vieni/viaggi?": "Milano",
+        },
+    ]
+    res = build_guests_data(rows)
+    names = [g["name"] for g in res["confirmed"]]
+    assert "Luca Fe." in names
+    assert "Luca Fr." in names
+    el_fero = next(g for g in res["confirmed"] if g["name"] == "Luca Fe.")
+    assert el_fero["nickname"] == "El Fero"
+
 
 

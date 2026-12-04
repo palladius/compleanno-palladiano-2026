@@ -120,6 +120,10 @@ def migrate_legacy_rows(values: list[list[str]]) -> list[list[str]]:
 
 def rows_to_dicts(values: list[list[str]]) -> list[dict[str, str]]:
     header = [h.strip() for h in values[0]]
+    if "Sparkline" in header:
+        sp_idx = header.index("Sparkline")
+        header = header[:sp_idx] + header[sp_idx + 1 :]
+        values = [header] + [r[:sp_idx] + r[sp_idx + 1 :] for r in values[1:]]
     if header != HEADER:
         raise ValueError(
             f"Il tab '{TAB_NAME}' non ha lo schema nuovo. Lancia prima `just invitati-setup`.\n"
@@ -217,10 +221,41 @@ def open_worksheet():
         return sh, ws
 
 
+def _default_prob_int(prob_raw: str, stato: str) -> int:
+    p = parse_prob(prob_raw)
+    if p is not None:
+        return max(0, min(100, p))
+    if stato == STATI["si"]:
+        return 100
+    if stato == STATI["no"]:
+        return 0
+    return 50
+
+
+def _sparkline_formula(col_letter: str, row_num: int) -> str:
+    cell = f"{col_letter}{row_num}"
+    return (
+        f'=IF(ISBLANK({cell}),"",SPARKLINE({{MAX({cell},3),100-MAX({cell},3)}},'
+        f'{{"charttype","bar";"max",100;'
+        f'"color1",IF({cell}>=80,"#10b981",IF({cell}>=40,"#f59e0b","#ef4444"));'
+        f'"color2","#e2e8f0"}}))'
+    )
+
+
 def write_all(sh, ws, rows: list[list[str]]) -> None:
+    prob_idx = HEADER.index("Probabilità %")
+    prob_letter = chr(ord("A") + prob_idx)
+    sheet_rows: list[list] = [rows[0][: prob_idx + 1] + ["Sparkline"] + rows[0][prob_idx + 1 :]]
+    for row_num, r in enumerate(rows[1:], start=2):
+        r_pad = (list(r) + [""] * len(HEADER))[: len(HEADER)]
+        p_int = _default_prob_int(str(r_pad[prob_idx]), str(r_pad[STATO_COL_INDEX]))
+        r_pad[prob_idx] = p_int
+        formula = _sparkline_formula(prob_letter, row_num)
+        sheet_rows.append(r_pad[: prob_idx + 1] + [formula] + r_pad[prob_idx + 1 :])
+
     ws.clear()
-    ws.update(range_name="A1", values=rows)
-    ws.format("A1:K1", {"textFormat": {"bold": True}})
+    ws.update(range_name="A1", values=sheet_rows, value_input_option="USER_ENTERED")
+    ws.format("A1:L1", {"textFormat": {"bold": True}})
     ws.freeze(rows=1)
     sh.batch_update({"requests": [{
         "setDataValidation": {

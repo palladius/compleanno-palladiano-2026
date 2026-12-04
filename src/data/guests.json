@@ -5,8 +5,8 @@
     "plus_ones_total": 17,
     "maybe_form_heads": 7,
     "maybe_form_cards": 6,
-    "maybe_verbal_cards": 8,
-    "total_maybe_heads": 15,
+    "maybe_verbal_cards": 7,
+    "total_maybe_heads": 14,
     "total_seats": 100
   },
   "confirmed": [
@@ -26,12 +26,17 @@
       "region": "Svizzera",
       "group": "Famiglia Palladiana 👑",
       "role_badge": "👑 Festeggiato",
-      "music_note": "🐧 Pinguini Tattici Nucleari"
+      "music_note": "🐧 Pinguini Tattici Nucleari",
+      "hashtags": [
+        "festeggiato",
+        "svizzera",
+        "famiglia"
+      ]
     },
     {
       "id": "guest-1",
       "name": "Riccardo B.",
-      "nickname": "",
+      "nickname": "Ridge",
       "status": "confirmed",
       "source": "form",
       "party_size": 2,
@@ -40,11 +45,15 @@
       "plus_label_it": "+1",
       "plus_label_en": "+1",
       "partner_friend": "",
-      "city": "",
+      "city": "Argenta (FE)",
       "region": "",
-      "group": "",
+      "group": "Argenta",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "argenta",
+        "ferrara"
+      ]
     },
     {
       "id": "guest-2",
@@ -58,11 +67,15 @@
       "plus_label_it": "+2 (Famiglia)",
       "plus_label_en": "+2 (Family)",
       "partner_friend": "",
-      "city": "",
+      "city": "Ferrara",
       "region": "",
       "group": "",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "ferrara",
+        "famiglia"
+      ]
     },
     {
       "id": "guest-3",
@@ -80,7 +93,11 @@
       "region": "",
       "group": "Goliardia",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "goliardia",
+        "argenta"
+      ]
     },
     {
       "id": "guest-3-friend-1",
@@ -98,12 +115,16 @@
       "region": "",
       "group": "Goliardia",
       "role_badge": "🎭 Goliardia",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "goliardia",
+        "argenta"
+      ]
     },
     {
       "id": "guest-4",
       "name": "Michele T.",
-      "nickname": "",
+      "nickname": "Michelino",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -112,11 +133,15 @@
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "",
+      "city": "Argenta (FE)",
       "region": "",
-      "group": "",
+      "group": "Argenta",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "argenta",
+        "ferrara"
+      ]
     },
     {
       "id": "guest-6",
@@ -134,7 +159,12 @@
       "region": "Svizzera",
       "group": "Carovana Elvetica 🇨🇭",
       "role_badge": "",
-      "music_note": "🎸 Guns N' Roses & Queen"
+      "music_note": "🎸 Guns N' Roses & Queen",
+      "hashtags": [
+        "elvetica",
+        "svizzera",
+        "famiglia"
+      ]
     },
     {
       "id": "guest-8",
@@ -152,7 +182,11 @@
       "region": "Ferrara",
       "group": "",
       "role_badge": "",
-      "music_note": "🕺 Disco Inferno!"
+      "music_note": "🕺 Disco Inferno!",
+      "hashtags": [
+        "argenta",
+        "ferrara"
+      ]
     },
     {
       "id": "guest-9",
@@ -170,7 +204,11 @@
       "region": "Bologna",
       "group": "Carovana Karaoke 🎤",
       "role_badge": "",
-      "music_note": "🎧 Gigi DJ Playlist"
+      "music_note": "🎧 Gigi DJ Playlist",
+      "hashtags": [
+        "karaoke",
+        "bologna"
+      ]
     },
     {
       "id": "guest-11",
@@ -188,12 +226,16 @@
       "region": "Bologna",
       "group": "Carovana Karaoke 🎤",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "karaoke",
+        "bologna"
+      ]
     },
     {
       "id": "guest-12",
-      "name": "Luca F.",
-      "nickname": "",
+      "name": "Luca Fe.",
+      "nickname": "El Fero",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -202,11 +244,15 @@
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "Ancona",
+      "city": "Fabriano (AN)",
       "region": "Ancona",
-      "group": "",
-      "role_badge": "",
-      "music_note": ""
+      "group": "Labs 🧪",
+      "role_badge": "🧪 Labs",
+      "music_note": "",
+      "hashtags": [
+        "labs",
+        "ancona"
+      ]
     },
     {
       "id": "guest-14",
@@ -224,12 +270,16 @@
       "region": "Svizzera",
       "group": "Carovana Elvetica 🇨🇭",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "elvetica",
+        "svizzera"
+      ]
     },
     {
       "id": "guest-16",
       "name": "Dario V.",
-      "nickname": "",
+      "nickname": "Girarrostus",
       "status": "confirmed",
       "source": "form",
       "party_size": 2,
@@ -241,13 +291,18 @@
       "city": "Torino",
       "region": "Torino",
       "group": "Carovana Sabauda 🏔️",
-      "role_badge": "",
-      "music_note": ""
+      "role_badge": "🎭 Goliardia",
+      "music_note": "🎧 Ricky Le Roy",
+      "hashtags": [
+        "sabauda",
+        "torino",
+        "goliardia"
+      ]
     },
     {
       "id": "guest-17",
       "name": "Ludovico B.",
-      "nickname": "",
+      "nickname": "Spadino",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -258,9 +313,15 @@
       "partner_friend": "",
       "city": "Milano",
       "region": "Milano",
-      "group": "Milano Express 🚗",
-      "role_badge": "",
-      "music_note": ""
+      "group": "Community • Ruby & DevFest 💻💎",
+      "role_badge": "💻 Community",
+      "music_note": "",
+      "hashtags": [
+        "community",
+        "ruby",
+        "devfest",
+        "milano"
+      ]
     },
     {
       "id": "guest-18",
@@ -276,13 +337,19 @@
       "partner_friend": "",
       "city": "Modena",
       "region": "Modena, Mo",
-      "group": "",
-      "role_badge": "",
-      "music_note": ""
+      "group": "Community • Ruby & DevFest 💻💎",
+      "role_badge": "💻 Community",
+      "music_note": "",
+      "hashtags": [
+        "community",
+        "ruby",
+        "devfest",
+        "modena"
+      ]
     },
     {
       "id": "guest-21",
-      "name": "Luca F.",
+      "name": "Luca Fr.",
       "nickname": "",
       "status": "confirmed",
       "source": "form",
@@ -294,14 +361,20 @@
       "partner_friend": "",
       "city": "Milano",
       "region": "Milano",
-      "group": "",
-      "role_badge": "",
-      "music_note": ""
+      "group": "Community • Ruby & DevFest 💻💎",
+      "role_badge": "💻 Community",
+      "music_note": "",
+      "hashtags": [
+        "community",
+        "ruby",
+        "devfest",
+        "milano"
+      ]
     },
     {
       "id": "guest-22",
       "name": "Victoria A.",
-      "nickname": "",
+      "nickname": "Vicky",
       "status": "confirmed",
       "source": "form",
       "party_size": 2,
@@ -314,12 +387,16 @@
       "region": "Vienna, At",
       "group": "",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "estero",
+        "vienna"
+      ]
     },
     {
       "id": "guest-24",
       "name": "Francesco C.",
-      "nickname": "",
+      "nickname": "Franz",
       "status": "confirmed",
       "source": "form",
       "party_size": 2,
@@ -332,12 +409,15 @@
       "region": "Bologna",
       "group": "",
       "role_badge": "",
-      "music_note": "🎹 Bohemian Rhapsody (Ric al Piano!)"
+      "music_note": "🎹 Bohemian Rhapsody (Ric al Piano!)",
+      "hashtags": [
+        "bologna"
+      ]
     },
     {
       "id": "guest-25",
       "name": "Carlo P.",
-      "nickname": "",
+      "nickname": "Il Penti",
       "status": "confirmed",
       "source": "form",
       "party_size": 2,
@@ -348,14 +428,18 @@
       "partner_friend": "",
       "city": "Bologna",
       "region": "Bologna",
-      "group": "",
-      "role_badge": "",
-      "music_note": "🍀 Fairytale of New York (The Pogues)"
+      "group": "Labs 🧪",
+      "role_badge": "🧪 Labs",
+      "music_note": "🍀 Fairytale of New York (The Pogues)",
+      "hashtags": [
+        "labs",
+        "bologna"
+      ]
     },
     {
       "id": "guest-26",
       "name": "Massimiliano G.",
-      "nickname": "",
+      "nickname": "Max",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -366,9 +450,13 @@
       "partner_friend": "",
       "city": "Bologna",
       "region": "Bologna",
-      "group": "",
-      "role_badge": "",
-      "music_note": "🎸 On Every Street (Dire Straits)"
+      "group": "Labs 🧪",
+      "role_badge": "🧪 Labs",
+      "music_note": "🎸 On Every Street (Dire Straits)",
+      "hashtags": [
+        "labs",
+        "bologna"
+      ]
     },
     {
       "id": "guest-27",
@@ -382,11 +470,16 @@
       "plus_label_it": "+1",
       "plus_label_en": "+1",
       "partner_friend": "",
-      "city": "Silver Town",
-      "region": "Silver Town",
-      "group": "",
+      "city": "Argenta (FE)",
+      "region": "Ferrara",
+      "group": "Classe76 Argenta 🏫",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "classe76",
+        "argenta",
+        "ferrara"
+      ]
     },
     {
       "id": "guest-28",
@@ -404,7 +497,8 @@
       "region": "Campobasso (Cb)",
       "group": "",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": []
     },
     {
       "id": "guest-30",
@@ -422,7 +516,8 @@
       "region": "Minerbio",
       "group": "",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": []
     }
   ],
   "maybe_form": [
@@ -442,7 +537,11 @@
       "region": "L'Aquila",
       "group": "Equipaggio Riviera 🏖️",
       "role_badge": "🎭",
-      "music_note": "🎵 500 Miles"
+      "music_note": "🎵 500 Miles",
+      "hashtags": [
+        "riviera",
+        "abruzzo"
+      ]
     },
     {
       "id": "guest-10",
@@ -460,7 +559,11 @@
       "region": "Bologna",
       "group": "Carovana Karaoke 🎤",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "karaoke",
+        "bologna"
+      ]
     },
     {
       "id": "guest-15",
@@ -478,7 +581,11 @@
       "region": "Rimini",
       "group": "Equipaggio Riviera 🏖️",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "riviera",
+        "estero"
+      ]
     },
     {
       "id": "guest-19",
@@ -496,7 +603,12 @@
       "region": "Bologna",
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "🍻 Amici Cretini",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "bologna"
+      ]
     },
     {
       "id": "guest-23",
@@ -514,7 +626,10 @@
       "region": "Roma",
       "group": "",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": [
+        "roma"
+      ]
     },
     {
       "id": "guest-29",
@@ -532,7 +647,8 @@
       "region": "Casa Mia",
       "group": "",
       "role_badge": "",
-      "music_note": ""
+      "music_note": "",
+      "hashtags": []
     }
   ],
   "maybe_verbal": [
@@ -553,7 +669,12 @@
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "",
       "music_note": "",
-      "emoji": "🍻"
+      "emoji": "🍻",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "bologna"
+      ]
     },
     {
       "id": "verbal-2",
@@ -572,7 +693,12 @@
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "",
       "music_note": "",
-      "emoji": "🍻"
+      "emoji": "🍻",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "bologna"
+      ]
     },
     {
       "id": "verbal-3",
@@ -591,7 +717,12 @@
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "",
       "music_note": "",
-      "emoji": "🍻"
+      "emoji": "🍻",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "bologna"
+      ]
     },
     {
       "id": "verbal-4",
@@ -610,7 +741,13 @@
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "",
       "music_note": "",
-      "emoji": "🎤"
+      "emoji": "🎤",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "karaoke",
+        "bologna"
+      ]
     },
     {
       "id": "verbal-5",
@@ -629,50 +766,17 @@
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "",
       "music_note": "",
-      "emoji": "🍻"
-    },
-    {
-      "id": "verbal-6",
-      "name": "",
-      "nickname": "Lord O",
-      "status": "maybe_verbal",
-      "source": "Carpooling 🚗",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Torino",
-      "region": "Torino",
-      "group": "Carovana Sabauda 🏔️",
-      "role_badge": "",
-      "music_note": "",
-      "emoji": "🚗"
+      "emoji": "🍻",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "bologna"
+      ]
     },
     {
       "id": "verbal-7",
-      "name": "",
-      "nickname": "Sonanimalo",
-      "status": "maybe_verbal",
-      "source": "Carpooling 🚗",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Perugia",
-      "region": "Perugia",
-      "group": "Grifone Express 🌲",
-      "role_badge": "",
-      "music_note": "",
-      "emoji": "🌲"
-    },
-    {
-      "id": "verbal-8",
       "name": "Davide S.",
-      "nickname": "",
+      "nickname": "IL Dave",
       "status": "maybe_verbal",
       "source": "A voce 🗣️",
       "party_size": 1,
@@ -686,7 +790,35 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "emoji": "⏳"
+      "emoji": "⏳",
+      "hashtags": [
+        "argenta",
+        "ferrara"
+      ]
+    },
+    {
+      "id": "verbal-8",
+      "name": "",
+      "nickname": "Bicio P.",
+      "status": "maybe_verbal",
+      "source": "WhatsApp 💬",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Argenta (FE)",
+      "region": "Ferrara",
+      "group": "Classe76 Argenta 🏫",
+      "role_badge": "",
+      "music_note": "",
+      "emoji": "⏳",
+      "hashtags": [
+        "classe76",
+        "argenta",
+        "ferrara"
+      ]
     }
   ]
 }

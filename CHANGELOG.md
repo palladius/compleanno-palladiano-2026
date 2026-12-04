@@ -1,5 +1,13 @@
 # Changelog 📝✨
 
+## [1.3.3] - 2026-11-18
+### Added 🚀
+- 💛 **Le 3 Card d'Oro in Home Page (`/#manifesto`), FAQ (`/faq`) e Invitati (`/invitati`)**:
+  1. **🥂 Vieni a Cena (o Passa per un Saluto!):** invito caldo a partecipare alla cena, o a passare per un brindisi all'aperitivo (18:00) / Luisona & Rock '80 (21:45) per chi abita vicino.
+  2. **🎁 Regali? «DAVVERO, NON SERVE!»:** messaggio chiaro in Home, FAQ (`#regali`) e `/invitati` + il sogno di invitare finalmente tutti gli amici vicini e lontani dopo il matrimonio a numero strettissimo.
+  3. **📸 Se NON puoi venire — Foto & Video-Ricordo su Google Photos:** link diretto all'album condiviso (`https://photos.app.goo.gl/Et6YYn91dYCkNxH36`) per caricare una foto/video insieme + un video-selfie da 2–3 minuti su come ci siamo conosciuti o un episodio esilarante (*"Parolacce ben accette! 🤬"*).
+- ⚠️ **Avviso Posto Letto NON Garantito (`/#rsvp` e `/dormire`):** specificato chiaramente sopra il modulo RSVP e nella pagina Dormire che il posto letto gratuito è soggetto a disponibilità e priorità di distanza e non è automaticamente garantito.
+
 ## [1.3.2] - 2026-11-18
 ### Changed 🔄
 - 🛏️ **Card `/letti` compatte**: titolo = tipologia + posti (`Matrimoniale (2)`, `Piazza e Mezzo (2)`), occupanti in una riga minima (`Riccardo+3` nucleo, `Paolo+Diana+2` partner+figli, `Fabio + Luca` amici), **niente più date `29→30/12` di default** (solo deviazioni: `🌙 dal 28` o `dal 28: Fabio`). Nuove funzioni pure testate in `scripts/letti.py`: `short_room_type`, `compact_occupants`, `stay_label`, `stay_notes`; `beds.json` espone `short_type`, `compact_label`, `stay_notes`, `occupants[].stay_label`. Grid 190px, status a pallino.
@@ -10,10 +18,12 @@
 ### Added 🚀
 - 🪄 **Integrazione Live col «Trix Magico Ragionato» (`1bJ5Ae1zAyR9NfkM9BUQIo6JBO8Pp0uxKGX0tiZlangM`)**:
   - `scripts/letti.py` e `src/pages/letti.astro` ora sincronizzano in tempo reale il tab **`Dormire`** (`gid=1336798003`) con l'inventario reale delle **3 strutture** estratto dalla chat ZapFast con Jasmin (`10/11/2026`):
-    1. **🍽️ Ristorante Ai Dossi** (12 camere = 25–29 posti): **5 Triple 2+1** (`1 matr + 1 sing`), **3 Matrimoniali**, **4 a 1 Piazza e Mezzo** (`DOSSI-T1..T5`, `DOSSI-M1..M3`, `DOSSI-P1..P4`).
-    2. **🏡 B&B 1 • Filo** (3 camere = 6 posti): **3 Matrimoniali trasformabili in Doppie a letti separati** (`BNB1-1..BNB1-3`).
-    3. **🌾 B&B 2 • Tenuta Garusola** (1 Appartamento + 10 camere = ~24+ posti): **1 Appartamento** (`BNB2-APP` assegnato a **Nicola + 3 🐶** con richiesta **Dog-Friendly**) + **10 camere** (`BNB2-C01..10` singole, matrimoniali e triple).
+    1. **🍽️ Ristorante Ai Dossi** (`0 m • Di fronte`, `Via 8 Settembre 1944, 28`, tel. `0532 856241`, `aidossi.it/albergo.html`, 12 camere = 25–29 posti): **5 Triple 2+1** (`1 matr + 1 sing`), **3 Matrimoniali**, **4 a 1 Piazza e Mezzo** (`DOSSI-T1..T5`, `DOSSI-M1..M3`, `DOSSI-P1..P4`).
+    2. **🏡 B&B 1 • Filo — B&B Agli Ulivi** (`~650 m • 1 min auto / 8 min a piedi`, `Via Maria Margotti, 138`, tel. `+39 370 316 8245`, `hotelsemiliaromagna.net`, 3 camere = 6 posti): **3 Matrimoniali trasformabili in Doppie a letti separati** (`BNB1-1..BNB1-3`).
+    3. **🌾 B&B 2 • Tenuta Garusola** (`~1,8 km • 3 min auto`, `Via Garusola, 3`, tel. `0532 806092`, `tenutagarusola.it`, 1 Appartamento + 10 camere = ~24+ posti): **1 Appartamento** (`BNB2-APP`) + **10 camere** (`BNB2-C01..10`).
+    4. **🏨 Albergo di Argenta • Hotel Centrale** (`~13 km • 15 min auto lungo SP48`, `Via Gustavo Bianchi, 1/D – Argenta`, tel. `0532 852694`, `ARG-01..05`): aggiunto come 4ª struttura di backup di sicurezza sia su `/letti` sia nel tab `Dormire`.
   - `scripts/invitati.py` ora sincronizza in scrittura il tab **`CAFONAZZI`** (`gid=1636741351`) con la provenance strutturata (`WhatsApp :: jid=... :: ts=...`).
+  - Refactoring del tab **[`MASTER_INVITATI`](https://docs.google.com/spreadsheets/d/1bJ5Ae1zAyR9NfkM9BUQIo6JBO8Pp0uxKGX0tiZlangM/edit?gid=96911294#gid=96911294)** (`gid=96911294`, 43 righe totali: `F-01..F-26` + `C-01..C-17`): la vecchia colonna C (`Nome e Cognome`) è stata divisa nelle 3 colonne **`Nome`** (Col C), **`Cognome`** (Col D) e **`Soprannome`** (Col E), mantenendo **`Accompagnatori`** (Col F, i `+1`) invariata e allineando la colonna **`Camera / Alloggio`** alle stanze `DOSSI-T1..T5`, `DOSSI-M1..M3`, `DOSSI-P1`.
   - Aggiornati i tab **`MASTER_INVITATI`** (`gid=96911294`) e **`TRIX_RAGIONATO`** (`gid=408174229`) con **Max Mura** (`🔴 No`, 0%), **Garga / Alessandro Gamba** (`🔴 Quasi sicuro No`, 10%), **Fabrizio Guidi / Bicio** (`🔴 No`, 0% — Indonesia), **Riccardo Rossi / Bocia** (`🟠 Passa a bere`, 20%), **Andrea Mosca** (`🟢 Sì`, 90%), **Davide Scheda / IL Dave** (`🟠 50%`) e **Nicola + 3 🐶** (`🟢 Presenti`, 4 pax, 4 letti, richiesta dog-friendly).
 
 ## [1.3.0] - 2026-11-18
