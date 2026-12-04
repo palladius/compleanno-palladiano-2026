@@ -32,8 +32,8 @@
 - **22:00 – Late Night | Music & Party:** Live music, sing-alongs, drinks, and overnight stay at Ai Dossi.
 
 ### Wednesday, December 30 — Ravenna & Classe *(Open to Everyone)*
-- **10:00 | Departure:** Depart by car from Albergo Ai Dossi towards Ravenna.
-- **11:00 | Sant'Apollinare in Classe:** Visit the stunning Byzantine mosaics of the Basilica of Sant'Apollinare in Classe.
+- **09:30 | Departure:** Depart by car from Albergo Ai Dossi with whoever's joining, heading towards Ravenna.
+- **Sant'Apollinare in Classe:** Visit the stunning Byzantine mosaics of the Basilica of Sant'Apollinare in Classe.
 - **12:45 – 14:45 | Lunch at Ca' de Vèn:** Lunch in central Ravenna at the historic *Ca' de Vèn* osteria (piadina, Sangiovese, Romagna classics).
 - **15:00 – 18:00 | Afternoon Stroll & Farewell:** Relaxed walk around Ravenna's historic center. Between **17:00 and 18:00**, everyone is free to head off on their own!
 

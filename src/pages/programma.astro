@@ -11,6 +11,181 @@ const bgDossiMusic = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1
 const bgClasseMosaics = "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80";
 const bgCaDeVen = "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80";
 const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80";
+
+const H = 52; // px per hour (09:00 -> 24:00)
+
+interface CalendarEventDetail {
+  id: string;
+  dayIt: string;
+  dayEn: string;
+  time: string;
+  badge: string;
+  titleIt: string;
+  titleEn: string;
+  blurbIt: string;
+  blurbEn: string;
+  bg: string;
+  links: { labelIt: string; labelEn: string; url: string; external?: boolean }[];
+}
+
+const eventDetails: CalendarEventDetail[] = [
+  {
+    id: "ferrara-walk",
+    dayIt: "Lunedì 28 Dicembre",
+    dayEn: "Monday, Dec 28",
+    time: "15:00 – 19:00",
+    badge: "🇬🇧 EN ONLY",
+    titleIt: "🏰 Ferrara d'Inverno",
+    titleEn: "🏰 Winter in Ferrara",
+    blurbIt: "28: passeggiata invernale tra Piazza della Cattedrale addobbata, Castello Estense e le vie storiche — edizione English-only per chi arriva dall'estero.",
+    blurbEn: "Dec 28: festive winter walk through Piazza della Cattedrale, Castello Estense, and historic streets — English-only edition for early international arrivals.",
+    bg: bgFerraraWinter,
+    links: [
+      {
+        labelIt: "📍 Piazza della Cattedrale (Maps)",
+        labelEn: "📍 Cathedral Square (Maps)",
+        url: "https://www.google.com/maps/search/?api=1&query=Piazza+della+Cattedrale+Ferrara",
+        external: true,
+      },
+    ],
+  },
+  {
+    id: "ferrara-dinner",
+    dayIt: "Lunedì 28 Dicembre",
+    dayEn: "Monday, Dec 28",
+    time: "19:30 – 22:30",
+    badge: "🍝 FERRARA",
+    titleIt: "🍝 Cena Ferrarese",
+    titleEn: "🍝 Ferrara Dinner",
+    blurbIt: "28: cena tipica ferrarese al caldo — cappellacci di zucca, salama da sugo e primo brindisi di riscaldamento prima della notte ai Dossi.",
+    blurbEn: "Dec 28: warm traditional Ferrarese dinner — pumpkin cappellacci, salama da sugo, and an early toast before heading to Ai Dossi.",
+    bg: bgFerraraDinner,
+    links: [
+      {
+        labelIt: "📍 Centro Storico Ferrara (Maps)",
+        labelEn: "📍 Ferrara Old Town (Maps)",
+        url: "https://www.google.com/maps/search/?api=1&query=Centro+Storico+Ferrara",
+        external: true,
+      },
+    ],
+  },
+  {
+    id: "dossi-dinner",
+    dayIt: "Martedì 29 Dicembre",
+    dayEn: "Tuesday, Dec 29",
+    time: "18:30 – 22:00",
+    badge: "👑 MAIN EVENT",
+    titleIt: "🍽️ Cena del 50° ai Dossi",
+    titleEn: "🍽️ 50th Birthday Feast",
+    blurbIt: "29: ritrovo dalle 18:30 per l'aperitivo e gran banchetto romagnolo per festeggiare i 50 anni di Riccardo all'Albergo Ristorante Ai Dossi.",
+    blurbEn: "Dec 29: gather from 18:30 for welcome aperitivo and grand Romagna feast celebrating Riccardo's 50th at Albergo Ristorante Ai Dossi.",
+    bg: bgDossiDinner,
+    links: [
+      {
+        labelIt: "📍 Albergo Ai Dossi (Maps)",
+        labelEn: "📍 Albergo Ai Dossi (Maps)",
+        url: "https://www.google.com/maps/place/Ai+Dossi+Ristorante+Albergo/@44.5876103,11.9251564,17z/data=!4m6!3m5!1s0x477e114004cd3f2f:0xc1734f9bdd22ff6e!8m2!3d44.5876103!4d11.9251564!16s%2Fg%2F119wmhxcn",
+        external: true,
+      },
+      {
+        labelIt: "🍽️ Menu & Piatti",
+        labelEn: "🍽️ Menu & Dishes",
+        url: `${baseUrl}/menu/`,
+      },
+    ],
+  },
+  {
+    id: "dossi-music",
+    dayIt: "Martedì 29 Dicembre",
+    dayEn: "Tuesday, Dec 29",
+    time: "22:00 – tarda notte",
+    badge: "🎸 LIVE",
+    titleIt: "🎸 Musica & Festa del 50°",
+    titleEn: "🎸 Music & 50th Party",
+    blurbIt: "29 sera: dopo la torta partono rock anni '80, chitarre, cori goliardici e pernottamento a zero metri dal banchetto.",
+    blurbEn: "Dec 29 night: after the cake, 80s rock hits, sing-alongs, and zero-meter walk to bed upstairs.",
+    bg: bgDossiMusic,
+    links: [
+      {
+        labelIt: "🛏️ Piano Camere / Letti",
+        labelEn: "🛏️ Room & Bed Planner",
+        url: `${baseUrl}/letti/`,
+      },
+    ],
+  },
+  {
+    id: "classe-mosaics",
+    dayIt: "Mercoledì 30 Dicembre",
+    dayEn: "Wednesday, Dec 30",
+    time: "09:30 – 12:30",
+    badge: "🚗 PARTENZA 09:30",
+    titleIt: "🏛️ Sant'Apollinare in Classe",
+    titleEn: "🏛️ Sant'Apollinare in Classe",
+    blurbIt: "30: partenza alle 09:30 con chi c'è per arrivare a Sant'Apollinare in Classe — mosaici bizantini fighissimi tra oro, smalti e pecorelle.",
+    blurbEn: "Dec 30: departure at 09:30 with whoever's joining to reach Sant'Apollinare in Classe — jaw-dropping Byzantine gold mosaics.",
+    bg: bgClasseMosaics,
+    links: [
+      {
+        labelIt: "🏛️ Basilica di Sant'Apollinare (Info)",
+        labelEn: "🏛️ Sant'Apollinare Basilica (Info)",
+        url: "https://it.wikipedia.org/wiki/Basilica_di_Sant%27Apollinare_in_Classe",
+        external: true,
+      },
+      {
+        labelIt: "📍 Apri su Google Maps",
+        labelEn: "📍 Open in Google Maps",
+        url: "https://www.google.com/maps/search/?api=1&query=Basilica+di+Sant'Apollinare+in+Classe+Ravenna",
+        external: true,
+      },
+    ],
+  },
+  {
+    id: "cadeven-lunch",
+    dayIt: "Mercoledì 30 Dicembre",
+    dayEn: "Wednesday, Dec 30",
+    time: "12:45 – 14:45",
+    badge: "🍷 PRANZO",
+    titleIt: "🍷 Pranzo alla Ca' de Vèn",
+    titleEn: "🍷 Lunch at Ca' de Vèn",
+    blurbIt: "30: pranzo romagnolo nella storica enoteca-osteria Ca' de Vèn in centro a Ravenna tra piadina calda, cappelletti e Sangiovese.",
+    blurbEn: "Dec 30: Romagna lunch at historic Ca' de Vèn in central Ravenna with warm piadina, cappelletti, and Sangiovese.",
+    bg: bgCaDeVen,
+    links: [
+      {
+        labelIt: "🍷 Sito Ca' de Vèn",
+        labelEn: "🍷 Ca' de Vèn Website",
+        url: "https://www.cadeven.it/",
+        external: true,
+      },
+      {
+        labelIt: "📍 Apri su Google Maps",
+        labelEn: "📍 Open in Google Maps",
+        url: "https://www.google.com/maps/search/?api=1&query=Ca+de+Ven+Ravenna",
+        external: true,
+      },
+    ],
+  },
+  {
+    id: "ravenna-farewell",
+    dayIt: "Mercoledì 30 Dicembre",
+    dayEn: "Wednesday, Dec 30",
+    time: "15:00 – 18:00",
+    badge: "👋 LIBERI 17-18",
+    titleIt: "🚶 Giro a Ravenna & Saluti",
+    titleEn: "🚶 Ravenna Walk & Farewell",
+    blurbIt: "30 pomeriggio: passeggiata tranquilla tra Piazza del Popolo e vicoli di Ravenna; alle 17:00–18:00 rompete le righe e ognuno riparte libero!",
+    blurbEn: "Dec 30 afternoon: relaxed stroll around Piazza del Popolo in Ravenna; around 17:00–18:00 farewells and everyone heads off freely!",
+    bg: bgRavennaWalk,
+    links: [
+      {
+        labelIt: "📍 Piazza del Popolo, Ravenna (Maps)",
+        labelEn: "📍 Piazza del Popolo, Ravenna (Maps)",
+        url: "https://www.google.com/maps/search/?api=1&query=Piazza+del+Popolo+Ravenna",
+        external: true,
+      },
+    ],
+  },
+];
 ---
 
 <Layout title="Programma Esteso (28–30 Dic) | 50° Compleanno Palladiano" currentPage="programma">
@@ -25,8 +200,8 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
         <span lang-en>3-Day <span class="gold-text">Calendar</span></span>
       </h1>
       <p class="hero-sub">
-        <span lang-it>Vista calendario da mattina a notte: Ferrara il 28 (solo anglofoni), il 50° ai Dossi il 29, Ravenna &amp; Classe il 30.</span>
-        <span lang-en>Calendar view from morning to night: Ferrara on Dec 28 (English-speaking only), the 50th at Ai Dossi on Dec 29, Ravenna &amp; Classe on Dec 30.</span>
+        <span lang-it>Passa il mouse su una card per vedere la foto nitida, cliccala per i dettagli e i link.</span>
+        <span lang-en>Hover any card to reveal the full photo, click it for quick details and links.</span>
       </p>
     </div>
   </section>
@@ -58,12 +233,12 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
           </div>
         </div>
 
-        <!-- Body: 10:00 to 24:00 (14 hours * 56px = 784px) -->
+        <!-- Body: 09:00 to 24:00 (15 hours * 52px = 780px + pad) -->
         <div class="cal-body">
           <!-- Time Gutter -->
           <div class="cal-gutter">
-            {Array.from({ length: 15 }, (_, i) => 10 + i).map((h) => (
-              <div class="gutter-hour" style={`top: ${(h - 10) * 56}px;`}>
+            {Array.from({ length: 16 }, (_, i) => 9 + i).map((h) => (
+              <div class="gutter-hour" style={`top: ${(h - 9) * H}px;`}>
                 <span>{String(h === 24 ? 0 : h).padStart(2, '0')}:00</span>
               </div>
             ))}
@@ -71,7 +246,6 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
 
           <!-- DAY 1: LUN 28 DIC (FERRARA - ENGLISH ONLY) -->
           <div class="cal-col col-28">
-            <!-- Morning quiet note -->
             <div class="quiet-morning">
               <span lang-it>Mattina libera / Arrivi</span>
               <span lang-en>Free morning / Arrivals</span>
@@ -80,7 +254,10 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
             <!-- 15:00 - 19:00 Ferrara Winter Walk -->
             <article
               class="cal-event ev-ferrara"
-              style={`top: ${(15 - 10) * 56}px; height: ${4 * 56 - 6}px; --ev-bg: url('${bgFerraraWinter}');`}
+              data-ev-id="ferrara-walk"
+              role="button"
+              tabindex="0"
+              style={`top: ${(15 - 9) * H}px; height: ${4 * H - 6}px; --ev-bg: url('${bgFerraraWinter}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
@@ -91,13 +268,18 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
                 <h3 lang-en>🏰 Winter in Ferrara</h3>
                 <p lang-it>Piazza della Cattedrale addobbata d'inverno &amp; centro storico (solo anglofoni).</p>
                 <p lang-en>Festive Cathedral Square &amp; historic center walk (English-speaking guests only).</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
 
             <!-- 19:30 - 22:30 Ferrara Dinner -->
             <article
               class="cal-event ev-ferrara-dinner"
-              style={`top: ${(19.5 - 10) * 56}px; height: ${3 * 56 - 6}px; --ev-bg: url('${bgFerraraDinner}');`}
+              data-ev-id="ferrara-dinner"
+              role="button"
+              tabindex="0"
+              style={`top: ${(19.5 - 9) * H}px; height: ${3 * H - 6}px; --ev-bg: url('${bgFerraraDinner}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
@@ -108,6 +290,8 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
                 <h3 lang-en>🍝 Ferrara Dinner</h3>
                 <p lang-it>Cappellacci di zucca e salama da sugo in centro a Ferrara.</p>
                 <p lang-en>Traditional pumpkin cappellacci &amp; salama da sugo in Ferrara.</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
           </div>
@@ -122,7 +306,10 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
             <!-- 18:30 - 22:00 Cena del 50° -->
             <article
               class="cal-event ev-dossi"
-              style={`top: ${(18.5 - 10) * 56}px; height: ${3.5 * 56 - 6}px; --ev-bg: url('${bgDossiDinner}');`}
+              data-ev-id="dossi-dinner"
+              role="button"
+              tabindex="0"
+              style={`top: ${(18.5 - 9) * H}px; height: ${3.5 * H - 6}px; --ev-bg: url('${bgDossiDinner}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
@@ -133,13 +320,18 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
                 <h3 lang-en>🍽️ 50th Birthday Feast</h3>
                 <p lang-it>Aperitivo, banchetto romagnolo e brindisi all'Albergo Ristorante Ai Dossi.</p>
                 <p lang-en>Aperitivo, Romagna feast, and toasts at Albergo Ristorante Ai Dossi.</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
 
             <!-- 22:00 - 24:00 Musica & Festa -->
             <article
               class="cal-event ev-music"
-              style={`top: ${(22 - 10) * 56}px; height: ${2.2 * 56 - 6}px; --ev-bg: url('${bgDossiMusic}');`}
+              data-ev-id="dossi-music"
+              role="button"
+              tabindex="0"
+              style={`top: ${(22 - 9) * H}px; height: ${2.4 * H - 6}px; --ev-bg: url('${bgDossiMusic}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
@@ -150,33 +342,43 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
                 <h3 lang-en>🎸 Music &amp; 50th Party</h3>
                 <p lang-it>Musica, canti, brindisi e pernottamento ai Dossi.</p>
                 <p lang-en>Live music, sing-alongs, drinks, and overnight stay at Ai Dossi.</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
           </div>
 
           <!-- DAY 3: MER 30 DIC (RAVENNA & CLASSE) -->
           <div class="cal-col col-30">
-            <!-- 10:00 - 12:30 Partenza Dossi -> Sant'Apollinare in Classe -->
+            <!-- 09:30 - 12:30 Partenza Dossi -> Sant'Apollinare in Classe -->
             <article
               class="cal-event ev-ravenna"
-              style={`top: ${(10 - 10) * 56}px; height: ${2.5 * 56 - 6}px; --ev-bg: url('${bgClasseMosaics}');`}
+              data-ev-id="classe-mosaics"
+              role="button"
+              tabindex="0"
+              style={`top: ${(9.5 - 9) * H}px; height: ${3 * H - 6}px; --ev-bg: url('${bgClasseMosaics}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
-                  <span class="ev-time">10:00 – 12:30</span>
-                  <span class="ev-badge badge-blue">🚗 PARTENZA 10:00</span>
+                  <span class="ev-time">09:30 – 12:30</span>
+                  <span class="ev-badge badge-blue">🚗 PARTENZA 09:30</span>
                 </div>
                 <h3 lang-it>🏛️ Sant'Apollinare in Classe</h3>
                 <h3 lang-en>🏛️ Sant'Apollinare in Classe</h3>
-                <p lang-it>Partenza dai Dossi alle 10:00, arrivo a Ravenna alle 11:00 e visita ai mosaici.</p>
-                <p lang-en>Depart Ai Dossi at 10:00, arrive at 11:00 for the Byzantine mosaics.</p>
+                <p lang-it>Partenza dai Dossi alle 09:30 con chi c'è per i mosaici bizantini di Classe.</p>
+                <p lang-en>09:30 departure from Ai Dossi to see the Byzantine mosaics at Classe.</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
 
             <!-- 12:45 - 14:45 Pranzo alla Ca' de Vèn -->
             <article
               class="cal-event ev-cadeven"
-              style={`top: ${(12.75 - 10) * 56}px; height: ${2 * 56 - 6}px; --ev-bg: url('${bgCaDeVen}');`}
+              data-ev-id="cadeven-lunch"
+              role="button"
+              tabindex="0"
+              style={`top: ${(12.75 - 9) * H}px; height: ${2 * H - 6}px; --ev-bg: url('${bgCaDeVen}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
@@ -187,13 +389,18 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
                 <h3 lang-en>🍷 Lunch at Ca' de Vèn</h3>
                 <p lang-it>In centro a Ravenna, tra piadina, sangiovese e cucina romagnola.</p>
                 <p lang-en>Historic osteria in central Ravenna with Romagna classics &amp; wine.</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
 
             <!-- 15:00 - 18:00 Giro Ravenna & Rompete le righe -->
             <article
               class="cal-event ev-ravenna-pm"
-              style={`top: ${(15 - 10) * 56}px; height: ${3 * 56 - 6}px; --ev-bg: url('${bgRavennaWalk}');`}
+              data-ev-id="ravenna-farewell"
+              role="button"
+              tabindex="0"
+              style={`top: ${(15 - 9) * H}px; height: ${3 * H - 6}px; --ev-bg: url('${bgRavennaWalk}');`}
             >
               <div class="ev-glass">
                 <div class="ev-top">
@@ -202,8 +409,10 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
                 </div>
                 <h3 lang-it>🚶 Giro a Ravenna &amp; Saluti</h3>
                 <h3 lang-en>🚶 Ravenna Walk &amp; Farewell</h3>
-                <p lang-it>Pomeriggio in centro a Ravenna; alle 17:00–18:00 tutti fuori dalle balle e ognuno fa quel cavolo che vuole! 👋</p>
-                <p lang-en>Afternoon stroll in Ravenna; around 5–6 PM everyone is free to head off and do whatever they like! 👋</p>
+                <p lang-it>Pomeriggio in centro a Ravenna; alle 17:00–18:00 rompete le righe e ognuno va per la sua strada! 👋</p>
+                <p lang-en>Afternoon stroll in Ravenna; around 5–6 PM everyone is free to head off at their own pace! 👋</p>
+                <span class="ev-click-hint" lang-it>Clicca per dettagli ↗</span>
+                <span class="ev-click-hint" lang-en>Click for details ↗</span>
               </div>
             </article>
           </div>
@@ -228,7 +437,80 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
       </div>
     </div>
   </section>
+
+  <!-- EVENT BLURB MODAL (click any card) -->
+  <div id="evModalBackdrop" class="ev-modal-backdrop" hidden>
+    <div class="ev-modal" role="dialog" aria-modal="true" aria-labelledby="evModalTitleIt">
+      <div id="evModalHero" class="ev-modal-hero">
+        <button id="evModalClose" type="button" class="ev-modal-close" aria-label="Chiudi">✕</button>
+        <div class="ev-modal-hero-meta">
+          <span id="evModalDay" class="ev-modal-day"></span>
+          <span id="evModalTime" class="ev-badge badge-gold"></span>
+        </div>
+      </div>
+      <div class="ev-modal-body">
+        <h2 id="evModalTitleIt" class="ev-modal-title"></h2>
+        <p id="evModalBlurb" class="ev-modal-blurb"></p>
+        <div id="evModalLinks" class="ev-modal-links"></div>
+      </div>
+    </div>
+  </div>
 </Layout>
+
+<script is:inline define:vars={{ eventDetails }}>
+  window.addEventListener('DOMContentLoaded', () => {
+    const backdrop = document.getElementById('evModalBackdrop');
+    const hero = document.getElementById('evModalHero');
+    const dayEl = document.getElementById('evModalDay');
+    const timeEl = document.getElementById('evModalTime');
+    const titleEl = document.getElementById('evModalTitleIt');
+    const blurbEl = document.getElementById('evModalBlurb');
+    const linksEl = document.getElementById('evModalLinks');
+    const closeBtn = document.getElementById('evModalClose');
+    if (!backdrop || !hero || !dayEl || !timeEl || !titleEl || !blurbEl || !linksEl || !closeBtn) return;
+
+    const byId = Object.fromEntries(eventDetails.map((ev) => [ev.id, ev]));
+
+    const openEvent = (id) => {
+      const ev = byId[id];
+      if (!ev) return;
+      hero.style.backgroundImage = `url('${ev.bg}')`;
+      dayEl.innerHTML = `<span lang-it>${ev.dayIt}</span><span lang-en>${ev.dayEn}</span>`;
+      timeEl.textContent = `${ev.time} • ${ev.badge}`;
+      titleEl.innerHTML = `<span lang-it>${ev.titleIt}</span><span lang-en>${ev.titleEn}</span>`;
+      blurbEl.innerHTML = `<span lang-it>${ev.blurbIt}</span><span lang-en>${ev.blurbEn}</span>`;
+      linksEl.innerHTML = ev.links
+        .map((lnk) => {
+          const attrs = lnk.external ? 'target="_blank" rel="noopener noreferrer"' : '';
+          return `<a class="ev-modal-link" href="${lnk.url}" ${attrs}><span lang-it>${lnk.labelIt}</span><span lang-en>${lnk.labelEn}</span></a>`;
+        })
+        .join('');
+      backdrop.hidden = false;
+    };
+
+    const closeModal = () => {
+      backdrop.hidden = true;
+    };
+
+    document.querySelectorAll('.cal-event[data-ev-id]').forEach((card) => {
+      card.addEventListener('click', () => openEvent(card.getAttribute('data-ev-id')));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEvent(card.getAttribute('data-ev-id'));
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) closeModal();
+    });
+  });
+</script>
 
 <style>
   .prog-hero {
@@ -338,18 +620,18 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
   .tag-gold { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
   .tag-blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 
-  /* Calendar Body Grid */
+  /* Calendar Body Grid (09:00 -> 24:00, 52px/hour) */
   .cal-body {
     display: grid;
     grid-template-columns: 68px repeat(3, 1fr);
     position: relative;
-    height: 820px;
+    height: 816px;
     background-image: repeating-linear-gradient(
       to bottom,
       rgba(148, 163, 184, 0.09) 0px,
       rgba(148, 163, 184, 0.09) 1px,
       transparent 1px,
-      transparent 56px
+      transparent 52px
     );
   }
   .cal-gutter {
@@ -392,39 +674,54 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
     text-align: center;
   }
 
-  /* Translucent Event Cards with Background Imagery */
+  /* Translucent Event Cards with Background Imagery -> Hover: normal crisp photo */
   .cal-event {
     position: absolute;
     left: 8px;
     right: 8px;
     border-radius: 14px;
     overflow: hidden;
+    cursor: pointer;
     background-image: var(--ev-bg);
     background-size: cover;
     background-position: center;
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.28s ease;
   }
-  .cal-event:hover {
+  .cal-event:hover,
+  .cal-event:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
     z-index: 5;
+    opacity: 1;
+    outline: none;
   }
   .ev-glass {
     width: 100%;
     height: 100%;
-    padding: 0.75rem 0.85rem;
+    padding: 0.7rem 0.85rem;
     background: linear-gradient(
       145deg,
-      rgba(15, 23, 42, 0.72) 0%,
-      rgba(15, 23, 42, 0.56) 55%,
-      rgba(15, 23, 42, 0.82) 100%
+      rgba(15, 23, 42, 0.74) 0%,
+      rgba(15, 23, 42, 0.58) 55%,
+      rgba(15, 23, 42, 0.84) 100%
     );
-    backdrop-filter: blur(2.5px);
+    backdrop-filter: blur(3px);
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.22rem;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease;
+  }
+  .cal-event:hover .ev-glass,
+  .cal-event:focus-visible .ev-glass {
+    background: linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.55) 0%,
+      rgba(15, 23, 42, 0.14) 55%,
+      rgba(15, 23, 42, 0.04) 100%
+    );
+    backdrop-filter: blur(0px);
   }
   .ev-ferrara {
     border-color: rgba(203, 213, 225, 0.45);
@@ -448,7 +745,7 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
     font-size: 0.76rem;
     font-weight: 800;
     color: #f8fafc;
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(15, 23, 42, 0.68);
     padding: 0.12rem 0.45rem;
     border-radius: 6px;
   }
@@ -458,25 +755,137 @@ const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef238
     letter-spacing: 0.04em;
     padding: 0.14rem 0.45rem;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.2);
     color: #f8fafc;
   }
-  .badge-gold { background: rgba(245, 158, 11, 0.85); color: #0f172a; }
-  .badge-blue { background: rgba(56, 189, 248, 0.85); color: #0f172a; }
+  .badge-gold { background: rgba(245, 158, 11, 0.9); color: #0f172a; }
+  .badge-blue { background: rgba(56, 189, 248, 0.9); color: #0f172a; }
 
   .cal-event h3 {
-    margin: 0.15rem 0 0;
-    font-size: 1.02rem;
+    margin: 0.12rem 0 0;
+    font-size: 1rem;
     font-weight: 800;
     color: #ffffff;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
   }
   .cal-event p {
     margin: 0;
-    font-size: 0.83rem;
-    line-height: 1.38;
-    color: #e2e8f0;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    font-size: 0.81rem;
+    line-height: 1.35;
+    color: #f1f5f9;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+  }
+  .ev-click-hint {
+    margin-top: auto;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fde68a;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    opacity: 0.85;
+  }
+
+  /* Modal on card click */
+  .ev-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .ev-modal-backdrop[hidden] {
+    display: none;
+  }
+  .ev-modal {
+    width: min(520px, 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  }
+  .ev-modal-hero {
+    position: relative;
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.9rem 1.1rem;
+  }
+  .ev-modal-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.08) 65%);
+  }
+  .ev-modal-hero-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  .ev-modal-day {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.72);
+    padding: 0.16rem 0.55rem;
+    border-radius: 6px;
+  }
+  .ev-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(15, 23, 42, 0.75);
+    color: #f8fafc;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .ev-modal-body {
+    padding: 1.15rem 1.25rem 1.35rem;
+  }
+  .ev-modal-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+    color: #ffffff;
+  }
+  .ev-modal-blurb {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+  .ev-modal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .ev-modal-links :global(.ev-modal-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ev-modal-links :global(.ev-modal-link:hover) {
+    background: rgba(245, 158, 11, 0.28);
   }
 
   .cta-banner {

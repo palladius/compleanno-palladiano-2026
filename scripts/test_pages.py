@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parent.parent
 DIST = REPO / "dist"
 BASE = "/compleanno-palladiano-2026"
 LIVE_URL = "https://palladius.github.io" + BASE
-PAGES = ["", "dormire", "map", "invitati", "letti", "stats", "contatti"]
+PAGES = ["", "dormire", "map", "invitati", "letti", "programma", "stats", "contatti"]
 
 
 @pytest.fixture(scope="session")
@@ -100,6 +100,16 @@ def test_letti_has_terse_28_29_matrix(dist):
     assert "Martijn B." in html
     assert "Francesco B. (singola)" in html
     assert "Andrea D. A. (forse)" in html
+
+
+def test_programma_has_hover_clear_and_click_blurb(dist):
+    html = _page(dist, "programma")
+    css = "\n".join(p.read_text(encoding="utf-8") for p in (dist / "_astro").glob("*.css"))
+    assert "09:30" in html
+    assert "Sant'Apollinare in Classe" in html
+    assert "evModalBackdrop" in html
+    assert "blur(0px)" in css
+    assert "mosaici bizantini fighissimi" in html
 
 
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")
