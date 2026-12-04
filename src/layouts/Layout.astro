@@ -37,7 +37,12 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
 
         <!-- DESKTOP NAV -->
         <nav class="nav-links">
-          <a href={`${baseUrl}/`} class={`nav-link ${currentPage === 'home' || currentPage === 'programma' ? 'active' : ''}`}>
+          <a href={`${baseUrl}/`} class={`nav-link ${currentPage === 'home' ? 'active' : ''}`}>
+            <span class="nav-icon">🏠</span>
+            <span lang-it>Home</span>
+            <span lang-en>Home</span>
+          </a>
+          <a href={`${baseUrl}/programma`} class={`nav-link ${currentPage === 'programma' ? 'active' : ''}`}>
             <span class="nav-icon">⏰</span>
             <span lang-it>Programma</span>
             <span lang-en>Schedule</span>
@@ -106,6 +111,18 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
               </svg>
             </a>
           </div>
+
+          <a
+            href={`${baseUrl}/COMPLEANNO4AGENTS.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ai-header"
+            title="Apri il Markdown agent-friendly per Claude / Google Gemini"
+            aria-label="Open with Claude or Google Gemini (Agent-friendly Markdown)"
+          >
+            <span class="ai-icon">🤖</span>
+            <span class="ai-text">Open with Claude/Google</span>
+          </a>
 
           <button type="button" class="btn-share-header" id="btnShareModal" title="Condividi / Share">
             <span class="share-icon">🔗</span>
@@ -177,6 +194,10 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
           <span>✈️</span>
           <span lang-it>Gruppo Community Telegram</span>
           <span lang-en>Telegram Community Group</span>
+        </a>
+        <a href={`${baseUrl}/COMPLEANNO4AGENTS.md`} target="_blank" rel="noopener noreferrer" class="mobile-link">
+          <span>🤖</span>
+          <span>Open with Claude/Google (MD)</span>
         </a>
         <a href={publicFormUrl} target="_blank" class="mobile-btn-rsvp">
           <span lang-it>Conferma Presenza (RSVP) ✍️</span>
@@ -827,6 +848,30 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
 
   .mobile-link-tg:hover {
     background: rgba(0, 136, 204, 0.15);
+  }
+
+  /* AI AGENT-FRIENDLY LINK IN HEADER */
+  .btn-ai-header {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    color: #e9d5ff;
+    border-radius: 9999px;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-ai-header:hover {
+    background: #a855f7;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
   }
 
   /* SHARE BUTTON IN HEADER */

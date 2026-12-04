@@ -1,0 +1,536 @@
+---
+import Layout from '../layouts/Layout.astro';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const publicFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe7pxMlIpxkDulRh-8460JMo3VTDrOgrDahOHObCmnFk-o_Eg/viewform";
+
+// High-res curated atmospheric photography for translucent event backgrounds
+const bgFerraraWinter = "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=900&q=80";
+const bgFerraraDinner = "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80";
+const bgDossiDinner = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80";
+const bgDossiMusic = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80";
+const bgClasseMosaics = "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80";
+const bgCaDeVen = "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80";
+const bgRavennaWalk = "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80";
+---
+
+<Layout title="Programma Esteso (28–30 Dic) | 50° Compleanno Palladiano" currentPage="programma">
+  <section class="prog-hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span lang-it>📅 28 – 29 – 30 Dicembre 2026</span>
+        <span lang-en>📅 December 28 – 29 – 30, 2026</span>
+      </div>
+      <h1 class="font-serif">
+        <span lang-it>Calendario <span class="gold-text">3 Giorni</span></span>
+        <span lang-en>3-Day <span class="gold-text">Calendar</span></span>
+      </h1>
+      <p class="hero-sub">
+        <span lang-it>Vista calendario da mattina a notte: Ferrara il 28 (solo anglofoni), il 50° ai Dossi il 29, Ravenna &amp; Classe il 30.</span>
+        <span lang-en>Calendar view from morning to night: Ferrara on Dec 28 (English-speaking only), the 50th at Ai Dossi on Dec 29, Ravenna &amp; Classe on Dec 30.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3-DAY APPLE / GOOGLE CALENDAR GRID -->
+  <section class="cal-section">
+    <div class="container">
+      <div class="cal-shell">
+        <!-- Header Row -->
+        <div class="cal-header">
+          <div class="cal-time-head">CET</div>
+          <div class="cal-day-head day-head-28">
+            <span class="day-dow" lang-it>LUN</span>
+            <span class="day-dow" lang-en>MON</span>
+            <span class="day-num">28</span>
+            <span class="day-tag tag-en-only">🇬🇧 Ferrara · English only</span>
+          </div>
+          <div class="cal-day-head day-head-29">
+            <span class="day-dow" lang-it>MAR</span>
+            <span class="day-dow" lang-en>TUE</span>
+            <span class="day-num num-gold">29</span>
+            <span class="day-tag tag-gold">👑 50° Ai Dossi</span>
+          </div>
+          <div class="cal-day-head day-head-30">
+            <span class="day-dow" lang-it>MER</span>
+            <span class="day-dow" lang-en>WED</span>
+            <span class="day-num num-blue">30</span>
+            <span class="day-tag tag-blue">🏛️ Ravenna &amp; Classe</span>
+          </div>
+        </div>
+
+        <!-- Body: 10:00 to 24:00 (14 hours * 56px = 784px) -->
+        <div class="cal-body">
+          <!-- Time Gutter -->
+          <div class="cal-gutter">
+            {Array.from({ length: 15 }, (_, i) => 10 + i).map((h) => (
+              <div class="gutter-hour" style={`top: ${(h - 10) * 56}px;`}>
+                <span>{String(h === 24 ? 0 : h).padStart(2, '0')}:00</span>
+              </div>
+            ))}
+          </div>
+
+          <!-- DAY 1: LUN 28 DIC (FERRARA - ENGLISH ONLY) -->
+          <div class="cal-col col-28">
+            <!-- Morning quiet note -->
+            <div class="quiet-morning">
+              <span lang-it>Mattina libera / Arrivi</span>
+              <span lang-en>Free morning / Arrivals</span>
+            </div>
+
+            <!-- 15:00 - 19:00 Ferrara Winter Walk -->
+            <article
+              class="cal-event ev-ferrara"
+              style={`top: ${(15 - 10) * 56}px; height: ${4 * 56 - 6}px; --ev-bg: url('${bgFerraraWinter}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">15:00 – 19:00</span>
+                  <span class="ev-badge">🇬🇧 EN ONLY</span>
+                </div>
+                <h3 lang-it>🏰 Ferrara d'Inverno</h3>
+                <h3 lang-en>🏰 Winter in Ferrara</h3>
+                <p lang-it>Piazza della Cattedrale addobbata d'inverno &amp; centro storico (solo anglofoni).</p>
+                <p lang-en>Festive Cathedral Square &amp; historic center walk (English-speaking guests only).</p>
+              </div>
+            </article>
+
+            <!-- 19:30 - 22:30 Ferrara Dinner -->
+            <article
+              class="cal-event ev-ferrara-dinner"
+              style={`top: ${(19.5 - 10) * 56}px; height: ${3 * 56 - 6}px; --ev-bg: url('${bgFerraraDinner}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">19:30 – 22:30</span>
+                  <span class="ev-badge">🍝 FERRARA</span>
+                </div>
+                <h3 lang-it>🍝 Cena Ferrarese</h3>
+                <h3 lang-en>🍝 Ferrara Dinner</h3>
+                <p lang-it>Cappellacci di zucca e salama da sugo in centro a Ferrara.</p>
+                <p lang-en>Traditional pumpkin cappellacci &amp; salama da sugo in Ferrara.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- DAY 2: MAR 29 DIC (50° AI DOSSI) -->
+          <div class="cal-col col-29">
+            <div class="quiet-morning">
+              <span lang-it>Mattina libera / Preparativi</span>
+              <span lang-en>Free morning / Getting ready</span>
+            </div>
+
+            <!-- 18:30 - 22:00 Cena del 50° -->
+            <article
+              class="cal-event ev-dossi"
+              style={`top: ${(18.5 - 10) * 56}px; height: ${3.5 * 56 - 6}px; --ev-bg: url('${bgDossiDinner}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">18:30 – 22:00</span>
+                  <span class="ev-badge badge-gold">👑 MAIN EVENT</span>
+                </div>
+                <h3 lang-it>🍽️ Cena del 50° ai Dossi</h3>
+                <h3 lang-en>🍽️ 50th Birthday Feast</h3>
+                <p lang-it>Aperitivo, banchetto romagnolo e brindisi all'Albergo Ristorante Ai Dossi.</p>
+                <p lang-en>Aperitivo, Romagna feast, and toasts at Albergo Ristorante Ai Dossi.</p>
+              </div>
+            </article>
+
+            <!-- 22:00 - 24:00 Musica & Festa -->
+            <article
+              class="cal-event ev-music"
+              style={`top: ${(22 - 10) * 56}px; height: ${2.2 * 56 - 6}px; --ev-bg: url('${bgDossiMusic}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">22:00 – tarda notte</span>
+                  <span class="ev-badge badge-gold">🎸 LIVE</span>
+                </div>
+                <h3 lang-it>🎸 Musica &amp; Festa del 50°</h3>
+                <h3 lang-en>🎸 Music &amp; 50th Party</h3>
+                <p lang-it>Musica, canti, brindisi e pernottamento ai Dossi.</p>
+                <p lang-en>Live music, sing-alongs, drinks, and overnight stay at Ai Dossi.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- DAY 3: MER 30 DIC (RAVENNA & CLASSE) -->
+          <div class="cal-col col-30">
+            <!-- 10:00 - 12:30 Partenza Dossi -> Sant'Apollinare in Classe -->
+            <article
+              class="cal-event ev-ravenna"
+              style={`top: ${(10 - 10) * 56}px; height: ${2.5 * 56 - 6}px; --ev-bg: url('${bgClasseMosaics}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">10:00 – 12:30</span>
+                  <span class="ev-badge badge-blue">🚗 PARTENZA 10:00</span>
+                </div>
+                <h3 lang-it>🏛️ Sant'Apollinare in Classe</h3>
+                <h3 lang-en>🏛️ Sant'Apollinare in Classe</h3>
+                <p lang-it>Partenza dai Dossi alle 10:00, arrivo a Ravenna alle 11:00 e visita ai mosaici.</p>
+                <p lang-en>Depart Ai Dossi at 10:00, arrive at 11:00 for the Byzantine mosaics.</p>
+              </div>
+            </article>
+
+            <!-- 12:45 - 14:45 Pranzo alla Ca' de Vèn -->
+            <article
+              class="cal-event ev-cadeven"
+              style={`top: ${(12.75 - 10) * 56}px; height: ${2 * 56 - 6}px; --ev-bg: url('${bgCaDeVen}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">12:45 – 14:45</span>
+                  <span class="ev-badge badge-blue">🍷 PRANZO</span>
+                </div>
+                <h3 lang-it>🍷 Pranzo alla Ca' de Vèn</h3>
+                <h3 lang-en>🍷 Lunch at Ca' de Vèn</h3>
+                <p lang-it>In centro a Ravenna, tra piadina, sangiovese e cucina romagnola.</p>
+                <p lang-en>Historic osteria in central Ravenna with Romagna classics &amp; wine.</p>
+              </div>
+            </article>
+
+            <!-- 15:00 - 18:00 Giro Ravenna & Rompete le righe -->
+            <article
+              class="cal-event ev-ravenna-pm"
+              style={`top: ${(15 - 10) * 56}px; height: ${3 * 56 - 6}px; --ev-bg: url('${bgRavennaWalk}');`}
+            >
+              <div class="ev-glass">
+                <div class="ev-top">
+                  <span class="ev-time">15:00 – 18:00</span>
+                  <span class="ev-badge badge-blue">👋 LIBERI 17-18</span>
+                </div>
+                <h3 lang-it>🚶 Giro a Ravenna &amp; Saluti</h3>
+                <h3 lang-en>🚶 Ravenna Walk &amp; Farewell</h3>
+                <p lang-it>Pomeriggio in centro a Ravenna; alle 17:00–18:00 tutti fuori dalle balle e ognuno fa quel cavolo che vuole! 👋</p>
+                <p lang-en>Afternoon stroll in Ravenna; around 5–6 PM everyone is free to head off and do whatever they like! 👋</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <p>
+          <span lang-it>Vuoi unirti alla festa del 29 o alla gita a Ravenna del 30? Conferma nel modulo RSVP!</span>
+          <span lang-en>Joining the Dec 29 party or the Dec 30 Ravenna trip? Confirm in the RSVP form!</span>
+        </p>
+        <div class="cta-btns">
+          <a href={publicFormUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span lang-it>✍️ Compila il Form RSVP</span>
+            <span lang-en>✍️ Fill out RSVP Form</span>
+          </a>
+          <a href={`${baseUrl}/dormire`} class="btn btn-outline">
+            <span lang-it>🛏️ Info Dormire</span>
+            <span lang-en>🛏️ Accommodation</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prog-hero {
+    padding: 3.5rem 0 1.75rem;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--accent-gold, #fbbf24);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+  .prog-hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    margin: 0 0 0.75rem;
+  }
+  .hero-sub {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .cal-section {
+    padding: 1rem 0 4rem;
+  }
+  .cal-shell {
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(15, 23, 42, 0.92);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Header */
+  .cal-header {
+    display: grid;
+    grid-template-columns: 68px repeat(3, 1fr);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(30, 41, 59, 0.9);
+  }
+  .cal-time-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94a3b8;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cal-day-head {
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cal-day-head:last-child {
+    border-right: none;
+  }
+  .day-head-29 {
+    background: rgba(245, 158, 11, 0.08);
+  }
+  .day-dow {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+  .day-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #f8fafc;
+    background: rgba(148, 163, 184, 0.18);
+  }
+  .num-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0f172a;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+  }
+  .num-blue {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #0f172a;
+  }
+  .day-tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    margin-top: 0.15rem;
+  }
+  .tag-en-only { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+  .tag-gold { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+  .tag-blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+  /* Calendar Body Grid */
+  .cal-body {
+    display: grid;
+    grid-template-columns: 68px repeat(3, 1fr);
+    position: relative;
+    height: 820px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(148, 163, 184, 0.09) 0px,
+      rgba(148, 163, 184, 0.09) 1px,
+      transparent 1px,
+      transparent 56px
+    );
+  }
+  .cal-gutter {
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.65);
+  }
+  .gutter-hour {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    transform: translateY(-8px);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .cal-col {
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0 8px;
+  }
+  .cal-col:last-child {
+    border-right: none;
+  }
+  .col-29 {
+    background: rgba(245, 158, 11, 0.03);
+  }
+
+  .quiet-morning {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    right: 12px;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    border: 1px dashed rgba(148, 163, 184, 0.22);
+    color: rgba(148, 163, 184, 0.65);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  /* Translucent Event Cards with Background Imagery */
+  .cal-event {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-image: var(--ev-bg);
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cal-event:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+  }
+  .ev-glass {
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem 0.85rem;
+    background: linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(15, 23, 42, 0.56) 55%,
+      rgba(15, 23, 42, 0.82) 100%
+    );
+    backdrop-filter: blur(2.5px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .ev-ferrara {
+    border-color: rgba(203, 213, 225, 0.45);
+    opacity: 0.9;
+  }
+  .ev-dossi, .ev-music {
+    border-color: rgba(251, 191, 36, 0.65);
+  }
+  .ev-ravenna, .ev-cadeven, .ev-ravenna-pm {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+
+  .ev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .ev-time {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.65);
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+  }
+  .ev-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.14rem 0.45rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+  }
+  .badge-gold { background: rgba(245, 158, 11, 0.85); color: #0f172a; }
+  .badge-blue { background: rgba(56, 189, 248, 0.85); color: #0f172a; }
+
+  .cal-event h3 {
+    margin: 0.15rem 0 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  }
+  .cal-event p {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.38;
+    color: #e2e8f0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  }
+
+  .cta-banner {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 18px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .cta-banner p {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 1.02rem;
+  }
+  .cta-btns {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  @media (max-width: 820px) {
+    .cal-header {
+      grid-template-columns: 1fr;
+    }
+    .cal-time-head, .cal-gutter {
+      display: none;
+    }
+    .cal-body {
+      grid-template-columns: 1fr;
+      height: auto;
+      background-image: none;
+      gap: 1.25rem;
+      padding: 1rem;
+    }
+    .cal-col {
+      border-right: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 0;
+    }
+    .quiet-morning {
+      position: static;
+    }
+    .cal-event {
+      position: static;
+      height: auto !important;
+      min-height: 120px;
+    }
+  }
+</style>

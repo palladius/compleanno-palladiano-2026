@@ -1,18 +1,18 @@
 {
-  "total_records": 26,
-  "respondents": 19,
-  "maybe_respondents": 5,
-  "confirmed": 34,
-  "maybe": 5,
-  "confirmed_beds": 17,
+  "total_records": 30,
+  "respondents": 22,
+  "maybe_respondents": 6,
+  "confirmed": 40,
+  "maybe": 7,
+  "confirmed_beds": 21,
   "maybe_beds": 2,
-  "need_accomodation": 19,
-  "rompicoglioni": 14,
+  "need_accomodation": 23,
+  "rompicoglioni": 16,
   "dietary_breakdown": {
     "celiaci": 1,
     "vegani": 0,
     "vegetariani": 1,
-    "altro": 12
+    "altro": 14
   },
   "cities": {
     "Svizzera": 3,
