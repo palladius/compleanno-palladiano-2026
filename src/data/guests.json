@@ -1,12 +1,12 @@
 {
   "summary": {
-    "confirmed_heads": 42,
-    "confirmed_cards": 24,
+    "confirmed_heads": 44,
+    "confirmed_cards": 26,
     "plus_ones_total": 18,
-    "maybe_form_heads": 7,
-    "maybe_form_cards": 6,
+    "maybe_form_heads": 6,
+    "maybe_form_cards": 5,
     "maybe_verbal_cards": 7,
-    "total_maybe_heads": 14,
+    "total_maybe_heads": 13,
     "total_seats": 100
   },
   "confirmed": [
@@ -141,6 +141,28 @@
       "hashtags": [
         "argenta",
         "ferrara"
+      ]
+    },
+    {
+      "id": "guest-5",
+      "name": "Fabio M.",
+      "nickname": "Burattino",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Raiano (AQ)",
+      "region": "L'Aquila",
+      "group": "Equipaggio Riviera 🏖️",
+      "role_badge": "🎭",
+      "music_note": "🎵 500 Miles",
+      "hashtags": [
+        "riviera",
+        "abruzzo"
       ]
     },
     {
@@ -537,14 +559,12 @@
       "role_badge": "",
       "music_note": "",
       "hashtags": []
-    }
-  ],
-  "maybe_form": [
+    },
     {
-      "id": "guest-5",
-      "name": "Fabio M.",
-      "nickname": "Burattino",
-      "status": "maybe",
+      "id": "guest-32",
+      "name": "Martijn B.",
+      "nickname": "",
+      "status": "confirmed",
       "source": "form",
       "party_size": 1,
       "plus_ones": 0,
@@ -552,16 +572,15 @@
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "Raiano (AQ)",
-      "region": "L'Aquila",
-      "group": "Equipaggio Riviera 🏖️",
-      "role_badge": "🎭",
-      "music_note": "🎵 500 Miles",
-      "hashtags": [
-        "riviera",
-        "abruzzo"
-      ]
-    },
+      "city": "Svizzera",
+      "region": "Svizzera",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": []
+    }
+  ],
+  "maybe_form": [
     {
       "id": "guest-10",
       "name": "Federico G.",
