@@ -147,13 +147,16 @@ def _norm(s: str) -> str:
 
 
 def find_match(people: list[dict[str, str]], person: dict[str, str]) -> int | None:
-    """Indice della riga che matcha per Soprannome, oppure per Nome+Cognome."""
+    """Indice della riga che matcha per Soprannome, Nome+Cognome, o etichetta pubblica."""
     nick = _norm(person.get("Soprannome"))
     full = (_norm(person.get("Nome")), _norm(person.get("Cognome")))
+    pub_lbl = _norm(public_label(person))
     for i, p in enumerate(people):
         if nick and _norm(p.get("Soprannome")) == nick:
             return i
         if all(full) and (_norm(p.get("Nome")), _norm(p.get("Cognome"))) == full:
+            return i
+        if pub_lbl and _norm(public_label(p)) == pub_lbl and (not p.get("Nome") or not person.get("Nome")):
             return i
     return None
 
@@ -163,7 +166,11 @@ def upsert(people: list[dict[str, str]], person: dict[str, str]) -> tuple[list[d
     idx = find_match(people, person)
     if idx is None:
         return people + [person], "added"
-    merged = dict(people[idx])
+    prev = people[idx]
+    merged = dict(prev)
+    # Se la riga precedente proveniva solo da PUBLIC_CSV (senza Nome/Cognome) e ora abbiamo Nome+Cognome reali senza soprannome, pulisci il placeholder "Nome C."
+    if not prev.get("Nome") and not prev.get("Cognome") and person.get("Nome") and person.get("Cognome") and not person.get("Soprannome"):
+        merged["Soprannome"] = ""
     for k, v in person.items():
         if v:  # non sovrascrivere con vuoti
             merged[k] = v
@@ -274,11 +281,26 @@ def write_all(sh, ws, rows: list[list[str]]) -> None:
     }]})
 
 
-def load_local_people() -> list[dict[str, str]]:
-    if not os.path.exists(PRIVATE_CSV):
+def load_local_people(path: str = PRIVATE_CSV) -> list[dict[str, str]]:
+    if not os.path.exists(path):
         return []
-    with open(PRIVATE_CSV, "r", encoding="utf-8", newline="") as f:
+    with open(path, "r", encoding="utf-8", newline="") as f:
         return [{k: (v or "").strip() for k, v in row.items()} for row in csv.DictReader(f)]
+
+
+def load_public_people(path: str = PUBLIC_CSV) -> list[dict[str, str]]:
+    """Carica fallback da src/data/invitati.csv per non perdere righe aggiunte su altri host quando il foglio è read-only."""
+    if not os.path.exists(path):
+        return []
+    out = []
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            p = {k: "" for k in HEADER}
+            for k in PUBLIC_COLS:
+                p[k] = (row.get(k) or "").strip()
+            if any(p.values()):
+                out.append(p)
+    return out
 
 
 def save_local_csvs(people: list[dict[str, str]]) -> None:
@@ -305,10 +327,13 @@ def load_people(ws) -> list[dict[str, str]]:
             print(f"⚠️  Tab '{TAB_NAME}' ancora in formato legacy: migro in memoria (lancia `just invitati-setup` per farlo sul foglio).")
             values = migrate_legacy_rows(values)
         remote = rows_to_dicts(values)
-    # Merge eventuali righe già salvate in locale (se il Service Account è in sola lettura sul foglio)
+    # Merge eventuali righe già salvate in locale o nel CSV pubblico (se il Service Account è in sola lettura sul foglio)
     people = list(remote)
     for local_p in load_local_people():
         people, _ = upsert(people, local_p)
+    for pub_p in load_public_people():
+        if find_match(people, pub_p) is None:
+            people.append(pub_p)
     return people
 
 

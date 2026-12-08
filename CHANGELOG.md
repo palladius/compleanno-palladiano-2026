@@ -5,6 +5,17 @@
 - 👗 **Dress Code Giallo in Homepage (`src/pages/index.astro`)**: Aggiunto il box ufficiale «Dress Code: Qualcosa di Giallo! 💛 (50 Sfumature di Giallo)» nel blocco meta sotto l'hero principale con link alla pagina `/giallo`.
 - ❓ **FAQ Dress Code (`src/pages/faq.astro`)**: Aggiunta la FAQ #5 «C'è un dress code? Come mi devo vestire?» chiarendo che basta un dettaglio giallo (maglione, cravatta, sciarpa o calzini) per le foto leggendarie di gruppo.
 
+## [1.3.4] - 2026-12-08
+### Added 🚀
+- 📋 **Aggiornamento Invitati (`CAFONAZZI` & `src/data/invitati.csv`)**:
+  - Aggiunti tra gli assenti (`❌ NON CI SONO`): **Natalie D.** (0%), **Matteo T.** (10% / 90% NO da Svizzera, da nota vocale WhatsApp) e **Domenico S.** (0%, Goliardia Torino).
+- 🎉 **Sync Form RSVP (`34 -> 36` risposte, `45` ospiti confermati)**:
+  - Nuovo confermato da Bologna: **Davide V.** (+1 posto a tavola, `Bologna: 9`).
+  - Sincronizzato soprannome `Naser` e hashtag su `Federico G.` da `MASTER_INVITATI`.
+
+### Fixed 🐛
+- 🛡️ **Multi-host sync in `scripts/invitati.py`**: `load_people()` ora preserva anche eventuali righe già committate in `src/data/invitati.csv` quando `private/invitati_full.csv` (gitignored) non è ancora presente sulla macchina corrente, evitando perdite di righe tra host diversi (+ unit test in `scripts/test_invitati.py`).
+
 ## [1.3.3] - 2026-11-18
 ### Added 🚀
 - 💛 **Le 3 Card d'Oro in Home Page (`/#manifesto`), FAQ (`/faq`) e Invitati (`/invitati`)**:

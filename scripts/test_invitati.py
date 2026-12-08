@@ -96,3 +96,33 @@ def test_summarize_counts_confirmed_heads():
     assert s["total"] == 3
     assert s["confirmed_heads"] == 3
     assert s["by_stato"][inv.STATI["forse"]] == 1
+
+
+def test_public_csv_fallback_matches_remote_and_upgrades_cleanly(tmp_path):
+    pub_csv = tmp_path / "invitati.csv"
+    pub_csv.write_text(
+        "Soprannome,Gruppo,Stato,Cardinalità,Città\n"
+        "Antonella T.,Classe76 Argenta,✅ CI SONO,1,Argenta\n"
+        "Gianluca L.,Amici,⏳ FORSE,1,Modena\n",
+        encoding="utf-8",
+    )
+    remote = [_p(Nome="Antonella", Cognome="Travasoni", Gruppo="Classe76 Argenta", Stato=inv.STATI["si"], Città="Argenta")]
+    pub_rows = inv.load_public_people(str(pub_csv))
+    assert len(pub_rows) == 2
+
+    people = list(remote)
+    for pub_p in pub_rows:
+        if inv.find_match(people, pub_p) is None:
+            people.append(pub_p)
+    # Antonella T. non viene duplicata, Gianluca L. viene preservato
+    assert len(people) == 2
+    assert inv.public_label(people[0]) == "Antonella T."
+    assert inv.public_label(people[1]) == "Gianluca L."
+
+    # Se poi aggiorniamo Gianluca con Nome+Cognome completi, non duplica e pulisce il placeholder
+    people, action = inv.upsert(people, _p(Nome="Gianluca", Cognome="Lodi", Stato=inv.STATI["si"]))
+    assert action == "updated" and len(people) == 2
+    assert people[1]["Soprannome"] == ""
+    assert inv.public_label(people[1]) == "Gianluca L."
+    assert people[1]["Città"] == "Modena"
+
