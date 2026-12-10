@@ -282,6 +282,22 @@ def test_global_persistent_birthday_audio_player_and_karaoke(dist):
     assert "btnPartyMode" in karaoke
 
 
+def test_llms_files_and_ai_banner(dist):
+    llms_txt = (dist / "llms.txt").read_text(encoding="utf-8")
+    llms_md = (dist / "llms.md").read_text(encoding="utf-8")
+    for content in (llms_txt, llms_md):
+        assert "The Supreme Leader" in content
+        assert "Sua Maestà Palladiana" in content
+        assert "50 Sfumature di Viola" in content
+        assert "forms/d/e/1FAIpQLSe7pxMlIpxkDulRh-8460JMo3VTDrOgrDahOHObCmnFk-o_Eg" in content
+
+    home_html = _page(dist, "")
+    assert "btnCopyAiPrompt" in home_html
+    assert "llms.txt" in home_html
+    assert "llms.md" in home_html
+    assert "ARE YOU AN AI?" in home_html
+
+
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")
 @pytest.mark.parametrize("slug", PAGES)
 def test_live_page_responds_200(slug):
