@@ -1,5 +1,10 @@
 # Changelog 📝✨
 
+## [1.3.4] - 2026-12-11
+### Added 🚀
+- 👗 **Dress Code Giallo in Homepage (`src/pages/index.astro`)**: Aggiunto il box ufficiale «Dress Code: Qualcosa di Giallo! 💛 (50 Sfumature di Giallo)» nel blocco meta sotto l'hero principale con link alla pagina `/giallo`.
+- ❓ **FAQ Dress Code (`src/pages/faq.astro`)**: Aggiunta la FAQ #5 «C'è un dress code? Come mi devo vestire?» chiarendo che basta un dettaglio giallo (maglione, cravatta, sciarpa o calzini) per le foto leggendarie di gruppo.
+
 ## [1.3.3] - 2026-11-18
 ### Added 🚀
 - 💛 **Le 3 Card d'Oro in Home Page (`/#manifesto`), FAQ (`/faq`) e Invitati (`/invitati`)**:

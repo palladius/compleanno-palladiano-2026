@@ -1,0 +1,388 @@
+---
+import Layout from '../layouts/Layout.astro';
+const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
+const publicFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe7pxMlIpxkDulRh-8460JMo3VTDrOgrDahOHObCmnFk-o_Eg/viewform";
+
+const shades = [
+  {
+    hex: "#FFD700",
+    name_it: "Giallo Camerlengo del Fittone 🪶",
+    name_en: "Camerlengo del Fittone Yellow 🪶",
+    desc_it: "L'inconfondibile giallo solenne della Piuma di Struzzo Gialla goliardica del Sacro Ordine del Fittone.",
+    desc_en: "The unmistakable solemn Goliardic Yellow Ostrich Plume of the Sacred Order of the Fittone."
+  },
+  {
+    hex: "#FACC15",
+    name_it: "Giallo Cappelletto Romagnolo",
+    name_en: "Romagna Cappelletto Gold",
+    desc_it: "La sfoglia tirata al mattarello con uova ruspanti della Bassa.",
+    desc_en: "Hand-rolled egg pasta dough from the Romagna plains."
+  },
+  {
+    hex: "#F59E0B",
+    name_it: "Oro Palladiano Imperiale",
+    name_en: "Imperial Palladian Gold",
+    desc_it: "La tonalità ufficiale del mezzo secolo di Sua Maestà Palladiana.",
+    desc_en: "The official signature hue of His Palladian Majesty's half-century."
+  },
+  {
+    hex: "#FDE047",
+    name_it: "Crema della Luisona '76",
+    name_en: "1976 Luisona Custard Yellow",
+    desc_it: "Giallo pasticcero luminoso e fosforescente, stagionato 50 anni.",
+    desc_en: "Luminous, slightly radioactive pastry custard aged 50 years."
+  },
+  {
+    hex: "#EAB308",
+    name_it: "Maglia Gialla del Tour",
+    name_en: "Tour de France Maillot Jaune",
+    desc_it: "Per chi affronta il banchetto come una tappa alpina o un triathlon.",
+    desc_en: "For those tackling the banquet like an alpine stage or triathlon."
+  },
+  {
+    hex: "#CA8A04",
+    name_it: "Ocra Fendinebbia Ferrarese",
+    name_en: "Ferrara Fog-Light Amber",
+    desc_it: "Caldo, elegante e capace di bucare la nebbia di Filo di Argenta a dicembre.",
+    desc_en: "Warm, classy, and engineered to pierce December fog in Filo di Argenta."
+  }
+];
+---
+
+<Layout title="50 Sfumature di Giallo | Dress Code Ufficiale 💛" currentPage="giallo">
+  <main class="container">
+    <!-- HEADER / HERO -->
+    <header class="section-header yellow-hero">
+      <span class="tag-gold">💛 IL TEMA UFFICIALE & DRESS CODE</span>
+      <h1 class="page-title">
+        <span lang-it>50 Sfumature di <span class="gold-text">Giallo</span></span>
+        <span lang-en>50 Shades of <span class="gold-text">Yellow</span></span>
+      </h1>
+      <p class="section-desc">
+        <span lang-it>
+          Un'unica grande richiesta per la sera del <strong>29 Dicembre</strong>: <strong>mettete qualcosa di giallo a cena!</strong> Non importa quanto grande o piccolo: verranno delle foto pazzesche! 📸✨
+        </span>
+        <span lang-en>
+          One simple request for the evening of <strong>December 29</strong>: <strong>wear something yellow to dinner!</strong> Big or small, it will make for unforgettable photos! 📸✨
+        </span>
+      </p>
+    </header>
+
+    <!-- MAIN CALLOUT BANNER -->
+    <div class="yellow-callout-card">
+      <div class="callout-icon">📸💛</div>
+      <div class="callout-content">
+        <h2 lang-it>Perché «Qualcosa di Giallo»?</h2>
+        <h2 lang-en>Why «Something Yellow»?</h2>
+        <p lang-it>
+          Il giallo è il colore solare per eccellenza: è il colore della <strong>Piuma di Struzzo Gialla del Camerlengo del Fittone</strong> 🪶, dell'oro dei <strong>50 anni</strong>, della sfoglia dei cappelletti, della crema pasticcera della <em>Luisona</em> e dell'energia palladiana. Se ciascuno di noi indossa anche solo <strong>un accessorio o un capo giallo/dorato</strong>, il colpo d'occhio nel salone di Ai Dossi e le <strong>foto di gruppo della serata</strong> saranno semplicemente spettacolari!
+        </p>
+        <p lang-en>
+          Yellow is the color of sunshine: the color of the <strong>Yellow Ostrich Plume of the Camerlengo del Fittone</strong> 🪶, <strong>50th golden milestones</strong>, handmade egg pasta, <em>La Luisona</em>'s legendary custard, and Palladian energy. If everyone wears even <strong>a single yellow or golden detail</strong>, the visual impact in the dining hall and our <strong>group photos</strong> will look extraordinary!
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 LEVELS OF YELLOW ADHERENCE -->
+    <section class="section">
+      <div class="section-header">
+        <span class="tag-gold">👔 SCEGLI IL TUO LIVELLO DI AUDACIA</span>
+        <h2 lang-it>Come Partecipare al Tema?</h2>
+        <h2 lang-en>How to Rock the Yellow Theme</h2>
+        <p class="section-desc">
+          <span lang-it>Dal tocco minimalista per i più timidi fino al look integrale: ogni sfumatura di giallo è benvenuta!</span>
+          <span lang-en>From a subtle minimalist touch to a full golden outfit: every shade of yellow counts!</span>
+        </p>
+      </div>
+
+      <div class="levels-grid">
+        <div class="level-card">
+          <div class="level-badge">LIVELLO 1 • SOFT</div>
+          <div class="level-emoji">🧦✨</div>
+          <h3 lang-it>Il Minimalista Elegante</h3>
+          <h3 lang-en>The Elegant Minimalist</h3>
+          <p lang-it>
+            Un piccolo dettaglio strategico che spunta al momento della foto: <strong>calzini gialli</strong>, pochette nel taschino della giacca, fermaglio per capelli, orecchini dorati, bracciale, smalto o montatura degli occhiali.
+          </p>
+          <p lang-en>
+            A strategic little accent ready for the camera: <strong>bright yellow socks</strong>, a pocket square, hair clip, golden earrings, bracelet, nail polish, or yellow glasses frames.
+          </p>
+        </div>
+
+        <div class="level-card featured">
+          <div class="level-badge gold">LIVELLO 2 • CONSIGLIATO 👑</div>
+          <div class="level-emoji">👔🧣</div>
+          <h3 lang-it>Il Classico Palladiano</h3>
+          <h3 lang-en>The Palladian Classic</h3>
+          <p lang-it>
+            Il compromesso perfetto tra classe e spirito di festa: <strong>cravatta gialla o oro</strong>, papillon, <strong>foulard di seta</strong>, sciarpa, bretelle gialle, gilet, camicia o blusa color ambra/ocra.
+          </p>
+          <p lang-en>
+            The sweet spot between elegance and party spirit: a <strong>yellow or gold tie</strong>, bow tie, <strong>silk scarf</strong>, yellow suspenders, waistcoat, or an amber/ochre shirt or blouse.
+          </p>
+        </div>
+
+        <div class="level-card">
+          <div class="level-badge">LIVELLO 3 • AUDACE</div>
+          <div class="level-emoji">👗🧥</div>
+          <h3 lang-it>Protagonista da Copertina</h3>
+          <h3 lang-en>Red Carpet Star</h3>
+          <p lang-it>
+            Per chi non teme i riflettori: <strong>abito giallo</strong>, blazer o giacca senape/oro, maglione giallo sole, pantaloni gialli o sneakers giallo fluo che illuminano la pista da ballo!
+          </p>
+          <p lang-en>
+            For those ready to shine: a <strong>yellow dress</strong>, mustard or gold blazer, sunshine sweater, yellow trousers, or neon yellow sneakers lighting up the dancefloor!
+          </p>
+        </div>
+
+        <div class="level-card">
+          <div class="level-badge">LIVELLO 4 • CAMERLENGO & LEGGENDA</div>
+          <div class="level-emoji">🪶⚡</div>
+          <h3 lang-it>Camerlengo del Fittone / Super Saiyan</h3>
+          <h3 lang-en>Camerlengo del Fittone / Super Saiyan</h3>
+          <p lang-it>
+            Sfoggiare la solenne <strong>Piuma di Struzzo Gialla del Camerlengo del Fittone</strong> 🪶, un total look giallo canarino dalla testa ai piedi (tuta alla <em>Kill Bill</em>) oppure il leggendario <strong>gilet catarifrangente giallo da camionista</strong> di Ermete Bottazzi sopra lo smoking!
+          </p>
+          <p lang-en>
+            Sporting the solemn <strong>Yellow Ostrich Plume of the Camerlengo del Fittone</strong> 🪶, head-to-toe canary yellow (<em>Kill Bill</em> tracksuit), or Ermete Bottazzi's legendary <strong>high-visibility yellow trucker vest</strong> over a tuxedo!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SWATCHES PALETTE -->
+    <section class="section">
+      <div class="section-header">
+        <span class="tag-gold">🎨 LA PALETTE OMOLOGATA</span>
+        <h2 lang-it>Quale Giallo Vale? Tutti!</h2>
+        <h2 lang-en>Which Shade of Yellow Counts? All of Them!</h2>
+        <p class="section-desc">
+          <span lang-it>Dalla Piuma di Struzzo Gialla del Camerlengo del Fittone all'oro antico, passando per il senape e l'ambra: ecco 6 tra le 50 sfumature ufficialmente approvate.</span>
+          <span lang-en>From the Camerlengo del Fittone's Yellow Ostrich Plume to antique gold, mustard, and amber: here are 6 of the 50 officially approved shades.</span>
+        </p>
+      </div>
+
+      <div class="palette-grid">
+        {shades.map((s) => (
+          <div class="swatch-card">
+            <div class="swatch-color" style={`background: ${s.hex}; box-shadow: 0 6px 20px ${s.hex}44;`}>
+              <span class="swatch-hex">{s.hex}</span>
+            </div>
+            <div class="swatch-info">
+              <h4 lang-it>{s.name_it}</h4>
+              <h4 lang-en>{s.name_en}</h4>
+              <p lang-it>{s.desc_it}</p>
+              <p lang-en>{s.desc_en}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA FOOTER -->
+    <div class="yellow-cta-box">
+      <h3 lang-it>Pronto a brillare in Giallo il 29 Dicembre? 💛</h3>
+      <h3 lang-en>Ready to shine in Yellow on December 29? 💛</h3>
+      <p lang-it>Dai un'occhiata al programma completo dei 3 giorni (28-29-30 Dicembre), carica una foto storica nell'Album Condiviso o conferma subito la tua presenza!</p>
+      <p lang-en>Check out the full 3-day schedule (Dec 28-29-30), upload a vintage photo to our Shared Album, or confirm your attendance right away!</p>
+      <div class="cta-buttons">
+        <a href={`${baseUrl}/programma`} class="btn btn-primary">
+          <span lang-it>Vedi Programma 28-29-30 Dic ⏰</span>
+          <span lang-en>View Dec 28-29-30 Schedule ⏰</span>
+        </a>
+        <a href="https://photos.app.goo.gl/CUyc7aKXrwsBus8f7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span lang-it>Album Foto & Ricordi 📸</span>
+          <span lang-en>Shared Photo Album 📸</span>
+        </a>
+        <a href={publicFormUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <span lang-it>Compila RSVP ✍️</span>
+          <span lang-en>Fill RSVP Form ✍️</span>
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .yellow-hero .page-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .yellow-callout-card {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(245, 158, 11, 0.08));
+    border: 2px solid rgba(250, 204, 21, 0.45);
+    border-radius: 20px;
+    padding: 2.2rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 12px 35px rgba(245, 158, 11, 0.15);
+  }
+
+  .callout-icon {
+    font-size: 3.5rem;
+    flex-shrink: 0;
+  }
+
+  .callout-content h2 {
+    color: #fde047;
+    font-size: 1.75rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .callout-content p {
+    color: var(--text-light);
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .level-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .level-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(250, 204, 21, 0.5);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  .level-card.featured {
+    border: 2px solid var(--accent-gold);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), var(--bg-card));
+  }
+
+  .level-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .level-badge.gold {
+    background: var(--accent-gold);
+    color: #0f172a;
+  }
+
+  .level-emoji {
+    font-size: 2.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .level-card h3 {
+    color: #fde047;
+    font-size: 1.35rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .level-card p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .swatch-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .swatch-color {
+    width: 90px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.6rem;
+  }
+
+  .swatch-hex {
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    font-family: monospace;
+  }
+
+  .swatch-info {
+    padding: 1.2rem 1.3rem;
+  }
+
+  .swatch-info h4 {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .swatch-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .yellow-cta-box {
+    margin-top: 3rem;
+    text-align: center;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .yellow-cta-box h3 {
+    font-size: 1.9rem;
+    color: #fde047;
+    margin-bottom: 0.6rem;
+  }
+
+  .yellow-cta-box p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 700px) {
+    .yellow-callout-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.6rem;
+    }
+    .yellow-hero .page-title {
+      font-size: 2.2rem;
+    }
+  }
+</style>

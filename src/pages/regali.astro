@@ -1,0 +1,512 @@
+---
+import Layout from '../layouts/Layout.astro';
+const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
+const publicFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe7pxMlIpxkDulRh-8460JMo3VTDrOgrDahOHObCmnFk-o_Eg/viewform";
+const sharedPhotoAlbumUrl = "https://photos.app.goo.gl/CUyc7aKXrwsBus8f7";
+const vespa50SpecialUrl = "https://youtu.be/n2FFJ_ltaiU";
+---
+
+<Layout title="Regali? Basta la Vostra Benzina! | 50° Compleanno Palladiano 🎁💛" currentPage="regali">
+  <main class="container">
+    <!-- HEADER -->
+    <header class="section-header gift-hero">
+      <span class="tag-gold">🎁 LISTA NOZZE? NO, LISTA ABBRACCI!</span>
+      <h1 class="page-title">
+        <span lang-it>Il Regalo Siete Voi <br/><span class="gold-text">(e la Vostra Benzina!)</span></span>
+        <span lang-en>You Are the Gift <br/><span class="gold-text">(Along with Your Gas!)</span></span>
+      </h1>
+      <p class="section-desc">
+        <span lang-it>
+          Una pagina breve ma scritta col cuore, per togliervi qualsiasi dubbio prima di mettervi in viaggio verso Filo di Argenta.
+        </span>
+        <span lang-en>
+          A short page written from the heart, to clear up any doubt before you hit the road to Filo di Argenta.
+        </span>
+      </p>
+    </header>
+
+    <!-- POETIC LETTER CARD -->
+    <section class="letter-card">
+      <div class="letter-quote-mark">❝</div>
+      <div class="letter-body">
+        <h2 lang-it>Non disturbatevi a prendere un regalo. <span class="gold-text">E lo dico DAVVERO!</span></h2>
+        <h2 lang-en>Please don't bother bringing a gift. <span class="gold-text">AND I MEAN IT!</span></h2>
+
+        <p lang-it>
+          Arrivare a <a href={vespa50SpecialUrl} target="_blank" rel="noopener noreferrer" class="gold-link" title="Ascolta 50 Special dei Lùnapop su YouTube!"><strong>50 🛵 è abbastanza Special</strong></a>, e ha un grande pregio: ti regala la limpidezza di capire cosa conta davvero. E quello che conta, ve lo assicuro, non sta dentro una scatola col fiocco, non ha bisogno di uno scontrino di cortesia e non prende polvere su una mensola.
+        </p>
+        <p lang-en>
+          Turning <a href={vespa50SpecialUrl} target="_blank" rel="noopener noreferrer" class="gold-link" title="Listen to 50 Special on YouTube!"><strong>50 🛵 is pretty Special</strong></a>: it comes with a wonderful perk and clarity to know what truly matters. And what matters, I assure you, doesn't fit inside a gift-wrapped box, doesn't need a receipt, and doesn't gather dust on a shelf.
+        </p>
+
+        <p lang-it>
+          Siamo a fine dicembre, nel mezzo delle feste, tra il freddo dell'inverno e la nebbia poetica della Bassa Romagnola. So benissimo che per essere lì con me il <strong>29 Dicembre</strong> molti di voi attraverseranno le Alpi, prenderanno aerei o treni, macineranno centinaia di chilometri in autostrada da Zurigo, Vienna, Parigi, Torino, Milano, Perugia, Roma, dalle Marche o dall'Abruzzo, incastrando ferie e famiglie.
+        </p>
+        <p lang-en>
+          It's late December, right in the middle of the holidays, amidst winter chill and the poetic fog of the Romagna plains. I know full well that to be there with me on <strong>December 29</strong>, many of you are crossing the Alps, catching flights or trains, and driving hundreds of highway kilometers from Zurich, Vienna, Paris, Turin, Milan, Perugia, Rome, Marche, or Abruzzo.
+        </p>
+
+        <div class="heart-highlight">
+          <span class="heart-icon">❤️⛽</span>
+          <p lang-it>
+            <strong>La vostra presenza e la vostra benzina sono più che sufficienti a scaldarmi il cuore! :)</strong><br/>
+            Sono davvero, profondamente più interessato alla vostra presenza, alle vostre risate e al vostro tempo insieme che a qualsiasi regalo. <strong>E LO DICO DAVVERO!</strong>
+          </p>
+          <p lang-en>
+            <strong>Your presence and the gas you burn to get here are more than enough to warm my heart! :)</strong><br/>
+            I am truly, deeply more interested in your company, your laughter, and our time together than in any physical present. <strong>AND I MEAN IT!</strong>
+          </p>
+        </div>
+
+        <div class="signature-row">
+          <div class="sig-text">
+            <strong>Con infinito affetto,</strong>
+            <span class="sig-name font-serif gold-text">Riccardo (Palladius) 👑💛</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE 3 ACCEPTED "GIFTS" -->
+    <section class="section">
+      <div class="section-header">
+        <span class="tag-green">✨ SE PROPRIO VOLETE PORTARE QUALCOSA...</span>
+        <h2 lang-it>I 3 Unici «Regali» Autorizzati</h2>
+        <h2 lang-en>The Only 3 Authorized «Gifts»</h2>
+      </div>
+
+      <div class="gifts-grid">
+        <div class="gift-box">
+          <div class="gift-emoji">🚗⛽</div>
+          <h3 lang-it>1. I Vostri Chilometri</h3>
+          <h3 lang-en>1. Your Miles & Gas</h3>
+          <p lang-it>
+            Il pieno di benzina, il biglietto del treno, il casello dell'A14 e magari un posto auto condiviso con un altro invitato sulla <a href={`${baseUrl}/map`} class="gold-link">Mappa del Carpooling</a>.
+          </p>
+          <p lang-en>
+            A tank of gas, a train ticket, highway tolls, and maybe sharing a ride with a fellow guest on our <a href={`${baseUrl}/map`} class="gold-link">Carpooling Map</a>.
+          </p>
+        </div>
+
+        <div class="gift-box featured">
+          <div class="gift-emoji">💛📸</div>
+          <h3 lang-it>2. Qualcosa di Giallo Addosso</h3>
+          <h3 lang-en>2. Wearing Something Yellow</h3>
+          <p lang-it>
+            Venite con una cravatta, un foulard, un abito o anche solo un paio di calzini gialli (<a href={`${baseUrl}/giallo`} class="gold-link">50 Sfumature di Giallo</a>) e facciamoci una foto insieme che terrò cara per i prossimi 50 anni!
+          </p>
+          <p lang-en>
+            Wear a yellow tie, scarf, dress, or even just yellow socks (<a href={`${baseUrl}/giallo`} class="gold-link">50 Shades of Yellow</a>) and let's take a photo together that I'll treasure for the next 50 years!
+          </p>
+        </div>
+
+        <div class="gift-box">
+          <div class="gift-emoji">🖼️💬</div>
+          <h3 lang-it>3. Una Foto Storica & un Ricordo</h3>
+          <h3 lang-en>3. A Vintage Photo & a Memory</h3>
+          <p lang-it>
+            Carica una vecchia foto di noi insieme sull'<a href={sharedPhotoAlbumUrl} target="_blank" rel="noopener noreferrer" class="gold-link">Album Condiviso di Google Photos</a> e scrivi l'aneddoto imbarazzante direttamente nei commenti sotto la foto!
+          </p>
+          <p lang-en>
+            Upload an old photo of us together to our <a href={sharedPhotoAlbumUrl} target="_blank" rel="noopener noreferrer" class="gold-link">Shared Google Photos Album</a> and write the embarrassing story or memory as a comment right under the photo!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED GOOGLE PHOTOS ALBUM CALLOUT -->
+    <section class="photo-album-card">
+      <div class="album-badge">📸 ARCHIVIO STORICO CONDIVISO • GOOGLE PHOTOS</div>
+      <h2 lang-it>Hai una Foto Storica o un Aneddoto di Noi Insieme?</h2>
+      <h2 lang-en>Got a Vintage Photo or a Story of Us Together?</h2>
+      <p class="album-desc" lang-it>
+        Abbiamo aperto un <strong>Album Condiviso su Google Photos</strong> dove raccogliere tutte le perle degli ultimi 20, 30, 40 o 50 anni (e dove caricheremo anche le foto in giallo della festa!). Ecco come aggiungere il tuo ricordo in 30 secondi:
+      </p>
+      <p class="album-desc" lang-en>
+        We created a <strong>Shared Google Photos Album</strong> to collect all the gems from the past 20, 30, 40, or 50 years (plus the yellow party photos!). Here is how to add your memory in 30 seconds:
+      </p>
+
+      <div class="album-steps">
+        <div class="step-pill">
+          <span class="step-num">1</span>
+          <span lang-it>Apri <strong>Google Foto</strong> sul telefono e cerca <strong>"Riccardo"</strong> 🔍</span>
+          <span lang-en>Open <strong>Google Photos</strong> on your phone and search <strong>"Riccardo"</strong> 🔍</span>
+        </div>
+        <div class="step-pill">
+          <span class="step-num">2</span>
+          <span lang-it>Aggiungi le foto più belle o imbarazzanti all'<strong>Album del 50°</strong> 📤</span>
+          <span lang-en>Add your best or most embarrassing photos to the <strong>50th Album</strong> 📤</span>
+        </div>
+        <div class="step-pill">
+          <span class="step-num">3</span>
+          <span lang-it>Scrivi l'<strong>aneddoto o il pensiero come Commento 💬</strong> sotto la foto!</span>
+          <span lang-en>Write your <strong>story or memory as a Comment 💬</strong> under the photo!</span>
+        </div>
+      </div>
+
+      <!-- LIVE EMBEDDED GOOGLE PHOTOS ALBUM (PUBLIC ALBUM) -->
+      <div class="album-embed-container">
+        <script src="https://cdn.jsdelivr.net/npm/publicalbum@latest/embed-ui.min.js" async></script>
+        <div class="pa-carousel-widget" style="width:100%; height:480px; display:none;"
+          data-link="https://photos.google.com/share/AF1QipMoq9kYSdw9zx-DlyIlcsaPhf3RoTsnipAv3ZduDc0Ohb2YS3-Zyyr0XuvgvmDCDw?key=SGVzQllidWVheFRYU1RBeHdoeE1wRkRGV0hxNmF3"
+          data-background-color="#ffec1a"
+          data-title="Compleanno Palladiano 2026 · Oct 25, 2017 – Oct 21, 2026 📸"
+          data-description="Shared album · Tap to view!">
+          <object data="https://lh3.googleusercontent.com/pw/AP1GczNLRWMLB_3CidpfW_kxNFQwfAMk-2x8kp0Fu-tUJj53zjMInfF4akktBf20SLCqmrN_ud0yxWWYmGLi6_ATxkZFXI0CSc7gU8yS8VCydGTSXe_jZNwf=w1920-h1080"></object>
+          <object data="https://lh3.googleusercontent.com/pw/AP1GczOmTcELn7FXYrjNI_xbLVkVBH-N0xcTyEklzVeg1OGZK1V85hHi3T2lshoAf46hfrpcCdyHFe8RBhgcz8ZkomDQXSu2Q8n4atKElO6RLmKLu-ex8QtZ=w1920-h1080"></object>
+          <object data="https://lh3.googleusercontent.com/pw/AP1GczPR30oewac7U9RVbhZX_pYkMfAjz7tDR9tgCNXPtjuzPLWxSLjCBa9dOegnuoInXVgnbk9eR4iLqt6t0ZE1kApndJo3_tPJJk99giuME7Q8tt4Nv70E=w1920-h1080"></object>
+        </div>
+      </div>
+
+      <div class="cta-actions">
+        <a href={sharedPhotoAlbumUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span lang-it>📸 Apri l'Album Google Photos & Carica Ricordi</span>
+          <span lang-en>📸 Open Google Photos Album & Add Memories</span>
+        </a>
+      </div>
+
+      <!-- CLAUSOLA SANTA ANNABELLA: CHI NON VIENE E NON METTE LA FOTO -->
+      <div class="curse-card">
+        <div class="curse-badge">⚠️ SE VIENI VIENI... MA SE NON VIENI LEGGI QUI! 💩</div>
+        <h3 lang-it>La Clausola Solenne di Santa Annabella 😇🚽</h3>
+        <h3 lang-en>The Solemn Clause of Santa Annabella 😇🚽</h3>
+        <p lang-it>
+          Se vieni alla festa, fantastico: festeggiamo, brindiamo e ci abbracciamo! Ma se per caso <strong>NON riesci a venire</strong>, hai un solo e unico obbligo morale: <strong>premurati prima dell'evento di caricare una foto o un video di noi due insieme in questo album condiviso!</strong>
+        </p>
+        <p lang-en>
+          If you attend the party, fantastic: we drink, feast, and hug! But if by any chance <strong>you CANNOT make it</strong>, you have one single moral duty: <strong>make sure before the event to upload a photo or video of us together into this shared album!</strong>
+        </p>
+        <div class="curse-warning">
+          <p lang-it>
+            💩⚡️ <strong>Attenzione alla Maledizione:</strong> chiunque <em>non viene al compleanno</em> <strong>E</strong> <em>non mette nemmeno una foto o un video sull'Album Google</em>... verrà colpito implacabilmente dalla <strong>maledizione di Santa Annabella, patrona della cagarella</strong>! Non sfidare la sorte: bastano 30 secondi per caricare una foto ed evitare giorni di sedute mistiche sul water! 🧻🏃💨
+          </p>
+          <p lang-en>
+            💩⚡️ <strong>Beware the Curse:</strong> whoever <em>skips the birthday party</em> <strong>AND</strong> <em>fails to upload at least one photo or video to the Google Album</em>... will be struck down without mercy by the <strong>curse of Santa Annabella, patron saint of acute diarrhea</strong>! Don't tempt fate: it takes 30 seconds to upload a memory and save your guts! 🧻🏃💨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <div class="gift-cta-card">
+      <h3 lang-it>Il regalo più grande? Compilare il form se non l'hai ancora fatto! 😄</h3>
+      <h3 lang-en>The biggest gift of all? Filling out the RSVP form if you haven't yet! 😄</h3>
+      <div class="cta-actions">
+        <a href={publicFormUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span lang-it>Conferma la Tua Presenza (RSVP) ✍️</span>
+          <span lang-en>Confirm Your Attendance (RSVP) ✍️</span>
+        </a>
+        <a href={`${baseUrl}/programma`} class="btn btn-secondary">
+          <span lang-it>Vedi Programma 28-29-30 Dic ⏰</span>
+          <span lang-en>View Dec 28-29-30 Schedule ⏰</span>
+        </a>
+        <a href={`${baseUrl}/giallo`} class="btn btn-secondary">
+          <span lang-it>50 Sfumature di Giallo 💛</span>
+          <span lang-en>50 Shades of Yellow 💛</span>
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .gift-hero .page-title {
+    font-size: 2.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .letter-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+    border: 2px solid rgba(245, 158, 11, 0.45);
+    border-radius: 24px;
+    padding: 3rem 3.2rem;
+    max-width: 860px;
+    margin: 0 auto 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(245, 158, 11, 0.12);
+  }
+
+  .letter-quote-mark {
+    position: absolute;
+    top: 1rem;
+    left: 1.8rem;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: rgba(245, 158, 11, 0.2);
+    font-family: 'Playfair Display', serif;
+    pointer-events: none;
+  }
+
+  .letter-body h2 {
+    font-size: 2rem;
+    margin-bottom: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .letter-body p {
+    font-size: 1.12rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .heart-highlight {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    background: rgba(245, 158, 11, 0.14);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 14px;
+    padding: 1.5rem 1.8rem;
+    margin: 1.8rem 0;
+  }
+
+  .heart-highlight p {
+    margin-bottom: 0;
+    font-size: 1.15rem;
+  }
+
+  .heart-icon {
+    font-size: 2.8rem;
+    flex-shrink: 0;
+  }
+
+  .signature-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  .sig-text {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .sig-text strong {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .sig-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .gift-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 2rem 1.6rem;
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .gift-box:hover {
+    transform: translateY(-5px);
+    border-color: rgba(245, 158, 11, 0.45);
+  }
+
+  .gift-box.featured {
+    border: 2px solid var(--accent-gold);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), var(--bg-card));
+  }
+
+  .gift-emoji {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .gift-box h3 {
+    color: #fde047;
+    font-size: 1.35rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .gift-box p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .gold-link {
+    color: var(--accent-gold);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .photo-album-card {
+    margin-top: 2rem;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    border-radius: 22px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  .album-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin-bottom: 1rem;
+  }
+
+  .photo-album-card h2 {
+    font-size: 1.9rem;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .album-desc {
+    color: var(--text-muted);
+    max-width: 720px;
+    margin: 0 auto 1.6rem;
+    font-size: 1.05rem;
+  }
+
+  .album-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    text-align: left;
+  }
+
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
+    color: var(--text-light);
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    color: #0f172a;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .album-embed-container {
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(245, 158, 11, 0.4);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    background: #0f172a;
+  }
+
+  .gift-cta-card {
+    margin-top: 2.5rem;
+    text-align: center;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 20px;
+    padding: 2.4rem 1.5rem;
+  }
+
+  .gift-cta-card h3 {
+    font-size: 1.6rem;
+    color: var(--text-light);
+    margin-bottom: 1.4rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .curse-card {
+    margin: 2.2rem 0 0.5rem;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(185, 28, 28, 0.08));
+    border: 2px dashed rgba(239, 68, 68, 0.5);
+    border-radius: 18px;
+    padding: 1.8rem 1.6rem;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.1);
+  }
+
+  .curse-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    margin-bottom: 0.9rem;
+  }
+
+  .curse-card h3 {
+    font-size: 1.45rem;
+    color: #fca5a5;
+    margin-bottom: 0.8rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+  }
+
+  .curse-card p {
+    color: var(--text-light);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    margin-bottom: 0.8rem;
+  }
+
+  .curse-warning {
+    background: rgba(15, 23, 42, 0.85);
+    border-left: 4px solid #ef4444;
+    padding: 1.1rem 1.3rem;
+    border-radius: 0 14px 14px 0;
+    margin-top: 1.2rem;
+  }
+
+  .curse-warning p {
+    margin: 0;
+    color: #fef08a;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 700px) {
+    .letter-card {
+      padding: 2rem 1.5rem;
+    }
+    .heart-highlight {
+      flex-direction: column;
+      text-align: center;
+    }
+    .gift-hero .page-title {
+      font-size: 2.1rem;
+    }
+  }
+</style>
