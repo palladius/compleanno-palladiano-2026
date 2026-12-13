@@ -81,23 +81,41 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
             </a>
           </div>
 
-          <a
-            href={`${baseUrl}/COMPLEANNO4AGENTS.md`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-circle-social btn-ai-header"
-            title="Open with Claude/Google (Agent-friendly Markdown)"
-            aria-label="Open with Claude or Google Gemini (Agent-friendly Markdown)"
-          >
-            <svg class="social-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 12V4.5A1.5 1.5 0 0 1 7.5 3h6.2L18 7.3V12" />
-              <path d="M13.5 3v4.5H18" />
-              <line x1="8.5" y1="6.8" x2="11.5" y2="6.8" />
-              <line x1="8.5" y1="9.3" x2="11.5" y2="9.3" />
-              <rect x="2.5" y="12.5" width="19" height="8.5" rx="2" fill="rgba(168,85,247,0.22)" />
-              <text x="12" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.8" font-weight="800" font-family="Outfit, sans-serif">MD</text>
-            </svg>
-          </a>
+          <div class="ai-menu-wrap">
+            <button
+              type="button"
+              id="btnAiMenu"
+              class="btn-circle-social btn-ai-header"
+              title="Apri con l'AI / Copy Markdown"
+              aria-label="Open with AI / Copy Markdown"
+              aria-expanded="false"
+            >
+              <svg class="social-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 12V4.5A1.5 1.5 0 0 1 7.5 3h6.2L18 7.3V12" />
+                <path d="M13.5 3v4.5H18" />
+                <line x1="8.5" y1="6.8" x2="11.5" y2="6.8" />
+                <line x1="8.5" y1="9.3" x2="11.5" y2="9.3" />
+                <rect x="2.5" y="12.5" width="19" height="8.5" rx="2" fill="rgba(168,85,247,0.22)" />
+                <text x="12" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.8" font-weight="800" font-family="Outfit, sans-serif">MD</text>
+              </svg>
+            </button>
+            <div class="ai-popover" id="aiPopover" role="menu">
+              <div class="ai-popover-title">
+                <span lang-it>🤖 Apri con l'AI</span>
+                <span lang-en>🤖 Open with AI</span>
+              </div>
+              <button type="button" class="ai-popover-item" id="btnCopyMd" data-md-url={`${baseUrl}/COMPLEANNO4AGENTS.md`}>
+                <span>📋</span>
+                <span id="copyMdLabelIt" lang-it>Copia Markdown</span>
+                <span id="copyMdLabelEn" lang-en>Copy Markdown</span>
+              </button>
+              <a href={`${baseUrl}/COMPLEANNO4AGENTS.md`} target="_blank" rel="noopener noreferrer" class="ai-popover-item">
+                <span>📄</span>
+                <span lang-it>Apri Markdown</span>
+                <span lang-en>Open Markdown</span>
+              </a>
+            </div>
+          </div>
 
           <div class="lang-switch-wrapper" role="group" aria-label="Language Switcher">
             <button type="button" class="lang-btn active" id="btnLangIt" data-lang="it" title="Clicca qui per Italiano" aria-label="Clicca qui per Italiano">
@@ -310,6 +328,46 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
                 if (enText) enText.innerText = 'Copy Link 📋';
               }, 2500);
             });
+          });
+        }
+
+        // Open with AI / Copy Markdown Popover
+        const btnAiMenu = document.getElementById('btnAiMenu');
+        const aiPopover = document.getElementById('aiPopover');
+        const btnCopyMd = document.getElementById('btnCopyMd');
+        if (btnAiMenu && aiPopover) {
+          btnAiMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeDrawer();
+            const isOpen = aiPopover.classList.toggle('open');
+            btnAiMenu.setAttribute('aria-expanded', String(isOpen));
+          });
+          document.addEventListener('click', (e) => {
+            if (!aiPopover.contains(e.target) && e.target !== btnAiMenu) {
+              aiPopover.classList.remove('open');
+              btnAiMenu.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+        if (btnCopyMd) {
+          btnCopyMd.addEventListener('click', async () => {
+            const mdUrl = btnCopyMd.getAttribute('data-md-url');
+            if (!mdUrl) return;
+            try {
+              const res = await fetch(mdUrl);
+              const mdText = await res.text();
+              await navigator.clipboard.writeText(mdText);
+              const itEl = document.getElementById('copyMdLabelIt');
+              const enEl = document.getElementById('copyMdLabelEn');
+              if (itEl) itEl.innerText = '✅ Copiato!';
+              if (enEl) enEl.innerText = '✅ Copied!';
+              setTimeout(() => {
+                if (itEl) itEl.innerText = 'Copia Markdown';
+                if (enEl) enEl.innerText = 'Copy Markdown';
+              }, 2200);
+            } catch (err) {
+              window.open(mdUrl, '_blank', 'noopener,noreferrer');
+            }
           });
         }
 
@@ -966,7 +1024,13 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     background: rgba(0, 136, 204, 0.15);
   }
 
-  /* AI AGENT-FRIENDLY MD ICON IN HEADER */
+  /* AI AGENT-FRIENDLY MD ICON & POPOVER IN HEADER */
+  .ai-menu-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .btn-ai-header {
     background: rgba(168, 85, 247, 0.16);
     border: 1px solid rgba(192, 132, 252, 0.5);
@@ -979,6 +1043,61 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     background: #a855f7;
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(168, 85, 247, 0.45);
+  }
+
+  .ai-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 195px;
+    padding: 0.5rem;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.98);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    flex-direction: column;
+    gap: 0.25rem;
+    z-index: 200;
+  }
+
+  .ai-popover.open {
+    display: flex;
+  }
+
+  .ai-popover-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c084fc;
+    padding: 0.3rem 0.55rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 0.15rem;
+  }
+
+  .ai-popover-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+  }
+
+  .ai-popover-item:hover {
+    background: rgba(168, 85, 247, 0.22);
+    color: #ffffff;
   }
 
   /* SHARE BUTTON IN HEADER */
