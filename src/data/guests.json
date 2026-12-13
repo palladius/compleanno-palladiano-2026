@@ -67,12 +67,16 @@
       "plus_label_it": "+2 (Famiglia)",
       "plus_label_en": "+2 (Family)",
       "partner_friend": "",
-      "city": "Ferrara",
+      "city": "Portomaggiore (FE)",
       "region": "",
-      "group": "",
-      "role_badge": "",
+      "group": "Community • Ruby & DevFest 💻💎",
+      "role_badge": "💻 Community",
       "music_note": "",
       "hashtags": [
+        "community",
+        "ruby",
+        "devfest",
+        "portomaggiore",
         "ferrara",
         "famiglia"
       ]
@@ -124,7 +128,7 @@
     {
       "id": "guest-4",
       "name": "Michele T.",
-      "nickname": "Michelino",
+      "nickname": "",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -133,13 +137,15 @@
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "Argenta (FE)",
+      "city": "Ferrara",
       "region": "",
-      "group": "Argenta",
-      "role_badge": "",
+      "group": "Community • Ruby & DevFest 💻💎",
+      "role_badge": "💻 Community",
       "music_note": "",
       "hashtags": [
-        "argenta",
+        "community",
+        "ruby",
+        "devfest",
         "ferrara"
       ]
     },

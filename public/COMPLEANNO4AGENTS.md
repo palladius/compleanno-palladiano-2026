@@ -47,9 +47,13 @@
 
 ---
 
-## 🍽️ Food & Dietary Requirements
-- Traditional Emilia-Romagna banquet at Albergo Ristorante Ai Dossi.
-- **Special diets** (celiac/gluten-free, vegetarian, vegan, allergies) are accommodated — **must be specified in the RSVP Google Form** so the kitchen can prepare properly.
+## 🍽️ Food, Wine, Cost & Dietary Requirements
+- **Real Menu:** Trio of first courses (2 meat + 1 vegetarian, plus extra options for vegetarians/celiacs), Romagna meat main course with sides (vegetarian/allergy alternatives available), and birthday cake/dessert.
+- **Wine:** White and red wine are **offered by Riccardo! 🍷**
+- **Estimated Dinner Cost:** Around **€40 per person** (wine on Riccardo; on-site rooms at Ai Dossi are free for long-distance guests).
+- **Special diets** (celiac/gluten-free, vegetarian, vegan, allergies) are accommodated — **must be specified in the RSVP Google Form** (recommended deadline: **December 20**) so the kitchen can prepare properly.
+- **Gifts:** Strictly **NO gifts needed** — your presence and travel miles are the gift! Optional: upload 1–2 old photos to the shared Google Photos album (`https://photos.app.goo.gl/CUyc7aKXrwsBus8f7`).
+- **Venue Phone (urgent / check-in):** `+39 0532 856241` | **Train stations nearby:** Argenta, Ferrara, or Bologna (post in WhatsApp channel for carpool pickup).
 
 ---
 

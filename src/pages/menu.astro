@@ -95,7 +95,7 @@ const dishes = [
   {
     id: "tofu-maremma",
     course_it: "Secondo • In Odor di Toscana 🍷",
-    course_en: "Main • Strictly In Odor di Toscana 🍷",
+    course_en: "Main Course 🍷",
     badgeColor: "#10b981",
     title_it: "Stracotto di Tofu di Maremma",
     title_en: "Braised Maremma Tofu Stew",
@@ -115,7 +115,7 @@ const dishes = [
     ingredients_en: [
       "🌱 Wild-harvested Shrub Tofu picked at peak geometric cubic ripeness.",
       "🐮 100% Oblivious Cows roaming undisturbed on scenic pasture hills.",
-      "🌿 Chianti Wine Reduction & Wild Bolgheri Rosemary: Strictly In Odor di Toscana."
+      "🌿 Chianti Wine Reduction & Wild Bolgheri Rosemary."
     ],
     quote_it: "Se le mucche sapessero cosa stiamo mangiando, si farebbero una risata anche loro!",
     quote_en: "If the cows actually knew what we were eating instead of them, they'd burst into laughter too!",
@@ -282,7 +282,7 @@ const dishes = [
       <div class="beverage-icon">🍷</div>
       <div class="beverage-info">
         <h3 lang-it>La Cantina: Strictly "In Odor di Toscana"</h3>
-        <h3 lang-en>The Cellar: Strictly "In Odor di Toscana"</h3>
+        <h3 lang-en>The Wine Cellar</h3>
         <p lang-it>
           Fiumi di Chianti Classico Riserva, Bolgheri DOC, Prosecco Superiore di Valdobbiadene e un tocco di Lambrusco frizzante di Modena per sgrassare la Veganiga di Lugano!
         </p>
@@ -303,6 +303,30 @@ const dishes = [
         <span lang-en>Back to Schedule ⏰</span>
       </a>
     </div>
+
+    <!-- SUBTLE COLLAPSIBLE REAL MENU AT THE VERY BOTTOM -->
+    <details class="real-menu-spoiler">
+      <summary>
+        <span lang-it>🤫 Ok, scherzi a parte... cosa si mangia davvero? (clicca per il menu vero &amp; prezzo)</span>
+        <span lang-en>🤫 Okay, jokes aside... what's the actual real menu &amp; price? (click to reveal)</span>
+      </summary>
+      <div class="real-menu-body">
+        <ul lang-it>
+          <li><strong>Tris di primi:</strong> 2 di carne + 1 vegetariano (più un'opzione extra dedicata a vegetariani, celiaci e intolleranze segnalate nel Form).</li>
+          <li><strong>Secondo:</strong> gran carnazza romagnola con contorni (alternative dedicate per vegetariani e allergie).</li>
+          <li><strong>Dolce:</strong> torta di compleanno e dessert della casa.</li>
+          <li><strong>Vino bianco &amp; rosso:</strong> <strong>offerto da Riccardo! 🍷</strong></li>
+          <li><strong>Costo stimato cena:</strong> circa <strong>40€ a testa</strong> (bevande/vino offerti da Riccardo; camere ai Dossi gratuite per chi viene da lontano).</li>
+        </ul>
+        <ul lang-en>
+          <li><strong>Trio of First Courses:</strong> 2 meat pastas + 1 vegetarian pasta (plus an extra option for vegetarians, celiacs, and dietary needs listed in the RSVP form).</li>
+          <li><strong>Main Course:</strong> traditional Romagna meat roast &amp; sides (dedicated alternatives for vegetarians &amp; allergies).</li>
+          <li><strong>Dessert:</strong> birthday cake &amp; house dessert.</li>
+          <li><strong>White &amp; Red Wine:</strong> <strong>on Riccardo! 🍷</strong></li>
+          <li><strong>Estimated Dinner Cost:</strong> around <strong>€40 per person</strong> (wine covered by Riccardo; on-site rooms free for long-distance guests).</li>
+        </ul>
+      </div>
+    </details>
 
     <!-- DISH DETAIL MODAL (LIGHTBOX) -->
     <div id="dishModal" class="dish-modal" aria-hidden="true">
@@ -874,6 +898,46 @@ const dishes = [
     color: var(--accent-gold);
     margin-top: 0.5rem;
     font-size: 0.88rem;
+  }
+
+  .real-menu-spoiler {
+    max-width: 720px;
+    margin: 3rem auto 0.5rem;
+    padding: 0.75rem 1.1rem;
+    border-radius: 12px;
+    border: 1px dashed rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.45);
+    color: #94a3b8;
+    font-size: 0.86rem;
+    opacity: 0.72;
+    transition: opacity 0.2s ease;
+  }
+  .real-menu-spoiler:hover,
+  .real-menu-spoiler[open] {
+    opacity: 1;
+  }
+  .real-menu-spoiler summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    text-align: center;
+  }
+  .real-menu-spoiler summary::-webkit-details-marker {
+    display: none;
+  }
+  .real-menu-body {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+  .real-menu-body ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
   }
 
 </style>
