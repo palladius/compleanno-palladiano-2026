@@ -85,13 +85,18 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
             href={`${baseUrl}/COMPLEANNO4AGENTS.md`}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-ai-header"
+            class="btn-circle-social btn-ai-header"
             title="Open with Claude/Google (Agent-friendly Markdown)"
             aria-label="Open with Claude or Google Gemini (Agent-friendly Markdown)"
           >
-            <span class="ai-icon">🤖</span>
-            <span class="ai-text-full">Open with Claude/Google</span>
-            <span class="ai-text-short">Claude/Google</span>
+            <svg class="social-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 12V4.5A1.5 1.5 0 0 1 7.5 3h6.2L18 7.3V12" />
+              <path d="M13.5 3v4.5H18" />
+              <line x1="8.5" y1="6.8" x2="11.5" y2="6.8" />
+              <line x1="8.5" y1="9.3" x2="11.5" y2="9.3" />
+              <rect x="2.5" y="12.5" width="19" height="8.5" rx="2" fill="rgba(168,85,247,0.22)" />
+              <text x="12" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.8" font-weight="800" font-family="Outfit, sans-serif">MD</text>
+            </svg>
           </a>
 
           <div class="lang-switch-wrapper" role="group" aria-label="Language Switcher">
@@ -961,28 +966,19 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     background: rgba(0, 136, 204, 0.15);
   }
 
-  /* AI AGENT-FRIENDLY LINK IN HEADER */
+  /* AI AGENT-FRIENDLY MD ICON IN HEADER */
   .btn-ai-header {
     background: rgba(168, 85, 247, 0.16);
-    border: 1px solid rgba(192, 132, 252, 0.45);
+    border: 1px solid rgba(192, 132, 252, 0.5);
     color: #e9d5ff;
-    border-radius: 9999px;
-    padding: 0.38rem 0.8rem;
-    font-size: 0.82rem;
-    font-weight: 700;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
     transition: all 0.2s ease;
-    white-space: nowrap;
   }
 
   .btn-ai-header:hover {
     background: #a855f7;
     color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.45);
   }
 
   /* SHARE BUTTON IN HEADER */
