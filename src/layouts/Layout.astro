@@ -85,12 +85,13 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
             <button
               type="button"
               id="btnAiMenu"
-              class="btn-circle-social btn-ai-header"
+              class="btn-ai-header"
               title="Apri con l'AI / Copy Markdown"
               aria-label="Open with AI / Copy Markdown"
               aria-expanded="false"
             >
-              <img src={`${baseUrl}/icons/markdown.png`} alt="Markdown" class="md-icon-img" width="22" height="22" />
+              <img src={`${baseUrl}/icons/markdown.png`} alt="Markdown" class="md-icon-img" width="20" height="20" />
+              <span class="ai-pill-label">AI</span>
             </button>
             <div class="ai-popover" id="aiPopover" role="menu">
               <div class="ai-popover-title">
@@ -1026,22 +1027,33 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
 
   .btn-ai-header {
     background: #f8fafc;
-    border: 1.5px solid rgba(192, 132, 252, 0.7);
+    border: 1.5px solid rgba(192, 132, 252, 0.75);
     color: #0f172a;
+    border-radius: 9999px;
+    height: 36px;
+    padding: 0 0.65rem 0 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
     text-decoration: none;
     transition: all 0.2s ease;
-    padding: 0;
+    white-space: nowrap;
   }
 
   .btn-ai-header:hover {
     background: #ffffff;
     border-color: #a855f7;
+    transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(168, 85, 247, 0.5);
   }
 
   .md-icon-img {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     object-fit: contain;
     display: block;
   }
