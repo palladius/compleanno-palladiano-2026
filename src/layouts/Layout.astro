@@ -86,12 +86,30 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
               type="button"
               id="btnAiMenu"
               class="btn-ai-header"
-              title="Apri con l'AI / Copy Markdown"
-              aria-label="Open with AI / Copy Markdown"
+              title="Apri con l'AI (Claude / Gemini) — Copy Markdown"
+              aria-label="Open with AI (Claude / Gemini) — Copy Markdown"
               aria-expanded="false"
             >
-              <img src={`${baseUrl}/icons/markdown.png`} alt="Markdown" class="md-icon-img" width="20" height="20" />
+              <img src={`${baseUrl}/icons/markdown.png`} alt="Markdown" class="md-icon-img" width="19" height="19" />
               <span class="ai-pill-label">AI</span>
+              <svg class="ai-brand-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" title="Claude">
+                <g stroke="#D97757" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="2.5" x2="12" y2="21.5" />
+                  <line x1="2.5" y1="12" x2="21.5" y2="12" />
+                  <line x1="5.3" y1="5.3" x2="18.7" y2="18.7" />
+                  <line x1="18.7" y1="5.3" x2="5.3" y2="18.7" />
+                </g>
+              </svg>
+              <svg class="ai-brand-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" title="Gemini">
+                <defs>
+                  <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4285F4" />
+                    <stop offset="55%" stop-color="#8B5CF6" />
+                    <stop offset="100%" stop-color="#EC4899" />
+                  </linearGradient>
+                </defs>
+                <path fill="url(#gemGrad)" d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12C16.4 12.7 12.7 16.4 12 22.5C11.3 16.4 7.6 12.7 1.5 12C7.6 11.3 11.3 7.6 12 1.5Z" />
+              </svg>
             </button>
             <div class="ai-popover" id="aiPopover" role="menu">
               <div class="ai-popover-title">
