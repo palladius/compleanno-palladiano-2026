@@ -1,23 +1,23 @@
 {
-  "total_records": 34,
-  "respondents": 25,
+  "total_records": 39,
+  "respondents": 29,
   "maybe_respondents": 5,
-  "confirmed": 44,
+  "confirmed": 50,
   "maybe": 6,
   "confirmed_beds": 23,
   "maybe_beds": 1,
   "need_accomodation": 24,
-  "rompicoglioni": 16,
+  "rompicoglioni": 17,
   "dietary_breakdown": {
     "celiaci": 1,
     "vegani": 0,
     "vegetariani": 1,
-    "altro": 14
+    "altro": 15
   },
   "cities": {
     "Svizzera": 5,
-    "Ferrara": 2,
-    "Bologna": 8,
+    "Ferrara": 3,
+    "Bologna": 10,
     "Rimini": 2,
     "Torino": 2,
     "Milano": 2

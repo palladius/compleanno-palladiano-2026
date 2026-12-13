@@ -1,8 +1,8 @@
 {
   "summary": {
-    "confirmed_heads": 44,
-    "confirmed_cards": 26,
-    "plus_ones_total": 18,
+    "confirmed_heads": 50,
+    "confirmed_cards": 30,
+    "plus_ones_total": 20,
     "maybe_form_heads": 6,
     "maybe_form_cards": 5,
     "maybe_verbal_cards": 7,
@@ -578,13 +578,89 @@
       "role_badge": "",
       "music_note": "",
       "hashtags": []
+    },
+    {
+      "id": "guest-36",
+      "name": "Davide V.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Bologna",
+      "region": "Bologna",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": []
+    },
+    {
+      "id": "guest-37",
+      "name": "Gianluca G.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 3,
+      "plus_ones": 2,
+      "is_family": true,
+      "plus_label_it": "+2 (Famiglia)",
+      "plus_label_en": "+2 (Family)",
+      "partner_friend": "",
+      "city": "Ferrara",
+      "region": "Ferrara",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": []
+    },
+    {
+      "id": "guest-38",
+      "name": "Andrea M.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Piv Ad Zent",
+      "region": "Piv Ad Zent",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": []
+    },
+    {
+      "id": "guest-39",
+      "name": "Gianluigi A.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Bologna",
+      "region": "Bologna",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": []
     }
   ],
   "maybe_form": [
     {
       "id": "guest-10",
       "name": "Federico G.",
-      "nickname": "",
+      "nickname": "Naser",
       "status": "maybe",
       "source": "form",
       "party_size": 1,
@@ -600,7 +676,9 @@
       "music_note": "",
       "hashtags": [
         "karaoke",
-        "bologna"
+        "bologna",
+        "goliardia",
+        "cretini"
       ]
     },
     {
