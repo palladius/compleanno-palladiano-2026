@@ -90,19 +90,12 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
               aria-label="Open with AI / Copy Markdown"
               aria-expanded="false"
             >
-              <svg class="social-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 12V4.5A1.5 1.5 0 0 1 7.5 3h6.2L18 7.3V12" />
-                <path d="M13.5 3v4.5H18" />
-                <line x1="8.5" y1="6.8" x2="11.5" y2="6.8" />
-                <line x1="8.5" y1="9.3" x2="11.5" y2="9.3" />
-                <rect x="2.5" y="12.5" width="19" height="8.5" rx="2" fill="rgba(168,85,247,0.22)" />
-                <text x="12" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.8" font-weight="800" font-family="Outfit, sans-serif">MD</text>
-              </svg>
+              <img src={`${baseUrl}/icons/markdown.png`} alt="Markdown" class="md-icon-img" width="22" height="22" />
             </button>
             <div class="ai-popover" id="aiPopover" role="menu">
               <div class="ai-popover-title">
-                <span lang-it>🤖 Apri con l'AI</span>
-                <span lang-en>🤖 Open with AI</span>
+                <span lang-it>Apri con l'AI</span>
+                <span lang-en>Open with AI</span>
               </div>
               <button type="button" class="ai-popover-item" id="btnCopyMd" data-md-url={`${baseUrl}/COMPLEANNO4AGENTS.md`}>
                 <span>📋</span>
@@ -1032,17 +1025,25 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
   }
 
   .btn-ai-header {
-    background: rgba(168, 85, 247, 0.16);
-    border: 1px solid rgba(192, 132, 252, 0.5);
-    color: #e9d5ff;
+    background: #f8fafc;
+    border: 1.5px solid rgba(192, 132, 252, 0.7);
+    color: #0f172a;
     text-decoration: none;
     transition: all 0.2s ease;
+    padding: 0;
   }
 
   .btn-ai-header:hover {
-    background: #a855f7;
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.45);
+    background: #ffffff;
+    border-color: #a855f7;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.5);
+  }
+
+  .md-icon-img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
   }
 
   .ai-popover {
