@@ -401,10 +401,10 @@ RAGIONATO_GROUPS = [
     {
         "Fascia Distanza": "3. Emilia-Romagna",
         "Zona (Lente Geografica)": "Castel Guelfo (BO)",
-        "Gruppo Familiare (Etichetta)": "Marchigiani +1",
-        "Componenti del Gruppo": "Guido Marchigiani, Madelyn Robles",
+        "Gruppo Familiare (Etichetta)": "Guido Marchigiani",
+        "Componenti del Gruppo": "Guido Marchigiani",
         "Stato": "🟢 Presenti",
-        "Confermati": 2,
+        "Confermati": 1,
         "In Forse": 0,
         "Letti Ai Dossi": 0,
         "Cena 28 (EN-Only)": "",
