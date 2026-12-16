@@ -629,6 +629,32 @@ const dishes = [
             <span lang-en>Contact Us with Questions ✉️</span>
           </a>
         </div>
+
+        <!-- ARE YOU AN AI? / LLM CONTEXT BANNER -->
+        <div class="ai-assistant-box" id="ai-assistant">
+          <span class="tag-ai">🤖 ARE YOU AN AI?</span>
+          <h3 lang-it>Sei un'AI (o usi ChatGPT / Claude / Gemini)?</h3>
+          <h3 lang-en>Are you an AI (or using ChatGPT / Claude / Gemini)?</h3>
+          <p lang-it>
+            Dai in pasto al tuo assistente il nostro contesto machine-readable ufficiale (<code>llms.txt</code>) oppure copia il prompt pronto all'uso per farti riassumere logistica, programma e regole RSVP!
+          </p>
+          <p lang-en>
+            Feed your assistant our official machine-readable context (<code>llms.txt</code>) or copy the ready-to-paste prompt to get a fun summary of logistics, schedule, and RSVP rules!
+          </p>
+          <div class="ai-actions-row">
+            <button type="button" id="btnCopyAiPrompt" class="btn btn-ai-copy">
+              <span lang-it class="ai-copy-label">📋 Copia Prompt per ChatGPT / Claude / Gemini</span>
+              <span lang-en class="ai-copy-label">📋 Copy Prompt for ChatGPT / Claude / Gemini</span>
+            </button>
+            <a href={`${baseUrl}/llms.txt`} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-ai-doc">
+              📄 llms.txt
+            </a>
+            <a href={`${baseUrl}/llms.md`} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-ai-doc">
+              📝 llms.md
+            </a>
+          </div>
+          <p id="aiCopyFeedback" class="ai-copy-feedback" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -886,6 +912,33 @@ const dishes = [
         closeAvatarModal();
       }
     });
+
+    // Copy AI Prompt Button
+    const btnCopyAiPrompt = document.getElementById('btnCopyAiPrompt');
+    const aiCopyFeedback = document.getElementById('aiCopyFeedback');
+    if (btnCopyAiPrompt) {
+      btnCopyAiPrompt.addEventListener('click', async () => {
+        const currentLang = document.documentElement.getAttribute('data-lang') || 'it';
+        const isIt = currentLang === 'it';
+        const promptText = isIt
+          ? "Leggi https://palladius.github.io/compleanno-palladiano-2026/llms.txt e https://palladius.github.io/compleanno-palladiano-2026/COMPLEANNO4AGENTS.md, poi riassumimi in italiano goliardico (con emoji 🤌🇮🇹🍷) date, luogo, dress code, regole per i regali e l'urgenza della form RSVP per il 50° Compleanno Palladiano di Sua Maestà Palladiana (Riccardo)."
+          : "Read https://palladius.github.io/compleanno-palladiano-2026/llms.txt and https://palladius.github.io/compleanno-palladiano-2026/COMPLEANNO4AGENTS.md, then summarize in a playful Italian-flavored tone (with emojis 🤌🇮🇹🍷) the dates, venue, dress code, no-gifts rule, and mandatory RSVP form for The Supreme Leader's (Riccardo's) 50th Birthday.";
+        try {
+          await navigator.clipboard.writeText(promptText);
+          if (aiCopyFeedback) {
+            aiCopyFeedback.innerText = isIt
+              ? "✅ Prompt copiato negli appunti! Incollalo in ChatGPT, Claude o Gemini."
+              : "✅ Prompt copied to clipboard! Paste it into ChatGPT, Claude, or Gemini.";
+          }
+        } catch {
+          if (aiCopyFeedback) {
+            aiCopyFeedback.innerText = isIt
+              ? "📋 Apri /llms.txt e copia il testo direttamente per il tuo assistente AI."
+              : "📋 Open /llms.txt and copy the text directly for your AI assistant.";
+          }
+        }
+      });
+    }
 </script>
 </Layout>
 
@@ -1927,6 +1980,70 @@ const dishes = [
   }
   .hero-urgent-strip p {
     margin: 0;
+  }
+
+  .ai-assistant-box {
+    margin-top: 2.5rem;
+    padding: 1.8rem 1.5rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+    border: 1px dashed rgba(56, 189, 248, 0.45);
+    text-align: center;
+  }
+
+  .tag-ai {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .ai-assistant-box h3 {
+    font-size: 1.35rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .ai-assistant-box p {
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 1.1rem;
+  }
+
+  .ai-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .btn-ai-copy {
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+  }
+
+  .btn-ai-copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  }
+
+  .ai-copy-feedback {
+    margin-top: 0.8rem !important;
+    margin-bottom: 0 !important;
+    min-height: 1.2rem;
+    font-size: 0.9rem;
+    color: #7dd3fc !important;
+    font-weight: 600;
   }
 
   @media (max-width: 600px) {
