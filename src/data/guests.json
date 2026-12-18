@@ -1,7 +1,7 @@
 {
   "summary": {
-    "confirmed_heads": 49,
-    "confirmed_cards": 30,
+    "confirmed_heads": 50,
+    "confirmed_cards": 31,
     "plus_ones_total": 19,
     "maybe_form_heads": 6,
     "maybe_form_cards": 5,
@@ -128,7 +128,7 @@
     {
       "id": "guest-4",
       "name": "Michele T.",
-      "nickname": "",
+      "nickname": "Michelino",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -146,7 +146,8 @@
         "community",
         "ruby",
         "devfest",
-        "ferrara"
+        "ferrara",
+        "argenta"
       ]
     },
     {
@@ -656,6 +657,25 @@
       "partner_friend": "",
       "city": "Bologna",
       "region": "Bologna",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": []
+    },
+    {
+      "id": "guest-40",
+      "name": "Nicola R.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Ferrara",
+      "region": "Ferrara",
       "group": "",
       "role_badge": "",
       "music_note": "",

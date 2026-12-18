@@ -11,7 +11,7 @@ import json
 import gspread
 from dotenv import load_dotenv
 
-from crunch_csv import crunch_data, build_guests_data, reconcile_cars, parse_hashtags
+from crunch_csv import apply_rsvp_deltas, crunch_data, build_guests_data, reconcile_cars, parse_hashtags
 
 load_dotenv()
 
@@ -48,6 +48,9 @@ if os.path.exists(OUTPUT_FILE):
             old_records = old_data.get("total_records", 0)
     except Exception:
         pass
+
+# Apply append-only RSVP delta ledger (src/data/rsvp_deltas.csv) on top of immutable Form rows
+records = apply_rsvp_deltas(records)
 
 # Crunch the data using the unified logic
 data = crunch_data(records)

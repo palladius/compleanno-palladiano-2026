@@ -206,6 +206,82 @@ def load_verbal_guests(file_path=VERBAL_FILE) -> list[dict[str, str]]:
     return out
 
 
+DELTAS_FILE = "src/data/rsvp_deltas.csv"
+
+
+def apply_rsvp_deltas(rows, deltas_path=DELTAS_FILE):
+    """Applica il registro append-only src/data/rsvp_deltas.csv sopra le risposte originali del Form.
+
+    Le risposte originali del Google Form restano immutabili; ogni variazione (+1/-1 posti,
+    +1/-1 letti, cambio stato) viene registrata con data e motivo in rsvp_deltas.csv.
+    """
+    if not deltas_path or not os.path.exists(deltas_path):
+        return rows
+
+    agg: dict[str, dict] = {}
+    try:
+        with open(deltas_path, mode="r", encoding="utf-8") as f:
+            for drow in csv.DictReader(f):
+                key = (drow.get("nome_c") or "").strip().lower()
+                if not key:
+                    continue
+                entry = agg.setdefault(key, {"delta_party": 0, "delta_beds": 0, "new_status": "", "reasons": []})
+                dp = (drow.get("delta_party") or "0").strip()
+                db = (drow.get("delta_beds") or "0").strip()
+                if dp:
+                    entry["delta_party"] += int(dp)
+                if db:
+                    entry["delta_beds"] += int(db)
+                ns = (drow.get("new_status") or "").strip().lower()
+                if ns:
+                    entry["new_status"] = ns
+                reason = (drow.get("reason") or "").strip()
+                if reason:
+                    entry["reasons"].append(f"{drow.get('date', '').strip()}: {reason}")
+    except Exception as e:
+        print(f"Warning: errore nel leggere {deltas_path}: {e}")
+        return rows
+
+    if not agg:
+        return rows
+
+    col_party = "Quante persone sarete in totale (tu + accompagnatori)?"
+    col_beds = "Servono posti letto? Se si', quanti?"
+    col_att = "Ci sarai martedi 29 Dicembre 2026?"
+    col_plus = "Nomi degli eventuali accompagnatori (+1 e/o figli)"
+
+    updated_rows = []
+    for row in rows:
+        r = dict(row)
+        raw_name = str(r.get("Nome e Cognome", "")).strip()
+        abbr_key = abbreviate_name(raw_name).lower()
+        delta = agg.get(abbr_key)
+        if delta:
+            if delta["delta_party"]:
+                m_p = re.search(r"\d+", str(r.get(col_party, "0")))
+                cur_p = int(m_p.group()) if m_p else 0
+                new_p = max(0, cur_p + delta["delta_party"])
+                r[col_party] = str(new_p)
+                if new_p <= 1:
+                    r[col_plus] = ""
+            if delta["delta_beds"]:
+                m_b = re.search(r"\d+", str(r.get(col_beds, "0")))
+                cur_b = int(m_b.group()) if m_b else 0
+                r[col_beds] = str(max(0, cur_b + delta["delta_beds"]))
+            if delta["new_status"]:
+                ns = delta["new_status"]
+                if ns in ("si", "sì", "yes", "confirmed"):
+                    r[col_att] = "Si, ci saro assolutamente! 🎉"
+                elif ns in ("forse", "maybe"):
+                    r[col_att] = "In forse / Ti confermo piu avanti ⏳"
+                elif ns in ("no", "declined"):
+                    r[col_att] = "Purtroppo non riesco a venire 😢"
+                    r[col_party] = "0"
+                    r[col_beds] = "0"
+        updated_rows.append(r)
+    return updated_rows
+
+
 def build_guests_data(
     rows,
     mappings_path=MAPPINGS_FILE,
