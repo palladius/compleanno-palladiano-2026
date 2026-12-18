@@ -12,9 +12,12 @@ This is Riccardo's 2026 50th birthday public homepage.
 A lot of Italian insider jokes are here. When translating to English, try to translate the joke; if this is not possible, remove them. 
 * E.g., do not translate "in odor di Toscana", just remove that!
 
-## RSVP Strategy
+## RSVP Strategy & Two-Table Delta Ledger (Event Sourcing)
 * We use an **Embedded Google Form** via iframe instead of an internal Firebase DB to preserve simplicity and the existing responses.
-* The FOMO stats counter (confirmed guests, remaining beds) is hardcoded via `fomoStats` in `index.astro` and must be updated manually.
+* **Table 1 (Immutable Source of Truth):** The Google Form Responses Sheet (`GOOGLE_SHEET_ID` in `.env`) is **NEVER edited manually** for post-submission changes (e.g. a guest dropping a `+1` or changing bed count).
+* **Table 2 (Append-Only Delta Ledger — `src/data/rsvp_deltas.csv`):** All post-RSVP adjustments are appended by the agent into `src/data/rsvp_deltas.csv` using privacy-safe abbreviated names (`Nome C.`), date, signed deltas (`delta_party`, `delta_beds`), optional `new_status` (`confirmed` / `maybe` / `no`), and `reason`.
+  * Example: `2026-12-16,Guido M.,-1,0,,Tolto +1 (viene da solo)`
+* **`scripts/sync_fomo.py`** automatically runs `apply_rsvp_deltas()` (in `scripts/crunch_csv.py`) on top of the immutable Google Form records before generating `src/data/fomo.json` and `src/data/guests.json`. Whenever Riccardo asks for a `+1` / `-1` / bed or status change for an existing Form guest, **append a dated row to `src/data/rsvp_deltas.csv` and run `scripts/sync_fomo.py`** instead of asking him to edit the Google Sheet!
 
 ---
 
