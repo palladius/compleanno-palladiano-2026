@@ -4,18 +4,18 @@
     "total_rooms": 18,
     "total_capacity": 72,
     "confirmed_beds": 25,
-    "maybe_beds": 1,
-    "allocated_beds": 26,
+    "maybe_beds": 0,
+    "allocated_beds": 25,
     "dec28_guests": 5,
-    "dec29_guests": 26,
+    "dec29_guests": 25,
     "structures": [
       {
         "name": "Ristorante Ai Dossi",
         "rooms_count": 12,
         "capacity": 32,
-        "occupied": 26,
+        "occupied": 25,
         "confirmed": 25,
-        "maybe": 1
+        "maybe": 0
       },
       {
         "name": "B&B 1 • Filo",
@@ -406,29 +406,20 @@
     {
       "id": "DOSSI-P2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Equipaggio Riviera (20%)",
+      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Disponibile",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
-      "compact_label": "Andrea",
+      "compact_label": "",
       "stay_notes": [],
       "capacity": 2,
-      "occupied": 1,
-      "status": "maybe",
-      "status_label": "🟡 IN FORSE",
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": [
-        {
-          "display_name": "Andrea D. A.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        }
-      ]
+      "occupants": []
     },
     {
       "id": "DOSSI-P3",
