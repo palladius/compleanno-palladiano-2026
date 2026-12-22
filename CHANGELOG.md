@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.3.8] - 2026-12-22
+### Added 🇬🇧
+- **Trailer Netflix bilingue IT / EN (`src/pages/index.astro`, `public/videos/swarm/50_shades_of_yellow_en_16x9.mp4`)**: Quando il sito è in inglese (`?lang=en` o toggle `🇬🇧`), l'overlay Netflix riproduce automaticamente **«50 Shades of Yellow — International Edition»** (`idea-5-english_final.mp4`), mentre in italiano riproduce **«Fendinebbia Palladiano»**. Aggiunto anche il pulsante rapido `🇬🇧 EN / 🇮🇹 IT` nella barra superiore del player per cambiare lingua e trailer live.
+
 ## [1.3.7] - 2026-12-22
 ### Changed 🔊
 - **Netflix Trailer Autoplay con `audio=true` di default (`src/pages/index.astro`)**: Il trailer *Fendinebbia Palladiano* ora tenta subito la riproduzione con audio attivo (`muted=false`, override con `?audio=0` / `?muted=1`) e fa fallback istantaneo a `muted` solo se il browser blocca l'autoplay sonoro (`NotAllowedError`), evitando che il video resti bloccato.

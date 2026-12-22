@@ -174,12 +174,16 @@ def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
     html = _page(dist, "")
     assert "netflixTrailerOverlay" in html
     assert "fendinebbia_palladiano_16x9.mp4" in html
+    assert "50_shades_of_yellow_en_16x9.mp4" in html
     assert "Rimuovi questa ciofeca, voglio vedere il sito" in html
     assert "Enough with this bloody slop.. wanna see the real thing" in html
     assert "btnReplayTrailer" in html
+    assert "nfLangSwitchBtn" in html
     assert "openNetflixTrailer(!forceMuted)" in html
     assert (dist / "videos" / "swarm" / "fendinebbia_palladiano_16x9.mp4").exists()
     assert (dist / "videos" / "swarm" / "fendinebbia_poster.jpg").exists()
+    assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_16x9.mp4").exists()
+    assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_poster.jpg").exists()
 
 
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")
