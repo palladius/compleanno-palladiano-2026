@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.3.9] - 2026-12-22
+### Added 🍿
+- **Pagina `/trailers/` stile Netflix (`src/pages/trailers.astro`)**: Galleria minimalista (*less is more*: solo video 16:9 + titolo, zero descrizioni) divisa in due `<h2>` (**🇮🇹 Italiano** con 12 trailer e **🇬🇧 Inglese** con 2 trailer), anteprima silenziosa al passaggio del mouse e lightbox 16:9 con audio al click. Link aggiunti nel drawer e footer (`src/layouts/Layout.astro`) + test TDD (`scripts/test_pages.py`).
+
 ## [1.3.8] - 2026-12-22
 ### Added 🇬🇧
 - **Trailer Netflix bilingue IT / EN (`src/pages/index.astro`, `public/videos/swarm/50_shades_of_yellow_en_16x9.mp4`)**: Quando il sito è in inglese (`?lang=en` o toggle `🇬🇧`), l'overlay Netflix riproduce automaticamente **«50 Shades of Yellow — International Edition»** (`idea-5-english_final.mp4`), mentre in italiano riproduce **«Fendinebbia Palladiano»**. Aggiunto anche il pulsante rapido `🇬🇧 EN / 🇮🇹 IT` nella barra superiore del player per cambiare lingua e trailer live.
