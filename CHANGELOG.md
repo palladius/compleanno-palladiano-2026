@@ -1,5 +1,11 @@
 # Changelog 📝✨
 
+## [1.3.5] - 2026-12-22
+### Added 🚀
+- 🎬 **Swarm AI Birthday Video Collection (`video/swarm/`)**: Aggiunti tutti gli 11 video finali in italiano e inglese (`16:9` + `9:16`), inclusi il *Director's Cut Alternato*, i 2 video in inglese (*50 Shades of Yellow*), *La Salama da Sugo v2* (con menu ufficiale del 29.12.2026, scritta corretta `LA SALAMA DA SUGO` e `"e par finir, zopa ingleisa!"`), *Fendinebbia Palladiano*, *La Luisona del '76* e *50 Sfumature di Giallo — Il Trailer*.
+- 🍿 **Trailer Autoplay in Homepage (`src/pages/index.astro`, `public/videos/swarm/`)**: Integrato l'overlay Netflix-style 16:9 per *Fendinebbia Palladiano* con poster e test di regressione (`scripts/test_pages.py`).
+- 🧹 **`.gitignore`**: Ignorata la cartella di lavoro locale `video-studio/` (gli MP4 finali restano versionati in `video/swarm/`).
+
 ## [1.3.4] - 2026-12-11
 ### Added 🚀
 - 👗 **Dress Code Giallo in Homepage (`src/pages/index.astro`)**: Aggiunto il box ufficiale «Dress Code: Qualcosa di Giallo! 💛 (50 Sfumature di Giallo)» nel blocco meta sotto l'hero principale con link alla pagina `/giallo`.

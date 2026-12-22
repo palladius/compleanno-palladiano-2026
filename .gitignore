@@ -13,3 +13,5 @@ __pycache__/
 private/invitati_full.csv
 .cache/
 scripts/watchlist.json
+# Local Swarm video-studio scratch workspace (final MP4s live in video/swarm/)
+video-studio/
