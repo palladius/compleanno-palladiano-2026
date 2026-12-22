@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.3.6] - 2026-12-22
+### Changed 🎙️
+- **Audio & sottotitoli *La Salama da Sugo* (`video/swarm/`)**: Sostituito il VO di Scena 2 con «Ma va a caghèr!» (accento grave aperto sulla `è`, zero *"cagar"*) + «sua maestà, la salama da sugo!» (pronuncia pulita #1) e rigenerati `idea-2-salama_v2_final.mp4`, `idea-2-salama_v2_vertical_9x16.mp4` (con sottotitolo aggiornato) e `compleanno_palladiano_50_interleaved_it.mp4`.
+
 ## [1.3.5] - 2026-12-22
 ### Added 🚀
 - 🎬 **Swarm AI Birthday Video Collection (`video/swarm/`)**: Aggiunti tutti gli 11 video finali in italiano e inglese (`16:9` + `9:16`), inclusi il *Director's Cut Alternato*, i 2 video in inglese (*50 Shades of Yellow*), *La Salama da Sugo v2* (con menu ufficiale del 29.12.2026, scritta corretta `LA SALAMA DA SUGO` e `"e par finir, zopa ingleisa!"`), *Fendinebbia Palladiano*, *La Luisona del '76* e *50 Sfumature di Giallo — Il Trailer*.
