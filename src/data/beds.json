@@ -200,15 +200,15 @@
     {
       "id": "DOSSI-T4",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 4 (2+1 Separati) • Burattino, Erin (dal 28) & Luca Fe.",
-      "room_type": "Tripla Letti Separati (3)",
-      "short_type": "Tripla (3)",
-      "compact_label": "Fabio + Erin + Luca Fe.",
+      "room_name": "Tripla 4 (2+1 Separati) • Burattino & Marche (dal 28)",
+      "room_type": "Doppia Letti Separati (2)",
+      "short_type": "Doppia (3)",
+      "compact_label": "Fabio + Luca Fe.",
       "stay_notes": [
-        "dal 28: Fabio, Erin"
+        "dal 28: Fabio"
       ],
       "capacity": 3,
-      "occupied": 3,
+      "occupied": 2,
       "status": "confirmed",
       "status_label": "🟢 CONFERMATO",
       "check_in": "2026-12-28",
@@ -219,14 +219,6 @@
         {
           "display_name": "Fabio M.",
           "nickname": "Burattino",
-          "check_in": "2026-12-28",
-          "check_out": "2026-12-30",
-          "nights": 2,
-          "stay_label": "dal 28"
-        },
-        {
-          "display_name": "Erin",
-          "nickname": "",
           "check_in": "2026-12-28",
           "check_out": "2026-12-30",
           "nights": 2,
@@ -414,20 +406,31 @@
     {
       "id": "DOSSI-P2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Disponibile",
+      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Erin (dal 28)",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
-      "compact_label": "",
-      "stay_notes": [],
+      "compact_label": "Erin",
+      "stay_notes": [
+        "dal 28"
+      ],
       "capacity": 2,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
-      "check_in": "2026-12-29",
+      "occupied": 1,
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
+      "check_in": "2026-12-28",
       "check_out": "2026-12-30",
-      "nights": 1,
-      "has_early_arrival": false,
-      "occupants": []
+      "nights": 2,
+      "has_early_arrival": true,
+      "occupants": [
+        {
+          "display_name": "Erin",
+          "nickname": "",
+          "check_in": "2026-12-28",
+          "check_out": "2026-12-30",
+          "nights": 2,
+          "stay_label": "dal 28"
+        }
+      ]
     },
     {
       "id": "DOSSI-P3",
