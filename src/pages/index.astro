@@ -232,7 +232,6 @@ const dishes = [
           src={`${baseUrl}/videos/swarm/fendinebbia_palladiano_16x9.mp4`}
           poster={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
           autoplay
-          muted
           loop
           playsinline
           preload="auto"
@@ -1024,7 +1023,10 @@ const dishes = [
         nfVideo.currentTime = 0;
         const p = nfVideo.play();
         if (p !== undefined) {
-          p.catch(() => {
+          p.then(() => {
+            syncNfMuteUi();
+          }).catch(() => {
+            // Browser blocked unmuted autoplay: fall back to muted autoplay so video never freezes
             nfVideo.muted = true;
             nfVideo.play().catch(() => {});
             syncNfMuteUi();
@@ -1077,18 +1079,19 @@ const dishes = [
     if (nfTopMuteBtn) nfTopMuteBtn.addEventListener('click', toggleNfMute);
     if (btnReplayTrailer) btnReplayTrailer.addEventListener('click', () => openNetflixTrailer(true));
 
-    // Auto-open on first visit in session (or if ?trailer=1 is passed)
+    // Auto-open on first visit in session (or if ?trailer=1 is passed), trying audio=true by default
     (function initNetflixIntro() {
       try {
         const params = new URLSearchParams(window.location.search);
         const forceTrailer = params.get('trailer') === '1';
         const skipTrailer = params.get('trailer') === '0';
+        const forceMuted = params.get('audio') === '0' || params.get('muted') === '1';
         const alreadyDismissed = sessionStorage.getItem(NF_SESSION_KEY) === '1';
         if (!skipTrailer && (forceTrailer || !alreadyDismissed)) {
-          openNetflixTrailer(false);
+          openNetflixTrailer(!forceMuted);
         }
       } catch (e) {
-        openNetflixTrailer(false);
+        openNetflixTrailer(true);
       }
     })();
 </script>

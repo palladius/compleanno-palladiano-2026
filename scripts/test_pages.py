@@ -177,6 +177,7 @@ def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
     assert "Rimuovi questa ciofeca, voglio vedere il sito" in html
     assert "Enough with this bloody slop.. wanna see the real thing" in html
     assert "btnReplayTrailer" in html
+    assert "openNetflixTrailer(!forceMuted)" in html
     assert (dist / "videos" / "swarm" / "fendinebbia_palladiano_16x9.mp4").exists()
     assert (dist / "videos" / "swarm" / "fendinebbia_poster.jpg").exists()
 

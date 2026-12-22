@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.3.7] - 2026-12-22
+### Changed 🔊
+- **Netflix Trailer Autoplay con `audio=true` di default (`src/pages/index.astro`)**: Il trailer *Fendinebbia Palladiano* ora tenta subito la riproduzione con audio attivo (`muted=false`, override con `?audio=0` / `?muted=1`) e fa fallback istantaneo a `muted` solo se il browser blocca l'autoplay sonoro (`NotAllowedError`), evitando che il video resti bloccato.
+
 ## [1.3.6] - 2026-12-22
 ### Changed 🎙️
 - **Audio & sottotitoli *La Salama da Sugo* (`video/swarm/`)**: Sostituito il VO di Scena 2 con «Ma va a caghèr!» (accento grave aperto sulla `è`, zero *"cagar"*) + «sua maestà, la salama da sugo!» (pronuncia pulita #1) e rigenerati `idea-2-salama_v2_final.mp4`, `idea-2-salama_v2_vertical_9x16.mp4` (con sottotitolo aggiornato) e `compleanno_palladiano_50_interleaved_it.mp4`.
