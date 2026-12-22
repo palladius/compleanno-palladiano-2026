@@ -214,4 +214,63 @@ def test_build_guests_data_disambiguates_colliding_names():
     assert el_fero["nickname"] == "El Fero"
 
 
+def test_build_guests_data_naser_labs_missilis_and_goliardia_url():
+    rows = [
+        {
+            "Nome e Cognome": "Federico Guernelli",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Da dove vieni/viaggi?": "Bologna",
+        },
+        {
+            "Nome e Cognome": "Massimiliano Guarino",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Da dove vieni/viaggi?": "Bologna",
+        },
+        {
+            "Nome e Cognome": "Carlo Pentimalli",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "2 (Io + 1)",
+            "Nomi degli eventuali accompagnatori (+1 e/o figli)": "Rossella Fava",
+            "Da dove vieni/viaggi?": "Bologna",
+        },
+    ]
+    res = build_guests_data(rows)
+    naser = next(g for g in res["confirmed"] if g["name"] == "Federico G.")
+    assert naser["nickname"] == "Naser"
+    assert "goliardia" in naser["hashtags"]
+    assert naser["goliardia_url"] == "https://www.goliardia.it/utente.php?nomeutente=Naser"
+    assert not any(v["nickname"] == "Naser" for v in res["maybe_verbal"])
+
+    max_g = next(g for g in res["confirmed"] if g["name"] == "Massimiliano G.")
+    carlo_p = next(g for g in res["confirmed"] if g["name"] == "Carlo P.")
+    assert "labs" in max_g["hashtags"]
+    assert "labs" in carlo_p["hashtags"]
+    assert carlo_p["plus_ones"] == 1
+
+    missilis = next(v for v in res["maybe_verbal"] if v["nickname"] == "Missilis")
+    assert missilis["name"] == "Andrea M."
+    assert missilis["prob"] == "90%"
+    assert missilis["goliardia_url"] == "https://www.goliardia.it/utente.php?nomeutente=Missilis"
+
+    chris_g = next(v for v in res["maybe_verbal"] if v["name"] == "Chris G.")
+    assert chris_g["prob"] == "50%"
+    assert "dell" in chris_g["hashtags"]
+    assert not any(v["nickname"] == "Bicio P." for v in res["maybe_verbal"])
+
+    toffolino = next(v for v in res["maybe_verbal"] if v["nickname"] == "Toffolino")
+    assert toffolino["name"] == "Matteo T."
+    assert toffolino["prob"] == "50%"
+
+    assert "Guernelli" not in str(res)
+    assert "Guarino" not in str(res)
+    assert "Pentimalli" not in str(res)
+    assert "Fava" not in str(res)
+    assert "Mosca" not in str(res)
+    assert "Panizza" not in str(res)
+    assert "Glass" not in str(res)
+    assert "Matteo Toffol" not in str(res)
+
+
 

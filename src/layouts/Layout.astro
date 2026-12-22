@@ -22,6 +22,21 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&display=swap" rel="stylesheet">
     <title>{title}</title>
+    <script is:inline>
+      (function() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var qLang = (params.get('lang') || '').toLowerCase();
+          var lang = (qLang === 'en' || qLang === 'it') ? qLang : (localStorage.getItem('palladius_lang') || 'it');
+          if (lang !== 'en' && lang !== 'it') lang = 'it';
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.lang = lang;
+          if (qLang === 'en' || qLang === 'it') {
+            localStorage.setItem('palladius_lang', lang);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <!-- IMMUTABLE FROSTED GLASS HEADER -->
@@ -92,7 +107,7 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
             >
               <img src={`${baseUrl}/icons/markdown.png`} alt="Markdown" class="md-icon-img" width="19" height="19" />
               <span class="ai-pill-label">AI</span>
-              <svg class="ai-brand-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" title="Claude">
+              <svg class="ai-brand-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                 <g stroke="#D97757" stroke-width="2.2" stroke-linecap="round">
                   <line x1="12" y1="2.5" x2="12" y2="21.5" />
                   <line x1="2.5" y1="12" x2="21.5" y2="12" />
@@ -100,7 +115,7 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
                   <line x1="18.7" y1="5.3" x2="5.3" y2="18.7" />
                 </g>
               </svg>
-              <svg class="ai-brand-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" title="Gemini">
+              <svg class="ai-brand-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                 <defs>
                   <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#4285F4" />
@@ -252,21 +267,42 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     <!-- LANGUAGE & MOBILE MENU CONTROLLER SCRIPT -->
     <script is:inline>
       (function() {
-        const savedLang = localStorage.getItem('palladius_lang') || 'it';
-        setLanguage(savedLang);
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = (params.get('lang') || '').toLowerCase();
+        const initialLang = (queryLang === 'en' || queryLang === 'it')
+          ? queryLang
+          : (localStorage.getItem('palladius_lang') || 'it');
+        setLanguage(initialLang === 'en' ? 'en' : 'it', false);
 
         const btnIt = document.getElementById('btnLangIt');
         const btnEn = document.getElementById('btnLangEn');
 
         if (btnIt && btnEn) {
-          btnIt.addEventListener('click', () => setLanguage('it'));
-          btnEn.addEventListener('click', () => setLanguage('en'));
+          btnIt.addEventListener('click', () => setLanguage('it', true));
+          btnEn.addEventListener('click', () => setLanguage('en', true));
         }
 
-        function setLanguage(lang) {
+        function setLanguage(lang, updateUrl) {
           document.documentElement.setAttribute('data-lang', lang);
           document.documentElement.lang = lang;
-          localStorage.setItem('palladius_lang', lang);
+          try { localStorage.setItem('palladius_lang', lang); } catch (e) {}
+
+          if (updateUrl) {
+            try {
+              const url = new URL(window.location.href);
+              if (lang === 'en') {
+                url.searchParams.set('lang', 'en');
+              } else {
+                url.searchParams.delete('lang');
+              }
+              window.history.replaceState(window.history.state, '', url);
+            } catch (e) {}
+          }
+
+          document.querySelectorAll('[data-placeholder-it][data-placeholder-en]').forEach((el) => {
+            const nextPh = el.getAttribute(lang === 'en' ? 'data-placeholder-en' : 'data-placeholder-it');
+            if (nextPh) el.setAttribute('placeholder', nextPh);
+          });
 
           const itBtn = document.getElementById('btnLangIt');
           const enBtn = document.getElementById('btnLangEn');
@@ -291,6 +327,8 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
         const copyBtn = document.getElementById('copyShareLinkBtn');
         const shareInput = document.getElementById('shareUrlInput');
         const qrImg = document.getElementById('qrCodeImg');
+        const waShareBtn = document.getElementById('waShareBtn');
+        const tgShareBtn = document.getElementById('tgShareBtn');
 
         // Universal 3-line App Menu Drawer Controller
         const toggleBtn = document.getElementById('mobileMenuBtn');
@@ -307,9 +345,19 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
           closeDrawer();
           if (!shareModal) return;
           const currentUrl = window.location.href;
+          const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+          const shareText = isEn
+            ? '50th Palladian Birthday | 50 Shades of Yellow 💛'
+            : '50° Compleanno Palladiano | 50 Sfumature di Giallo 💛';
           if (shareInput) shareInput.value = currentUrl;
           if (qrImg) {
             qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&color=0f172a&bgcolor=ffffff&data=${encodeURIComponent(currentUrl)}`;
+          }
+          if (waShareBtn) {
+            waShareBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + currentUrl)}`;
+          }
+          if (tgShareBtn) {
+            tgShareBtn.href = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
           }
 
           shareModal.classList.add('active');

@@ -30,8 +30,10 @@
       "hashtags": [
         "festeggiato",
         "svizzera",
-        "famiglia"
-      ]
+        "famiglia",
+        "goliardia"
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=palladius"
     },
     {
       "id": "guest-1",
@@ -53,7 +55,8 @@
       "hashtags": [
         "argenta",
         "ferrara"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-2",
@@ -79,7 +82,8 @@
         "portomaggiore",
         "ferrara",
         "famiglia"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-3",
@@ -101,7 +105,8 @@
       "hashtags": [
         "goliardia",
         "argenta"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-3-friend-1",
@@ -123,7 +128,8 @@
       "hashtags": [
         "goliardia",
         "argenta"
-      ]
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Giua"
     },
     {
       "id": "guest-4",
@@ -148,7 +154,8 @@
         "devfest",
         "ferrara",
         "argenta"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-5",
@@ -170,7 +177,8 @@
       "hashtags": [
         "riviera",
         "abruzzo"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-6",
@@ -193,7 +201,8 @@
         "elvetica",
         "svizzera",
         "famiglia"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-8",
@@ -215,7 +224,8 @@
       "hashtags": [
         "argenta",
         "ferrara"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-9",
@@ -237,7 +247,8 @@
       "hashtags": [
         "karaoke",
         "bologna"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-11",
@@ -259,7 +270,8 @@
       "hashtags": [
         "karaoke",
         "bologna"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-12",
@@ -281,7 +293,8 @@
       "hashtags": [
         "labs",
         "ancona"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-14",
@@ -303,7 +316,8 @@
       "hashtags": [
         "elvetica",
         "svizzera"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-16",
@@ -326,7 +340,8 @@
         "sabauda",
         "torino",
         "goliardia"
-      ]
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Girarrostus"
     },
     {
       "id": "guest-17",
@@ -350,7 +365,8 @@
         "ruby",
         "devfest",
         "milano"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-18",
@@ -374,7 +390,8 @@
         "ruby",
         "devfest",
         "modena"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-21",
@@ -398,7 +415,8 @@
         "ruby",
         "devfest",
         "milano"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-22",
@@ -420,7 +438,8 @@
       "hashtags": [
         "estero",
         "vienna"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-24",
@@ -441,7 +460,8 @@
       "music_note": "🎹 Bohemian Rhapsody (Ric al Piano!)",
       "hashtags": [
         "bologna"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-25",
@@ -463,7 +483,8 @@
       "hashtags": [
         "labs",
         "bologna"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-26",
@@ -485,7 +506,8 @@
       "hashtags": [
         "labs",
         "bologna"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-27",
@@ -508,7 +530,8 @@
         "classe76",
         "argenta",
         "ferrara"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-28",
@@ -527,7 +550,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-30",
@@ -546,7 +570,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-31",
@@ -565,7 +590,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-32",
@@ -584,7 +610,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-36",
@@ -603,7 +630,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-37",
@@ -622,12 +650,13 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-38",
       "name": "Andrea M.",
-      "nickname": "",
+      "nickname": "Missilis",
       "status": "confirmed",
       "source": "form",
       "party_size": 1,
@@ -636,12 +665,17 @@
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "Piv Ad Zent",
+      "city": "Pieve di Cento (FE)",
       "region": "Piv Ad Zent",
-      "group": "",
-      "role_badge": "",
+      "group": "Goliardia 🎭",
+      "role_badge": "🎭 Goliardia",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [
+        "goliardia",
+        "ferrara",
+        "pieve-di-cento"
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Missilis"
     },
     {
       "id": "guest-39",
@@ -660,7 +694,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-40",
@@ -679,7 +714,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-41",
@@ -698,7 +734,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     },
     {
       "id": "guest-42",
@@ -717,7 +754,8 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     }
   ],
   "maybe_form": [
@@ -736,14 +774,15 @@
       "city": "Bologna",
       "region": "Bologna",
       "group": "Carovana Karaoke 🎤",
-      "role_badge": "",
+      "role_badge": "🎭 Goliardia",
       "music_note": "",
       "hashtags": [
         "karaoke",
-        "bologna",
         "goliardia",
-        "cretini"
-      ]
+        "cretini",
+        "bologna"
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Naser"
     },
     {
       "id": "guest-15",
@@ -765,7 +804,8 @@
       "hashtags": [
         "riviera",
         "estero"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-19",
@@ -788,7 +828,8 @@
         "goliardia",
         "cretini",
         "bologna"
-      ]
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Fraffo"
     },
     {
       "id": "guest-23",
@@ -809,7 +850,8 @@
       "music_note": "",
       "hashtags": [
         "roma"
-      ]
+      ],
+      "goliardia_url": ""
     },
     {
       "id": "guest-29",
@@ -828,12 +870,13 @@
       "group": "",
       "role_badge": "",
       "music_note": "",
-      "hashtags": []
+      "hashtags": [],
+      "goliardia_url": ""
     }
   ],
   "maybe_verbal": [
     {
-      "id": "verbal-1",
+      "id": "verbal-2",
       "name": "",
       "nickname": "Cipolla",
       "status": "maybe_verbal",
@@ -854,10 +897,12 @@
         "goliardia",
         "cretini",
         "bologna"
-      ]
+      ],
+      "prob": "50%",
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Cipolla"
     },
     {
-      "id": "verbal-2",
+      "id": "verbal-3",
       "name": "",
       "nickname": "Paccorabanne",
       "status": "maybe_verbal",
@@ -878,10 +923,12 @@
         "goliardia",
         "cretini",
         "bologna"
-      ]
+      ],
+      "prob": "50%",
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Paccorabanne"
     },
     {
-      "id": "verbal-3",
+      "id": "verbal-4",
       "name": "",
       "nickname": "Levriero",
       "status": "maybe_verbal",
@@ -902,32 +949,9 @@
         "goliardia",
         "cretini",
         "bologna"
-      ]
-    },
-    {
-      "id": "verbal-4",
-      "name": "",
-      "nickname": "Naser",
-      "status": "maybe_verbal",
-      "source": "Foto-Annuncio 📸",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Bologna",
-      "region": "Bologna",
-      "group": "Amici Cretini • Goliardia BO 🍻",
-      "role_badge": "",
-      "music_note": "",
-      "emoji": "🎤",
-      "hashtags": [
-        "goliardia",
-        "cretini",
-        "karaoke",
-        "bologna"
-      ]
+      ],
+      "prob": "50%",
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Levriero"
     },
     {
       "id": "verbal-5",
@@ -951,7 +975,9 @@
         "goliardia",
         "cretini",
         "bologna"
-      ]
+      ],
+      "prob": "90%",
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Aladano"
     },
     {
       "id": "verbal-7",
@@ -974,12 +1000,14 @@
       "hashtags": [
         "argenta",
         "ferrara"
-      ]
+      ],
+      "prob": "50%",
+      "goliardia_url": ""
     },
     {
       "id": "verbal-8",
-      "name": "",
-      "nickname": "Bicio P.",
+      "name": "Chris G.",
+      "nickname": "",
       "status": "maybe_verbal",
       "source": "WhatsApp 💬",
       "party_size": 1,
@@ -988,17 +1016,44 @@
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "Argenta (FE)",
-      "region": "Ferrara",
-      "group": "Classe76 Argenta 🏫",
+      "city": "Dublino 🇮🇪",
+      "region": "Dublino 🇮🇪",
+      "group": "Dell / Dublino ☘️",
       "role_badge": "",
       "music_note": "",
       "emoji": "⏳",
       "hashtags": [
-        "classe76",
-        "argenta",
-        "ferrara"
-      ]
+        "dell",
+        "dublino",
+        "estero"
+      ],
+      "prob": "50%",
+      "goliardia_url": ""
+    },
+    {
+      "id": "verbal-9",
+      "name": "Matteo T.",
+      "nickname": "Toffolino",
+      "status": "maybe_verbal",
+      "source": "WhatsApp 💬 (cena 29)",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Svizzera 🇨🇭",
+      "region": "Svizzera",
+      "group": "Amici",
+      "role_badge": "",
+      "music_note": "",
+      "emoji": "⏳",
+      "hashtags": [
+        "amici",
+        "svizzera"
+      ],
+      "prob": "50%",
+      "goliardia_url": ""
     }
   ]
 }

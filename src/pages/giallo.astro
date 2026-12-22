@@ -2,12 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
 const publicFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe7pxMlIpxkDulRh-8460JMo3VTDrOgrDahOHObCmnFk-o_Eg/viewform";
+const fittoneUrl = "https://bolognablog.info/2024/01/26/il-fittone-di-via-zamboni-e-la-goliardia-bolognese/";
 
 const shades = [
   {
     hex: "#FFD700",
     name_it: "Giallo Camerlengo del Fittone 🪶",
     name_en: "Camerlengo del Fittone Yellow 🪶",
+    url: fittoneUrl,
     desc_it: "L'inconfondibile giallo solenne della Piuma di Struzzo Gialla goliardica del Sacro Ordine del Fittone.",
     desc_en: "The unmistakable solemn Goliardic Yellow Ostrich Plume of the Sacred Order of the Fittone."
   },
@@ -75,10 +77,10 @@ const shades = [
         <h2 lang-it>Perché «Qualcosa di Giallo»?</h2>
         <h2 lang-en>Why «Something Yellow»?</h2>
         <p lang-it>
-          Il giallo è il colore solare per eccellenza: è il colore della <strong>Piuma di Struzzo Gialla del Camerlengo del Fittone</strong> 🪶, dell'oro dei <strong>50 anni</strong>, della sfoglia dei cappelletti, della crema pasticcera della <em>Luisona</em> e dell'energia palladiana. Se ciascuno di noi indossa anche solo <strong>un accessorio o un capo giallo/dorato</strong>, il colpo d'occhio nel salone di Ai Dossi e le <strong>foto di gruppo della serata</strong> saranno semplicemente spettacolari!
+          Il giallo è il colore solare per eccellenza: è il colore della <strong>Piuma di Struzzo Gialla del <a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a></strong> 🪶, dell'oro dei <strong>50 anni</strong>, della sfoglia dei cappelletti, della crema pasticcera della <em>Luisona</em> e dell'energia palladiana. Se ciascuno di noi indossa anche solo <strong>un accessorio o un capo giallo/dorato</strong>, il colpo d'occhio nel salone di Ai Dossi e le <strong>foto di gruppo della serata</strong> saranno semplicemente spettacolari!
         </p>
         <p lang-en>
-          Yellow is the color of sunshine: the color of the <strong>Yellow Ostrich Plume of the Camerlengo del Fittone</strong> 🪶, <strong>50th golden milestones</strong>, handmade egg pasta, <em>La Luisona</em>'s legendary custard, and Palladian energy. If everyone wears even <strong>a single yellow or golden detail</strong>, the visual impact in the dining hall and our <strong>group photos</strong> will look extraordinary!
+          Yellow is the color of sunshine: the color of the <strong>Yellow Ostrich Plume of the <a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a></strong> 🪶, <strong>50th golden milestones</strong>, handmade egg pasta, <em>La Luisona</em>'s legendary custard, and Palladian energy. If everyone wears even <strong>a single yellow or golden detail</strong>, the visual impact in the dining hall and our <strong>group photos</strong> will look extraordinary!
         </p>
       </div>
     </div>
@@ -138,13 +140,13 @@ const shades = [
         <div class="level-card">
           <div class="level-badge">LIVELLO 4 • CAMERLENGO & LEGGENDA</div>
           <div class="level-emoji">🪶⚡</div>
-          <h3 lang-it>Camerlengo del Fittone / Super Saiyan</h3>
-          <h3 lang-en>Camerlengo del Fittone / Super Saiyan</h3>
+          <h3 lang-it><a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a> / Super Saiyan</h3>
+          <h3 lang-en><a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a> / Super Saiyan</h3>
           <p lang-it>
-            Sfoggiare la solenne <strong>Piuma di Struzzo Gialla del Camerlengo del Fittone</strong> 🪶, un total look giallo canarino dalla testa ai piedi (tuta alla <em>Kill Bill</em>) oppure il leggendario <strong>gilet catarifrangente giallo da camionista</strong> di Ermete Bottazzi sopra lo smoking!
+            Sfoggiare la solenne <strong>Piuma di Struzzo Gialla del <a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a></strong> 🪶, un total look giallo canarino dalla testa ai piedi (tuta alla <em>Kill Bill</em>) oppure il leggendario <strong>gilet catarifrangente giallo da camionista</strong> di Ermete Bottazzi sopra lo smoking!
           </p>
           <p lang-en>
-            Sporting the solemn <strong>Yellow Ostrich Plume of the Camerlengo del Fittone</strong> 🪶, head-to-toe canary yellow (<em>Kill Bill</em> tracksuit), or Ermete Bottazzi's legendary <strong>high-visibility yellow trucker vest</strong> over a tuxedo!
+            Sporting the solemn <strong>Yellow Ostrich Plume of the <a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a></strong> 🪶, head-to-toe canary yellow (<em>Kill Bill</em> tracksuit), or Ermete Bottazzi's legendary <strong>high-visibility yellow trucker vest</strong> over a tuxedo!
           </p>
         </div>
       </div>
@@ -157,8 +159,8 @@ const shades = [
         <h2 lang-it>Quale Giallo Vale? Tutti!</h2>
         <h2 lang-en>Which Shade of Yellow Counts? All of Them!</h2>
         <p class="section-desc">
-          <span lang-it>Dalla Piuma di Struzzo Gialla del Camerlengo del Fittone all'oro antico, passando per il senape e l'ambra: ecco 6 tra le 50 sfumature ufficialmente approvate.</span>
-          <span lang-en>From the Camerlengo del Fittone's Yellow Ostrich Plume to antique gold, mustard, and amber: here are 6 of the 50 officially approved shades.</span>
+          <span lang-it>Dalla Piuma di Struzzo Gialla del <a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a> all'oro antico, passando per il senape e l'ambra: ecco 6 tra le 50 sfumature ufficialmente approvate.</span>
+          <span lang-en>From the <a href={fittoneUrl} target="_blank" rel="noopener noreferrer" class="fittone-link">Camerlengo del Fittone</a>'s Yellow Ostrich Plume to antique gold, mustard, and amber: here are 6 of the 50 officially approved shades.</span>
         </p>
       </div>
 
@@ -169,8 +171,12 @@ const shades = [
               <span class="swatch-hex">{s.hex}</span>
             </div>
             <div class="swatch-info">
-              <h4 lang-it>{s.name_it}</h4>
-              <h4 lang-en>{s.name_en}</h4>
+              <h4 lang-it>
+                {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" class="fittone-link">{s.name_it}</a> : s.name_it}
+              </h4>
+              <h4 lang-en>
+                {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" class="fittone-link">{s.name_en}</a> : s.name_en}
+              </h4>
               <p lang-it>{s.desc_it}</p>
               <p lang-en>{s.desc_en}</p>
             </div>
@@ -373,6 +379,19 @@ const shades = [
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+
+  .fittone-link {
+    color: #fde047;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .fittone-link:hover {
+    color: #fff;
+    text-decoration-style: solid;
   }
 
   @media (max-width: 700px) {

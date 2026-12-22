@@ -106,19 +106,19 @@
       "status_label_it": "Sicuro (+ 1 in forse)",
       "status_label_en": "Confirmed (+ 1 maybe)",
       "color": "green",
-      "driver_or_group": "Naser e Karaoke (più bolognesi)",
-      "hover_text": "Bologna: Naser e Karaoke 🎤🚗 (Alessandro T., Guido M. + Federico G.)",
-      "hover_text_en": "Bologna: Naser & Karaoke 🎤🚗 (Alessandro T., Guido M. + Federico G.)",
-      "details_it": "Partenza da Bologna. Carovana karaoke itinerante sulla Via Emilia: Alessandro T., Guido M. (Castel Guelfo) e Federico G. (in forse)!",
-      "details_en": "Departure from Bologna. Roadside karaoke convoy along Via Emilia: Alessandro T., Guido M. (Castel Guelfo) and Federico G. (maybe)!",
+      "driver_or_group": "Naser (Federico G.) e Karaoke",
+      "hover_text": "Bologna: Naser (Federico G.) e Karaoke 🎤🚗 (Alessandro T., Guido M.)",
+      "hover_text_en": "Bologna: Naser (Federico G.) & Karaoke 🎤🚗 (Alessandro T., Guido M.)",
+      "details_it": "Partenza da Bologna. Carovana karaoke itinerante sulla Via Emilia: Naser (Federico G., in forse), Alessandro T. e Guido M. (Castel Guelfo)!",
+      "details_en": "Departure from Bologna. Roadside karaoke convoy along Via Emilia: Naser (Federico G., maybe), Alessandro T. and Guido M. (Castel Guelfo)!",
       "cars": [
         {
           "name": "Bologna · Naser · 1 libero",
           "driver": "Naser",
           "tag": "🟢 Confermata · 4/5",
           "seats_estimate": "3-4 posti",
-          "note_it": "Naser, Alessandro T., Guido M. (Castel Guelfo) + Federico G. in forse. Via Emilia / A14. 1 posto libero.",
-          "note_en": "Naser, Alessandro T., Guido M. (Castel Guelfo) + Federico G. (maybe). Via Emilia / A14. 1 free seat."
+          "note_it": "Naser (Federico G., in forse), Alessandro T., Guido M. (Castel Guelfo). Via Emilia / A14. 1 posto libero.",
+          "note_en": "Naser (Federico G., maybe), Alessandro T., Guido M. (Castel Guelfo). Via Emilia / A14. 1 free seat."
         }
       ]
     },

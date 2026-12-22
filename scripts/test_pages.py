@@ -99,7 +99,8 @@ def test_letti_has_terse_28_29_matrix(dist):
     assert "Notte 29 Dicembre" in html
     assert "Martijn B." in html
     assert "Francesco B. (singola)" in html
-    assert "Andrea D. A. (forse)" in html
+    assert "Erin" in html
+    assert "Andrea D. A." not in html
 
 
 def test_programma_has_hover_clear_and_click_blurb(dist):
@@ -142,6 +143,31 @@ def test_header_keeps_primary_nav_always_visible_and_hides_secondary_in_drawer(d
 
     # Il bottone a 3 righe (.mobile-toggle) deve restare visibile anche su desktop (display: flex)
     assert ".mobile-toggle{display:flex" in css or ".mobile-toggle {\n    display: flex" in css or "display:flex" in css
+
+
+def test_invitati_has_labs_missilis_naser_goliardia_links_and_privacy(dist):
+    html = _page(dist, "invitati")
+    assert 'data-tag="labs"' in html
+    assert "#labs" in html
+    assert "goliardia.it/utente.php?nomeutente=Missilis" in html
+    assert "goliardia.it/utente.php?nomeutente=Cipolla" in html
+    assert "goliardia.it/utente.php?nomeutente=Naser" in html
+    assert "Missilis" in html
+    assert "90%" in html
+    assert "Federico G." in html
+    assert "Chris G." in html
+    assert "Toffolino" in html
+    assert "Matteo T." in html
+    assert "Fabrizio P." not in html
+    for surname in ["Guernelli", "Panizza", "Glass", "Mosca", "Ferroni", "Guarino", "Pentimalli", "Fava", "Matteo Toffol"]:
+        assert surname not in html
+
+
+def test_layout_supports_lang_en_permalink(dist):
+    html = _page(dist, "")
+    assert "searchParams" in html
+    assert "qLang === 'en'" in html
+    assert "url.searchParams.set('lang', 'en')" in html
 
 
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")

@@ -405,6 +405,7 @@ def build_guests_data(
             "role_badge": role_badge,
             "music_note": music_note,
             "hashtags": explicit_hashtags,
+            "goliardia_url": meta.get("goliardia_url", ""),
         }
 
         target_list = confirmed_list if status == "confirmed" else maybe_form_list
@@ -434,6 +435,7 @@ def build_guests_data(
                 "role_badge": friend_meta.get("role_badge", ""),
                 "music_note": friend_meta.get("music_note", ""),
                 "hashtags": parse_hashtags(friend_meta.get("hashtags", "")),
+                "goliardia_url": friend_meta.get("goliardia_url", ""),
             }
             target_list.append(f_entry)
             seen_names_c.add(friend_abbr.lower())
@@ -471,6 +473,8 @@ def build_guests_data(
             "music_note": "",
             "emoji": v.get("emoji", "⏳"),
             "hashtags": parse_hashtags(v.get("hashtags", "")),
+            "prob": v.get("prob", ""),
+            "goliardia_url": v.get("goliardia_url", ""),
         })
 
     confirmed_heads = sum(g["party_size"] for g in confirmed_list)

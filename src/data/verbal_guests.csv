@@ -1,10 +1,11 @@
-nickname,nome_c,gruppo,citta,fonte,emoji,hashtags
-Cipolla,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🍻,"goliardia, cretini, bologna"
-Paccorabanne,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🍻,"goliardia, cretini, bologna"
-Levriero,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🍻,"goliardia, cretini, bologna"
-Naser,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🎤,"goliardia, cretini, karaoke, bologna"
-Aladano,Andrea L.,Amici Cretini • Goliardia BO 🍻,Bologna,Confermato ✅ (sentirà Naser),✅,"goliardia, cretini, bologna"
-Lord O,Fabio M.,Carovana Sabauda 🏔️,Torino,Carpooling 🚗,🚗,"sabauda, torino, goliardia"
-IL Dave,Davide S.,,Argenta (FE),A voce 🗣️,⏳,"argenta, ferrara"
-Bicio P.,,Classe76 Argenta 🏫,Argenta (FE),WhatsApp 💬,⏳,"classe76, argenta, ferrara"
-Checcoli,Matteo C.,Amici,Argenta/Bologna,Messenger 💬,🎉,"amici, presenza, compleanno"
+nickname,nome_c,gruppo,citta,fonte,emoji,hashtags,prob,goliardia_url
+Missilis,Andrea M.,Goliardia 🎭,Pieve di Cento (FE),WhatsApp 💬,🟢,"goliardia, ferrara",90%,https://www.goliardia.it/utente.php?nomeutente=Missilis
+Cipolla,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🍻,"goliardia, cretini, bologna",50%,https://www.goliardia.it/utente.php?nomeutente=Cipolla
+Paccorabanne,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🍻,"goliardia, cretini, bologna",50%,https://www.goliardia.it/utente.php?nomeutente=Paccorabanne
+Levriero,,Amici Cretini • Goliardia BO 🍻,Bologna,Foto-Annuncio 📸,🍻,"goliardia, cretini, bologna",50%,https://www.goliardia.it/utente.php?nomeutente=Levriero
+Aladano,Andrea L.,Amici Cretini • Goliardia BO 🍻,Bologna,Confermato ✅ (sentirà Naser),✅,"goliardia, cretini, bologna",90%,https://www.goliardia.it/utente.php?nomeutente=Aladano
+Lord O,Fabio M.,Carovana Sabauda 🏔️,Torino,Carpooling 🚗,🚗,"sabauda, torino, goliardia",50%,
+IL Dave,Davide S.,,Argenta (FE),A voce 🗣️,⏳,"argenta, ferrara",50%,
+,Chris G.,Dell / Dublino ☘️,Dublino 🇮🇪,WhatsApp 💬,⏳,"dell, dublino, estero",50%,
+Toffolino,Matteo T.,Amici,Svizzera 🇨🇭,WhatsApp 💬 (cena 29),⏳,"amici, svizzera",50%,
+Checcoli,Matteo C.,Amici,Argenta/Bologna,Messenger 💬,🎉,"amici, presenza, compleanno",100%,

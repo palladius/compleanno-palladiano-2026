@@ -35,12 +35,12 @@ def test_sanitize_rooms_strips_emails_and_full_surnames():
     assert "Guarino" not in blob
 
     s = pub["summary"]
-    assert s["confirmed_beds"] == 22
+    assert s["confirmed_beds"] == 23
     assert s["maybe_beds"] == 1
-    assert s["allocated_beds"] == 23
-    # Vicky + Simon (2) + Fabio (1) = 3 pax dal 28 Dicembre
-    assert s["dec28_guests"] == 3
-    assert s["dec29_guests"] == 23
+    assert s["allocated_beds"] == 24
+    # Vicky + Simon (2) + Fabio (1) + Erin (1) = 4 pax dal 28 Dicembre
+    assert s["dec28_guests"] == 4
+    assert s["dec29_guests"] == 24
 
 
 def test_validate_email_rule():
@@ -75,7 +75,8 @@ def test_validate_email_rule():
 def test_build_jasmin_email_contains_key_sections():
     txt = letti.build_jasmin_email(letti.DEFAULT_ROOMS)
     assert "ristoranteaidossi.filo@gmail.com" in txt
-    assert "23 posti letto" in txt
+    assert "24 posti letto" in txt
+    assert "Erin" in txt
     assert "Victoria Anreiter, Simon Anreiter" in txt
     assert "Fabio Mattei (dal 28), Luca Ferroni (dal 29)" in txt
     assert "Luca Fregoso, Ludovico Besana" in txt

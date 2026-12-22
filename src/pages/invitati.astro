@@ -29,10 +29,21 @@ interface NormalizedGuest {
   group: string;
   music_note: string;
   hashtags: string[];
+  prob: string;
+  goliardia_url: string;
 }
 
 function stripEmoji(s: string): string {
   return (s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s+/g, ' ').trim();
+}
+
+function buildGoliardiaUrl(g: any, tags: string[]): string {
+  if (g.goliardia_url) return String(g.goliardia_url);
+  if (tags.includes('goliardia') && g.nickname) {
+    const handle = String(g.nickname).replace(/['’]/g, '').trim();
+    if (handle) return `https://www.goliardia.it/utente.php?nomeutente=${encodeURIComponent(handle)}`;
+  }
+  return '';
 }
 
 function extractHashtags(g: any, status: 'confirmed' | 'maybe' | 'verbal'): string[] {
@@ -72,72 +83,97 @@ function extractHashtags(g: any, status: 'confirmed' | 'maybe' | 'verbal'): stri
 }
 
 const allGuests: NormalizedGuest[] = [
-  ...confirmed.map((g: any) => ({
-    id: g.id,
-    name: g.name || '',
-    nickname: g.nickname || '',
-    status: 'confirmed' as const,
-    source: 'Form RSVP',
-    party_size: g.party_size || 1,
-    plus_ones: g.plus_ones || 0,
-    is_family: Boolean(g.is_family),
-    plus_label_it: g.plus_label_it || '',
-    plus_label_en: g.plus_label_en || '',
-    partner_friend: g.partner_friend || '',
-    city: stripEmoji(g.city || ''),
-    region: stripEmoji(g.region || ''),
-    group: stripEmoji(g.group || ''),
-    music_note: stripEmoji(g.music_note || ''),
-    hashtags: extractHashtags(g, 'confirmed'),
-  })),
-  ...maybe_form.map((g: any) => ({
-    id: g.id,
-    name: g.name || '',
-    nickname: g.nickname || '',
-    status: 'maybe' as const,
-    source: 'Form RSVP',
-    party_size: g.party_size || 1,
-    plus_ones: g.plus_ones || 0,
-    is_family: Boolean(g.is_family),
-    plus_label_it: g.plus_label_it || '',
-    plus_label_en: g.plus_label_en || '',
-    partner_friend: g.partner_friend || '',
-    city: stripEmoji(g.city || ''),
-    region: stripEmoji(g.region || ''),
-    group: stripEmoji(g.group || ''),
-    music_note: stripEmoji(g.music_note || ''),
-    hashtags: extractHashtags(g, 'maybe'),
-  })),
-  ...maybe_verbal.map((g: any) => ({
-    id: g.id,
-    name: g.name || '',
-    nickname: g.nickname || '',
-    status: 'verbal' as const,
-    source: stripEmoji(g.source || 'WhatsApp'),
-    party_size: g.party_size || 1,
-    plus_ones: 0,
-    is_family: false,
-    plus_label_it: '',
-    plus_label_en: '',
-    partner_friend: '',
-    city: stripEmoji(g.city || ''),
-    region: stripEmoji(g.region || ''),
-    group: stripEmoji(g.group || ''),
-    music_note: '',
-    hashtags: extractHashtags(g, 'verbal'),
-  })),
+  ...confirmed.map((g: any) => {
+    const hashtags = extractHashtags(g, 'confirmed');
+    return {
+      id: g.id,
+      name: g.name || '',
+      nickname: g.nickname || '',
+      status: 'confirmed' as const,
+      source: 'Form RSVP',
+      party_size: g.party_size || 1,
+      plus_ones: g.plus_ones || 0,
+      is_family: Boolean(g.is_family),
+      plus_label_it: g.plus_label_it || '',
+      plus_label_en: g.plus_label_en || '',
+      partner_friend: g.partner_friend || '',
+      city: stripEmoji(g.city || ''),
+      region: stripEmoji(g.region || ''),
+      group: stripEmoji(g.group || ''),
+      music_note: stripEmoji(g.music_note || ''),
+      hashtags,
+      prob: '100%',
+      goliardia_url: buildGoliardiaUrl(g, hashtags),
+    };
+  }),
+  ...maybe_form.map((g: any) => {
+    const hashtags = extractHashtags(g, 'maybe');
+    return {
+      id: g.id,
+      name: g.name || '',
+      nickname: g.nickname || '',
+      status: 'maybe' as const,
+      source: 'Form RSVP',
+      party_size: g.party_size || 1,
+      plus_ones: g.plus_ones || 0,
+      is_family: Boolean(g.is_family),
+      plus_label_it: g.plus_label_it || '',
+      plus_label_en: g.plus_label_en || '',
+      partner_friend: g.partner_friend || '',
+      city: stripEmoji(g.city || ''),
+      region: stripEmoji(g.region || ''),
+      group: stripEmoji(g.group || ''),
+      music_note: stripEmoji(g.music_note || ''),
+      hashtags,
+      prob: '50%',
+      goliardia_url: buildGoliardiaUrl(g, hashtags),
+    };
+  }),
+  ...maybe_verbal.map((g: any) => {
+    const hashtags = extractHashtags(g, 'verbal');
+    return {
+      id: g.id,
+      name: g.name || '',
+      nickname: g.nickname || '',
+      status: 'verbal' as const,
+      source: stripEmoji(g.source || 'WhatsApp'),
+      party_size: g.party_size || 1,
+      plus_ones: 0,
+      is_family: false,
+      plus_label_it: '',
+      plus_label_en: '',
+      partner_friend: '',
+      city: stripEmoji(g.city || ''),
+      region: stripEmoji(g.region || ''),
+      group: stripEmoji(g.group || ''),
+      music_note: '',
+      hashtags,
+      prob: g.prob || '',
+      goliardia_url: buildGoliardiaUrl(g, hashtags),
+    };
+  }),
 ];
 
-// Top hashtags sorted by frequency
+// Top hashtags sorted by frequency, with key group tags like #labs always pinned
 const tagCounts = new Map<string, number>();
 for (const g of allGuests) {
   for (const t of g.hashtags) {
     tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
   }
 }
-const topHashtags = Array.from(tagCounts.entries())
-  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 12);
+const PINNED_TAGS = ['labs', 'goliardia'];
+const sortedTags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const topHashtags = sortedTags.slice(0, 12);
+for (const pTag of PINNED_TAGS) {
+  if (tagCounts.has(pTag) && !topHashtags.some(([t]) => t === pTag)) {
+    topHashtags.push([pTag, tagCounts.get(pTag)!]);
+  }
+}
+const TAG_TITLES: Record<string, string> = {
+  labs: '🧪 Labs — vecchio lavoro (Luca Fe., Max G., Carlo P. +1)',
+  goliardia: '🎭 Goliardia (link ai profili su goliardia.it)',
+};
 ---
 
 <Layout title="Invitati | Il 50° Compleanno Palladiano" currentPage="invitati">
@@ -232,6 +268,8 @@ const topHashtags = Array.from(tagCounts.entries())
             id="guestSearchInput"
             class="search-input"
             placeholder="Cerca (/): Giua', Bologna..."
+            data-placeholder-it="Cerca (/): Giua', Bologna..."
+            data-placeholder-en="Search (/): Giua', Bologna..."
             aria-label="Cerca invitato"
           />
         </div>
@@ -240,7 +278,12 @@ const topHashtags = Array.from(tagCounts.entries())
       <!-- CLICKABLE HASHTAGS BAR -->
       <div class="hashtag-bar" id="hashtagBar" aria-label="Filtra per hashtag">
         {topHashtags.map(([tag, count]) => (
-          <button type="button" class="htag-pill" data-tag={tag}>
+          <button
+            type="button"
+            class={`htag-pill${tag === 'labs' ? ' htag-pill--labs' : ''}`}
+            data-tag={tag}
+            title={TAG_TITLES[tag] || ''}
+          >
             <span>#{tag}</span>
             <span class="htag-count tabular">{count}</span>
           </button>
@@ -323,7 +366,10 @@ const topHashtags = Array.from(tagCounts.entries())
                       </span>
                     )}
                     {g.status === 'verbal' && (
-                      <span class="st-icon st-verbal" title="Solo Chat / Manca Form">
+                      <span
+                        class={`st-icon ${g.prob === '90%' ? 'st-likely' : 'st-verbal'}`}
+                        title={g.prob === '90%' ? 'Quasi sicuro (90% WhatsApp) · Manca Form' : 'Solo Chat / Manca Form'}
+                      >
                         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                         </svg>
@@ -341,6 +387,16 @@ const topHashtags = Array.from(tagCounts.entries())
                         </>
                       ) : (
                         <span class="primary-label">{g.name}</span>
+                      )}
+                      {g.goliardia_url && (
+                        <a
+                          href={g.goliardia_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="gol-link"
+                          title="Profilo su goliardia.it"
+                          onclick="event.stopPropagation()"
+                        >🎭 goliardia.it</a>
                       )}
                       {g.partner_friend && (
                         <span class="partner-inline">{g.partner_friend}</span>
@@ -382,9 +438,27 @@ const topHashtags = Array.from(tagCounts.entries())
                   <!-- 6. SOURCE / ACTION -->
                   <td class="col-source">
                     {g.status === 'verbal' ? (
-                      <a href={publicFormUrl} target="_blank" rel="noopener noreferrer" class="verbal-nudge" onclick="event.stopPropagation()">
-                        <span lang-it>{g.source} · Manca Form</span>
-                        <span lang-en>{g.source} · No Form</span>
+                      <a
+                        href={publicFormUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={`verbal-nudge${g.prob === '90%' ? ' verbal-nudge--likely' : ''}`}
+                        onclick="event.stopPropagation()"
+                      >
+                        <span lang-it>
+                          {g.prob === '90%'
+                            ? `${g.source} 90% · Quasi sicuro · Manca Form`
+                            : g.prob
+                              ? `${g.source} ${g.prob} · Manca Form`
+                              : `${g.source} · Manca Form`}
+                        </span>
+                        <span lang-en>
+                          {g.prob === '90%'
+                            ? `${g.source} 90% · Very likely · No Form`
+                            : g.prob
+                              ? `${g.source} ${g.prob} · No Form`
+                              : `${g.source} · No Form`}
+                        </span>
                       </a>
                     ) : g.status === 'maybe' ? (
                       <span class="src-maybe">
@@ -466,12 +540,20 @@ const topHashtags = Array.from(tagCounts.entries())
       function readState() {
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
-        const params = Object.fromEntries(new URLSearchParams(window.location.search));
+        const sp = new URLSearchParams(window.location.search);
+        const params = {};
+        for (const k of Object.keys(DEFAULTS)) {
+          if (sp.has(k)) params[k] = sp.get(k);
+        }
         return { ...DEFAULTS, ...saved, ...params };
       }
 
       function writeState(patch) {
-        const next = { ...readState(), ...patch };
+        const next = {};
+        const merged = { ...readState(), ...patch };
+        for (const k of Object.keys(DEFAULTS)) {
+          next[k] = merged[k] ?? DEFAULTS[k];
+        }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
         const url = new URL(window.location.href);
         for (const [k, v] of Object.entries(next)) {
@@ -626,7 +708,14 @@ const topHashtags = Array.from(tagCounts.entries())
           const statusMap = {
             confirmed: { label: 'Confermato (Form RSVP)', cls: 'pill-ok' },
             maybe: { label: 'In Forse (Form RSVP)', cls: 'pill-warn' },
-            verbal: { label: `${g.source} · Manca Form`, cls: 'pill-verbal' },
+            verbal: {
+              label: g.prob === '90%'
+                ? `${g.source} · Quasi sicuro (90%) · Manca Form`
+                : g.prob
+                  ? `${g.source} (${g.prob}) · Manca Form`
+                  : `${g.source} · Manca Form`,
+              cls: g.prob === '90%' ? 'pill-ok' : 'pill-verbal',
+            },
           };
           const sInfo = statusMap[g.status] || statusMap.confirmed;
           dlgBadge.textContent = sInfo.label;
@@ -634,10 +723,16 @@ const topHashtags = Array.from(tagCounts.entries())
           dlgTitle.textContent = g.nickname ? `«${g.nickname}»` : g.name;
           dlgSubtitle.textContent = g.nickname && g.name ? g.name : (g.city || 'Ospite 50° Palladiano');
 
+          const groupDisplay = g.group
+            ? (g.hashtags.includes('labs') && !g.group.toLowerCase().includes('vecchio lavoro')
+                ? `${g.group} (vecchio lavoro)`
+                : g.group)
+            : '—';
+
           const details = [
             ['Quota', g.plus_ones > 0 ? `1 + ${g.plus_ones} (${g.is_family ? 'Famiglia' : '+1'})` : (g.plus_label_it || '1 persona')],
             ['Città', g.city || 'Non specificata'],
-            ['Gruppo / Carovana', g.group || '—'],
+            ['Gruppo / Carovana', groupDisplay],
             ['Connessioni', g.partner_friend || '—'],
             ['Richiesta Musicale', g.music_note || 'Nessuna'],
             ['Hashtag', g.hashtags.map(t => `#${t}`).join(' ') || '—'],
@@ -647,9 +742,14 @@ const topHashtags = Array.from(tagCounts.entries())
             `<div class="dlg-row"><span class="dlg-k">${k}</span><span class="dlg-v">${v}</span></div>`
           ).join('');
 
-          dlgFoot.innerHTML = g.status === 'verbal'
-            ? `<a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-gold">Compila il Form RSVP ora</a>`
-            : '';
+          const footLinks = [];
+          if (g.goliardia_url) {
+            footLinks.push(`<a href="${g.goliardia_url}" target="_blank" rel="noopener noreferrer" class="btn-mini">🎭 Profilo goliardia.it ↗</a>`);
+          }
+          if (g.status === 'verbal') {
+            footLinks.push(`<a href="${publicFormUrl}" target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-gold">Compila il Form RSVP ora</a>`);
+          }
+          dlgFoot.innerHTML = footLinks.join('');
 
           dialog.showModal();
         });
@@ -961,6 +1061,11 @@ const topHashtags = Array.from(tagCounts.entries())
     font-weight: 700;
   }
 
+  .htag-pill--labs:not(.active) {
+    border-color: rgba(56, 189, 248, 0.28);
+    color: #7dd3fc;
+  }
+
   .htag-count {
     font-size: 0.7rem;
     opacity: 0.65;
@@ -1062,10 +1167,11 @@ const topHashtags = Array.from(tagCounts.entries())
   .st-ok { color: #34d399; }
   .st-maybe { color: #fbbf24; }
   .st-verbal { color: #fb923c; }
+  .st-likely { color: #34d399; }
 
   .name-cell {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.4rem;
   }
 
@@ -1082,6 +1188,26 @@ const topHashtags = Array.from(tagCounts.entries())
   .primary-label {
     font-weight: 600;
     color: #f1f5f9;
+  }
+
+  .gol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    transition: all 0.15s ease;
+  }
+
+  .gol-link:hover {
+    background: rgba(139, 92, 246, 0.28);
+    color: #f5f3ff;
   }
 
   .partner-inline {
@@ -1193,6 +1319,17 @@ const topHashtags = Array.from(tagCounts.entries())
 
   .verbal-nudge:hover {
     background: #f59e0b;
+    color: #0f172a;
+  }
+
+  .verbal-nudge--likely {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #34d399;
+  }
+
+  .verbal-nudge--likely:hover {
+    background: #10b981;
     color: #0f172a;
   }
 
@@ -1345,6 +1482,8 @@ const topHashtags = Array.from(tagCounts.entries())
   .dialog-foot {
     margin-top: 1rem;
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     justify-content: flex-end;
   }
 </style>
