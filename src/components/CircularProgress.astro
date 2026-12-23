@@ -122,18 +122,20 @@ const offset = circumference - (percentage / 100) * circumference;
 </style>
 
 <script>
-  // Simple script to animate numbers from 0 to target
-  document.addEventListener("DOMContentLoaded", () => {
+  // Simple script to animate numbers from 0 to target (ViewTransitions-safe)
+  function animateCircularCounters() {
     const counters = document.querySelectorAll('.circular-progress .percentage');
     
     counters.forEach(counter => {
+      if ((counter as HTMLElement).dataset.animated === '1') return;
+      (counter as HTMLElement).dataset.animated = '1';
       const target = parseInt(counter.getAttribute('data-target') || '0', 10);
       const duration = 1500; // ms
       const fps = 60;
       const totalFrames = Math.round((duration / 1000) * fps);
       let frame = 0;
       
-      const easeOutQuart = (x) => 1 - Math.pow(1 - x, 4);
+      const easeOutQuart = (x: number) => 1 - Math.pow(1 - x, 4);
 
       const updateCounter = () => {
         frame++;
@@ -153,5 +155,10 @@ const offset = circumference - (percentage / 100) * circumference;
       
       requestAnimationFrame(updateCounter);
     });
-  });
+  }
+
+  document.addEventListener("astro:page-load", animateCircularCounters);
+  if (document.readyState !== "loading") {
+    animateCircularCounters();
+  }
 </script>

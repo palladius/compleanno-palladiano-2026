@@ -58,6 +58,7 @@
 ---
 
 ## 💬 Community & Contacts
+- **Official 50th Birthday Song & Karaoke:** https://palladius.github.io/compleanno-palladiano-2026/karaoke (*"Da Bologna a Zurigo — Montecristo & Fittone"*, Lyria 4)
 - **WhatsApp Announcements Channel:** https://chat.whatsapp.com/BCQDijWNCa45A6srlXpZjo
 - **Telegram Community Group:** https://t.me/+kx-bUGjBoFs0ODlk
 - **Website:** https://palladius.github.io/compleanno-palladiano-2026/

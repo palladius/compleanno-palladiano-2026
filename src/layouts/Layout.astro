@@ -1,4 +1,7 @@
 ---
+import { ViewTransitions } from 'astro:transitions';
+import BirthdayAudioPlayer from '../components/BirthdayAudioPlayer.astro';
+
 interface Props {
   title: string;
   currentPage?: string;
@@ -22,23 +25,32 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&display=swap" rel="stylesheet">
     <title>{title}</title>
+    <ViewTransitions />
     <script is:inline>
       (function() {
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var qLang = (params.get('lang') || '').toLowerCase();
-          var lang = (qLang === 'en' || qLang === 'it') ? qLang : (localStorage.getItem('palladius_lang') || 'it');
-          if (lang !== 'en' && lang !== 'it') lang = 'it';
-          document.documentElement.setAttribute('data-lang', lang);
-          document.documentElement.lang = lang;
-          if (qLang === 'en' || qLang === 'it') {
-            localStorage.setItem('palladius_lang', lang);
-          }
-        } catch (e) {}
+        function applySavedLang() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var qLang = (params.get('lang') || '').toLowerCase();
+            var lang = (qLang === 'en' || qLang === 'it') ? qLang : (localStorage.getItem('palladius_lang') || 'it');
+            if (lang !== 'en' && lang !== 'it') lang = 'it';
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang;
+            if (qLang === 'en' || qLang === 'it') {
+              localStorage.setItem('palladius_lang', lang);
+            }
+          } catch (e) {}
+        }
+        applySavedLang();
+        if (!window.__palladianoLangSwapBound) {
+          window.__palladianoLangSwapBound = true;
+          document.addEventListener('astro:after-swap', applySavedLang);
+        }
       })();
     </script>
   </head>
   <body>
+    <BirthdayAudioPlayer />
     <!-- IMMUTABLE FROSTED GLASS HEADER -->
     <header class="site-header" id="siteHeader">
       <div class="nav-container">
@@ -198,6 +210,11 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
             <span>🎬</span>
             <span>Trailers</span>
           </a>
+          <a href={`${baseUrl}/karaoke`} class={`mobile-link ${currentPage === 'karaoke' ? 'active' : ''}`}>
+            <span>🎤</span>
+            <span lang-it>Inno &amp; Karaoke</span>
+            <span lang-en>Anthem &amp; Karaoke</span>
+          </a>
           <a href={`${baseUrl}/faq`} class={`mobile-link ${currentPage === 'faq' ? 'active' : ''}`}>
             <span>❓</span>
             <span>FAQ</span>
@@ -257,6 +274,7 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
           <a href={`${baseUrl}/contatti`}><span lang-it>Contatti</span><span lang-en>Contact</span></a> •
           <a href={`${baseUrl}/stats`}><span lang-it>Statistiche</span><span lang-en>Stats</span></a> •
           <a href={`${baseUrl}/trailers`}>Trailers 🎬</a> •
+          <a href={`${baseUrl}/karaoke`}>Karaoke 🎤</a> •
           <a href={`${baseUrl}/faq`}>FAQ</a> •
           <a href={whatsappAnnunciUrl} target="_blank" rel="noopener noreferrer">WhatsApp 💬</a> •
           <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram ✈️</a> •
@@ -278,6 +296,10 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
           ? queryLang
           : (localStorage.getItem('palladius_lang') || 'it');
         setLanguage(initialLang === 'en' ? 'en' : 'it', false);
+
+        const headerEl = document.getElementById('siteHeader');
+        if (headerEl && headerEl.dataset.layoutBound === '1') return;
+        if (headerEl) headerEl.dataset.layoutBound = '1';
 
         const btnIt = document.getElementById('btnLangIt');
         const btnEn = document.getElementById('btnLangEn');
@@ -448,18 +470,42 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
             toggleBtn.setAttribute('aria-expanded', String(isOpen));
           });
 
-          document.addEventListener('click', (e) => {
-            if (drawer.classList.contains('open') && !drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
-              closeDrawer();
-            }
-          });
+          if (!window.__palladianoLayoutDocBound) {
+            window.__palladianoLayoutDocBound = true;
+            document.addEventListener('click', (e) => {
+              const curDrawer = document.getElementById('mobileDrawer');
+              const curToggle = document.getElementById('mobileMenuBtn');
+              const curAiPop = document.getElementById('aiPopover');
+              const curAiBtn = document.getElementById('btnAiMenu');
+              if (curDrawer && curToggle && curDrawer.classList.contains('open') && !curDrawer.contains(e.target) && !curToggle.contains(e.target)) {
+                curDrawer.classList.remove('open');
+                curToggle.classList.remove('open');
+                curToggle.setAttribute('aria-expanded', 'false');
+              }
+              if (curAiPop && curAiBtn && !curAiPop.contains(e.target) && e.target !== curAiBtn) {
+                curAiPop.classList.remove('open');
+                curAiBtn.setAttribute('aria-expanded', 'false');
+              }
+            });
 
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-              closeDrawer();
-              closeShareModal();
-            }
-          });
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') {
+                const curDrawer = document.getElementById('mobileDrawer');
+                const curToggle = document.getElementById('mobileMenuBtn');
+                const curModal = document.getElementById('shareModal');
+                if (curDrawer && curToggle) {
+                  curDrawer.classList.remove('open');
+                  curToggle.classList.remove('open');
+                  curToggle.setAttribute('aria-expanded', 'false');
+                }
+                if (curModal) {
+                  curModal.classList.remove('active');
+                  curModal.setAttribute('aria-hidden', 'true');
+                  document.body.style.overflow = '';
+                }
+              }
+            });
+          }
         }
       })();
     </script>

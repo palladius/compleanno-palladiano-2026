@@ -1,9 +1,33 @@
 # Changelog 📝✨
 
-## [1.3.10] - 2026-12-23
+## [1.4.3] - 2026-12-23
 ### Added 🎬🇬🇧🇮🇹
 - **Pulsante bidirezionale «🇬🇧 See it in English» / «🇮🇹 Guardalo in Italiano» nel dock del trailer (`src/pages/index.astro`, `src/layouts/Layout.astro`)**:
   - Nel Cinema Action Dock del player Netflix è ora sempre visibile il bottone dedicato per guardare l'altra versione del trailer (**🇬🇧 See it in English** quando è in riproduzione il video italiano, **🇮🇹 Guardalo in Italiano** quando è in riproduzione il video inglese), sincronizzato con il bottone rapido in topbar e con l'evento `palladius:langchange` (supportati anche `?trailer=it` / `?trailer=en`).
+
+## [1.4.2] - 2026-12-23
+### Fixed 🎤🔧
+- **Fix Karaoke su caricamento diretto (`/karaoke/`) & E2E Playwright (`src/layouts/Layout.astro`, `src/pages/karaoke.astro`, `src/components/BirthdayAudioPlayer.astro`, `scripts/test_karaoke_playwright.py`)**:
+  - Spostato `<BirthdayAudioPlayer />` prima di `<slot />` nel `<body>` di `Layout.astro` (prima `#palladianoGlobalAudio` veniva parsato *dopo* lo script inline di `/karaoke/`, che usciva senza agganciare i listener su hard load).
+  - Aggiunto `data-astro-rerun`, hook `DOMContentLoaded` + `astro:page-load`, supporto `click` + `pointerdown` sulla barra di scrubbing e stage compatto (`46vh`).
+  - Aggiunto e verificato test E2E reale in Chromium (`scripts/test_karaoke_playwright.py`): Play/Pausa, click su strofe, pillole sezioni, barra scrubbing, `←`/`→`/`Spazio`, Party Mode e continuità audio senza reset su `/karaoke/ → /programma/ → /karaoke/`.
+
+## [1.4.1] - 2026-12-23
+### Added 🎨💿
+- **Copertina Album 1:1 (Nano Banana 3 + Character Consistency) & MP3 YT Music-ready (`public/audio/inno_50_palladiano_cover.jpg`, `public/audio/inno_50_palladiano.mp3`)**:
+  - Generata copertina album quadrata 1:1 con Riccardo in giallo oro, calice d'Amarone, Puffin con occhiali, Due Torri di Bologna, lanterne di Dublino e Lago di Zurigo.
+  - Embeddata come `APIC` Type 3 (Front Cover) nell'MP3 insieme a tutti i tag ID3v2.3 completi per **YouTube Music** (`TIT2`, `TPE1`, `TPE2`, `TALB`, `TRCK`, `TDRC`, `TCON`, `USLT` lyrics pulite, `SYLT` 38 righe sincronizzate, `COMM`, `APIC` Type 8 artist).
+  - Integrata nella hero di `/karaoke/` (con pillole di salto rapido alle sezioni e bottone download MP3 YT Music) e come miniatura nel mini-player persistente.
+
+## [1.4.0] - 2026-12-23
+### Added 🎵🎤
+- **Inno Ufficiale del 50° in sottofondo continuo tra tutte le pagine (`src/components/BirthdayAudioPlayer.astro`, `src/layouts/Layout.astro`, `public/audio/inno_50_palladiano.mp3`)**:
+  - Integrata la canzone finale *«Da Bologna a Zurigo (Montecristo & Fittone)»* (generata e rifinita con Google **Lyria 4** 48 kHz stereo).
+  - **Riproduzione continua senza interruzioni** cambiando pagina grazie ad Astro `<ViewTransitions />` + `transition:persist="palladiano-audio"`.
+  - **Partenza automatica con ritardo di 5 secondi** su qualsiasi pagina aperta, con gestione intelligente dell'autoplay policy dei browser (sblocco automatico al primo tap/click + pulse visivo sul pulsante Play) e pausa automatica quando l'overlay Netflix o un video su `/trailers` è in riproduzione.
+- **Pagina `/karaoke/` sincronizzata (`src/pages/karaoke.astro`, `src/data/karaokeLyrics.ts`, `public/audio/inno_50_palladiano.{lrc,srt,txt}`)**:
+  - Teleprompter sincronizzato con Whisper collegato allo stesso `<audio>` persistente (zero doppi flussi audio!), righe cliccabili, barra di scrubbing cliccabile (REW/FF), scorciatoie tastiera (`Spazio`, `←`/`→` ±5s), **Modalità Schermo Festa / TV** e download `.mp3/.lrc/.srt/.txt`.
+- **ViewTransitions compatibility & tests**: Aggiornati `CircularProgress.astro`, `map.astro` e `programma.astro` per inizializzazione sicura con navigazione SPA, aggiornato `COMPLEANNO4AGENTS.md` (preservando il canary dress-code Viola) e aggiunti test TDD in `scripts/test_pages.py`.
 
 ## [1.3.9] - 2026-12-22
 ### Added 🍿

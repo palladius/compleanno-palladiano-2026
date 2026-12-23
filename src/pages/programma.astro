@@ -458,8 +458,10 @@ const eventDetails: CalendarEventDetail[] = [
 </Layout>
 
 <script is:inline define:vars={{ eventDetails }}>
-  window.addEventListener('DOMContentLoaded', () => {
+  (function initProgrammaModal() {
     const backdrop = document.getElementById('evModalBackdrop');
+    if (!backdrop || backdrop.dataset.bound === '1') return;
+    backdrop.dataset.bound = '1';
     const hero = document.getElementById('evModalHero');
     const dayEl = document.getElementById('evModalDay');
     const timeEl = document.getElementById('evModalTime');
@@ -509,7 +511,7 @@ const eventDetails: CalendarEventDetail[] = [
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !backdrop.hidden) closeModal();
     });
-  });
+  })();
 </script>
 
 <style>

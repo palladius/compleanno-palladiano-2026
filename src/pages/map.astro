@@ -130,9 +130,11 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
 
   <!-- MAP CLIENT SCRIPT -->
   <script is:inline define:vars={{ carsData }}>
-    window.addEventListener('DOMContentLoaded', () => {
+    function initPalladiusMap() {
+      const mapEl = document.getElementById('palladiusMap');
+      if (!mapEl || mapEl._leaflet_id) return;
       if (typeof L === 'undefined') {
-        console.error('Leaflet not loaded');
+        setTimeout(initPalladiusMap, 120);
         return;
       }
 
@@ -276,7 +278,12 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
           smoothFactor: 1
         }).addTo(map);
       });
-    });
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initPalladiusMap, { once: true });
+    } else {
+      initPalladiusMap();
+    }
   </script>
 </Layout>
 
