@@ -192,10 +192,11 @@ const dishes = [
 ---
 
 <Layout title="50 Sfumature di Giallo | Il 50° Compleanno Palladiano 💛" currentPage="home">
-  <!-- NETFLIX-STYLE 16:9 AUTOPLAY INTRO OVERLAY: FENDINEBBIA PALLADIANO -->
+  <!-- NETFLIX-STYLE 16:9 AUTOPLAY INTRO OVERLAY: IT (FENDINEBBIA) & EN (50 SHADES OF YELLOW) -->
   <div
     id="netflixTrailerOverlay"
     class="nf-overlay"
+    data-video-lang="it"
     role="dialog"
     aria-modal="true"
     aria-label="Trailer Fendinebbia Palladiano"
@@ -209,9 +210,9 @@ const dishes = [
           <span class="nf-n-badge" aria-hidden="true">P</span>
           <span class="nf-originals">PALLADIUS ORIGINALS</span>
           <span class="nf-sep">•</span>
-          <span class="nf-film-title">
-            <span lang-it>Fendinebbia Palladiano</span>
-            <span lang-en>Palladian Fog-Lights</span>
+          <span class="nf-film-title" id="nfFilmTitle">
+            <span class="nf-title-it">Fendinebbia Palladiano 🇮🇹</span>
+            <span class="nf-title-en">50 Shades of Yellow 🇬🇧</span>
           </span>
           <span class="nf-tag-pill">AI SLOP 16:9</span>
         </div>
@@ -229,13 +230,15 @@ const dishes = [
       <div class="nf-video-frame" id="nfVideoFrame">
         <video
           id="nfTrailerVideo"
-          src={`${baseUrl}/videos/swarm/fendinebbia_palladiano_16x9.mp4`}
+          data-src-it={`${baseUrl}/videos/swarm/fendinebbia_palladiano_16x9.mp4`}
+          data-poster-it={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
+          data-src-en={`${baseUrl}/videos/swarm/fifty_shades_of_yellow_en_16x9.mp4`}
+          data-poster-en={`${baseUrl}/videos/swarm/fifty_shades_of_yellow_en_poster.jpg`}
           poster={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
-          autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
           class="nf-video"
         ></video>
         <div class="nf-sound-hint" id="nfSoundHint">
@@ -254,6 +257,10 @@ const dishes = [
             <span id="nfSoundIcon">🔊</span>
             <span id="nfSoundTextIt" lang-it>Attiva Audio</span>
             <span id="nfSoundTextEn" lang-en>Turn Sound On</span>
+          </button>
+          <button type="button" class="nf-btn-lang-switch" id="nfLangSwitchBtn" title="Switch trailer language / Cambia lingua trailer">
+            <span class="nf-switch-to-en">🇬🇧 See it in English</span>
+            <span class="nf-switch-to-it">🇮🇹 Guardalo in Italiano</span>
           </button>
           <span class="nf-meta-chip">HD 16:9</span>
           <span class="nf-meta-chip">
@@ -390,8 +397,8 @@ const dishes = [
           <span lang-en>💛 Dress Code: Canary Yellow</span>
         </a>
         <button type="button" id="btnReplayTrailer" class="btn btn-trailer-replay">
-          <span lang-it>🎬 Trailer: Fendinebbia (16:9)</span>
-          <span lang-en>🎬 Watch Trailer: Fendinebbia (16:9)</span>
+          <span lang-it>🎬 Trailer: Fendinebbia (🇮🇹 / 🇬🇧)</span>
+          <span lang-en>🎬 Watch Trailer: 50 Shades of Yellow (🇬🇧 / 🇮🇹)</span>
         </button>
       </div>
 
@@ -969,7 +976,7 @@ const dishes = [
       }
     });
 
-    // Netflix-style 16:9 Autoplay Intro Overlay (Fendinebbia Palladiano)
+    // Netflix-style 16:9 Autoplay Intro Overlay (IT: Fendinebbia / EN: 50 Shades of Yellow)
     const nfOverlay = document.getElementById('netflixTrailerOverlay');
     const nfBackdrop = document.getElementById('nfBackdrop');
     const nfVideo = document.getElementById('nfTrailerVideo');
@@ -980,8 +987,17 @@ const dishes = [
     const nfCloseX = document.getElementById('nfCloseX');
     const nfSoundBtn = document.getElementById('nfSoundBtn');
     const nfTopMuteBtn = document.getElementById('nfTopMuteBtn');
+    const nfLangSwitchBtn = document.getElementById('nfLangSwitchBtn');
     const btnReplayTrailer = document.getElementById('btnReplayTrailer');
     const NF_SESSION_KEY = 'palladius_fendinebbia_dismissed_v1';
+
+    function getSiteLang() {
+      try {
+        const qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+        if (qLang === 'en' || qLang === 'it') return qLang;
+      } catch (e) {}
+      return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'it';
+    }
 
     function syncNfMuteUi() {
       if (!nfVideo) return;
@@ -1004,6 +1020,46 @@ const dishes = [
       if (nfSoundHint) nfSoundHint.classList.toggle('hidden', !isMuted);
     }
 
+    function setNfVideoLang(lang, options = {}) {
+      if (!nfOverlay || !nfVideo) return;
+      const videoLang = lang === 'en' ? 'en' : 'it';
+      const unmute = Boolean(options.unmute);
+      const autoplay = options.autoplay !== false;
+
+      nfOverlay.setAttribute('data-video-lang', videoLang);
+      nfOverlay.setAttribute(
+        'aria-label',
+        videoLang === 'en' ? 'Trailer 50 Shades of Yellow (English)' : 'Trailer Fendinebbia Palladiano (Italiano)'
+      );
+
+      const targetSrc = nfVideo.getAttribute(videoLang === 'en' ? 'data-src-en' : 'data-src-it');
+      const targetPoster = nfVideo.getAttribute(videoLang === 'en' ? 'data-poster-en' : 'data-poster-it');
+      const prevLang = nfVideo.getAttribute('data-loaded-lang');
+
+      if (targetPoster) nfVideo.poster = targetPoster;
+      if (targetSrc && prevLang !== videoLang) {
+        nfVideo.src = targetSrc;
+        nfVideo.setAttribute('data-loaded-lang', videoLang);
+        nfVideo.load();
+      }
+
+      if (nfProgressFill) nfProgressFill.style.width = '0%';
+      nfVideo.muted = !unmute;
+      try { nfVideo.currentTime = 0; } catch (e) {}
+
+      if (autoplay) {
+        const p = nfVideo.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            nfVideo.muted = true;
+            nfVideo.play().catch(() => {});
+            syncNfMuteUi();
+          });
+        }
+      }
+      syncNfMuteUi();
+    }
+
     function toggleNfMute() {
       if (!nfVideo) return;
       nfVideo.muted = !nfVideo.muted;
@@ -1013,25 +1069,14 @@ const dishes = [
       syncNfMuteUi();
     }
 
-    function openNetflixTrailer(unmute) {
+    function openNetflixTrailer(unmute, forcedLang) {
       if (!nfOverlay) return;
+      const targetLang = (forcedLang === 'en' || forcedLang === 'it') ? forcedLang : getSiteLang();
       nfOverlay.classList.remove('closing');
       nfOverlay.classList.add('active');
       nfOverlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      if (nfVideo) {
-        nfVideo.muted = !unmute;
-        nfVideo.currentTime = 0;
-        const p = nfVideo.play();
-        if (p !== undefined) {
-          p.catch(() => {
-            nfVideo.muted = true;
-            nfVideo.play().catch(() => {});
-            syncNfMuteUi();
-          });
-        }
-        syncNfMuteUi();
-      }
+      setNfVideoLang(targetLang, { autoplay: true, unmute });
     }
 
     function dismissNetflixTrailer() {
@@ -1075,17 +1120,36 @@ const dishes = [
     if (nfBackdrop) nfBackdrop.addEventListener('click', dismissNetflixTrailer);
     if (nfSoundBtn) nfSoundBtn.addEventListener('click', toggleNfMute);
     if (nfTopMuteBtn) nfTopMuteBtn.addEventListener('click', toggleNfMute);
+    if (nfLangSwitchBtn) {
+      nfLangSwitchBtn.addEventListener('click', () => {
+        const currentVideoLang = nfOverlay ? nfOverlay.getAttribute('data-video-lang') : 'it';
+        const nextLang = currentVideoLang === 'en' ? 'it' : 'en';
+        setNfVideoLang(nextLang, { autoplay: true, unmute: true });
+      });
+    }
     if (btnReplayTrailer) btnReplayTrailer.addEventListener('click', () => openNetflixTrailer(true));
 
-    // Auto-open on first visit in session (or if ?trailer=1 is passed)
+    // Sync trailer language if user switches site language in header while overlay is open
+    window.addEventListener('palladius:langchange', (e) => {
+      const nextLang = e && e.detail && e.detail.lang === 'en' ? 'en' : 'it';
+      if (nfOverlay && nfOverlay.classList.contains('active')) {
+        setNfVideoLang(nextLang, { autoplay: true, unmute: nfVideo ? !nfVideo.muted : false });
+      }
+    });
+
+    // Auto-open on first visit in session (or if ?trailer=1 / ?trailer=en / ?trailer=it is passed)
     (function initNetflixIntro() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const forceTrailer = params.get('trailer') === '1';
-        const skipTrailer = params.get('trailer') === '0';
+        const trailerParam = (params.get('trailer') || '').toLowerCase();
+        const forcedLang = (trailerParam === 'en' || trailerParam === 'it') ? trailerParam : null;
+        const forceTrailer = trailerParam === '1' || Boolean(forcedLang);
+        const skipTrailer = trailerParam === '0';
         const alreadyDismissed = sessionStorage.getItem(NF_SESSION_KEY) === '1';
         if (!skipTrailer && (forceTrailer || !alreadyDismissed)) {
-          openNetflixTrailer(false);
+          openNetflixTrailer(false, forcedLang);
+        } else {
+          setNfVideoLang(getSiteLang(), { autoplay: false, unmute: false });
         }
       } catch (e) {
         openNetflixTrailer(false);
@@ -2428,6 +2492,39 @@ const dishes = [
     transform: translateY(-1px);
   }
 
+  .nf-overlay[data-video-lang="it"] .nf-title-en,
+  .nf-overlay[data-video-lang="it"] .nf-switch-to-it {
+    display: none;
+  }
+
+  .nf-overlay[data-video-lang="en"] .nf-title-it,
+  .nf-overlay[data-video-lang="en"] .nf-switch-to-en {
+    display: none;
+  }
+
+  .nf-btn-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.05rem;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    background: rgba(56, 189, 248, 0.14);
+    color: #e0f2fe;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nf-btn-lang-switch:hover {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: #7dd3fc;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+  }
+
   .nf-meta-chip {
     font-size: 0.76rem;
     font-weight: 600;
@@ -2496,7 +2593,7 @@ const dishes = [
     .nf-dock-left {
       justify-content: center;
     }
-    .nf-btn-sound, .nf-btn-dismiss {
+    .nf-btn-sound, .nf-btn-lang-switch, .nf-btn-dismiss {
       width: 100%;
       justify-content: center;
       font-size: 0.88rem;

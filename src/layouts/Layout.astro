@@ -316,6 +316,10 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
               itBtn.classList.remove('active');
             }
           }
+
+          try {
+            window.dispatchEvent(new CustomEvent('palladius:langchange', { detail: { lang } }));
+          } catch (e) {}
         }
 
         

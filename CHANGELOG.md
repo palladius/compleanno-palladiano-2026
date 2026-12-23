@@ -1,5 +1,12 @@
 # Changelog 📝✨
 
+## [1.3.7] - 2026-12-23
+### Added 🎬🇬🇧🇮🇹
+- **Trailer bilingue IT/EN in Homepage (`src/pages/index.astro`, `public/videos/swarm/`)**:
+  - Aggiunti `fifty_shades_of_yellow_en_16x9.mp4` (da `video/swarm/idea-5-english_final.mp4`) e il poster `fifty_shades_of_yellow_en_poster.jpg`.
+  - Apertura automatica del video italiano (*Fendinebbia Palladiano*) quando il sito è in italiano e del video inglese (*50 Shades of Yellow*) quando il sito è aperto in inglese (`?lang=en` o selettore lingua).
+  - Bottone interattivo nel dock del trailer per passare istantaneamente dall'una all'altra versione (**🇬🇧 See it in English** ↔ **🇮🇹 Guardalo in Italiano**), con sincronizzazione dell'evento `palladius:langchange` da `Layout.astro` e test di regressione aggiornati in `scripts/test_pages.py`.
+
 ## [1.3.6] - 2026-12-22
 ### Changed 🎙️
 - **Audio & sottotitoli *La Salama da Sugo* (`video/swarm/`)**: Sostituito il VO di Scena 2 con «Ma va a caghèr!» (accento grave aperto sulla `è`, zero *"cagar"*) + «sua maestà, la salama da sugo!» (pronuncia pulita #1) e rigenerati `idea-2-salama_v2_final.mp4`, `idea-2-salama_v2_vertical_9x16.mp4` (con sottotitolo aggiornato) e `compleanno_palladiano_50_interleaved_it.mp4`.
