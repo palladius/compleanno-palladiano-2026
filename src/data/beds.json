@@ -406,31 +406,12 @@
     {
       "id": "DOSSI-P2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Disponibile",
-      "room_type": "1 Piazza e Mezzo (1-2)",
-      "short_type": "Piazza e Mezzo (2)",
-      "compact_label": "",
-      "stay_notes": [],
-      "capacity": 2,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
-      "check_in": "2026-12-29",
-      "check_out": "2026-12-30",
-      "nights": 1,
-      "has_early_arrival": false,
-      "occupants": []
-    },
-    {
-      "id": "DOSSI-P3",
-      "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 3 (Di Fronte) • Erin (dal 28)",
+      "room_name": "Piazza e Mezzo 2 (Di Fronte) • Erin (dal 28)",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
       "compact_label": "Erin",
       "stay_notes": [
-        "dal 28",
-        "può condividere se serve"
+        "dal 28"
       ],
       "capacity": 2,
       "occupied": 1,
@@ -450,6 +431,24 @@
           "stay_label": "dal 28"
         }
       ]
+    },
+    {
+      "id": "DOSSI-P3",
+      "structure": "Ristorante Ai Dossi",
+      "room_name": "Piazza e Mezzo 3 (Di Fronte) • Disponibile / Appoggio",
+      "room_type": "1 Piazza e Mezzo (1-2)",
+      "short_type": "Piazza e Mezzo (2)",
+      "compact_label": "",
+      "stay_notes": [],
+      "capacity": 2,
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
+      "check_in": "2026-12-29",
+      "check_out": "2026-12-30",
+      "nights": 1,
+      "has_early_arrival": false,
+      "occupants": []
     },
     {
       "id": "DOSSI-P4",

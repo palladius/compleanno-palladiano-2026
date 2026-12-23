@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parent.parent
 DIST = REPO / "dist"
 BASE = "/compleanno-palladiano-2026"
 LIVE_URL = "https://palladius.github.io" + BASE
-PAGES = ["", "dormire", "map", "invitati", "letti", "programma", "stats", "contatti"]
+PAGES = ["", "dormire", "map", "invitati", "letti", "programma", "stats", "contatti", "trailers"]
 
 
 @pytest.fixture(scope="session")
@@ -174,17 +174,35 @@ def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
     html = _page(dist, "")
     assert "netflixTrailerOverlay" in html
     assert "fendinebbia_palladiano_16x9.mp4" in html
-    assert "fifty_shades_of_yellow_en_16x9.mp4" in html
-    assert "nfLangSwitchBtn" in html
+    assert "50_shades_of_yellow_en_16x9.mp4" in html
     assert "See it in English" in html
     assert "Guardalo in Italiano" in html
     assert "Rimuovi questa ciofeca, voglio vedere il sito" in html
     assert "Enough with this bloody slop.. wanna see the real thing" in html
     assert "btnReplayTrailer" in html
+    assert "nfLangSwitchBtn" in html
+    assert "openNetflixTrailer(!forceMuted)" in html
     assert (dist / "videos" / "swarm" / "fendinebbia_palladiano_16x9.mp4").exists()
     assert (dist / "videos" / "swarm" / "fendinebbia_poster.jpg").exists()
-    assert (dist / "videos" / "swarm" / "fifty_shades_of_yellow_en_16x9.mp4").exists()
-    assert (dist / "videos" / "swarm" / "fifty_shades_of_yellow_en_poster.jpg").exists()
+    assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_16x9.mp4").exists()
+    assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_poster.jpg").exists()
+
+
+def test_trailers_page_has_netflix_it_and_en_sections(dist):
+    html = _page(dist, "trailers")
+    assert "🇮🇹 Italiano</h2>" in html
+    assert "🇬🇧 Inglese</h2>" in html
+    for slug_file in [
+        "fendinebbia_palladiano_16x9.mp4",
+        "idea-2-salama_v2_final.mp4",
+        "idea-3-luisona_final.mp4",
+        "idea-4-giallo50_final.mp4",
+        "compleanno_palladiano_50_interleaved_it.mp4",
+        "compleanno_palladiano_50_supercut.mp4",
+        "50_shades_of_yellow_en_16x9.mp4",
+        "riccardo_birthday_action_trailer.mp4",
+    ]:
+        assert slug_file in html
 
 
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")

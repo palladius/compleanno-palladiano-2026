@@ -1,11 +1,21 @@
 # Changelog 📝✨
 
-## [1.3.7] - 2026-12-23
+## [1.3.10] - 2026-12-23
 ### Added 🎬🇬🇧🇮🇹
-- **Trailer bilingue IT/EN in Homepage (`src/pages/index.astro`, `public/videos/swarm/`)**:
-  - Aggiunti `fifty_shades_of_yellow_en_16x9.mp4` (da `video/swarm/idea-5-english_final.mp4`) e il poster `fifty_shades_of_yellow_en_poster.jpg`.
-  - Apertura automatica del video italiano (*Fendinebbia Palladiano*) quando il sito è in italiano e del video inglese (*50 Shades of Yellow*) quando il sito è aperto in inglese (`?lang=en` o selettore lingua).
-  - Bottone interattivo nel dock del trailer per passare istantaneamente dall'una all'altra versione (**🇬🇧 See it in English** ↔ **🇮🇹 Guardalo in Italiano**), con sincronizzazione dell'evento `palladius:langchange` da `Layout.astro` e test di regressione aggiornati in `scripts/test_pages.py`.
+- **Pulsante bidirezionale «🇬🇧 See it in English» / «🇮🇹 Guardalo in Italiano» nel dock del trailer (`src/pages/index.astro`, `src/layouts/Layout.astro`)**:
+  - Nel Cinema Action Dock del player Netflix è ora sempre visibile il bottone dedicato per guardare l'altra versione del trailer (**🇬🇧 See it in English** quando è in riproduzione il video italiano, **🇮🇹 Guardalo in Italiano** quando è in riproduzione il video inglese), sincronizzato con il bottone rapido in topbar e con l'evento `palladius:langchange` (supportati anche `?trailer=it` / `?trailer=en`).
+
+## [1.3.9] - 2026-12-22
+### Added 🍿
+- **Pagina `/trailers/` stile Netflix (`src/pages/trailers.astro`)**: Galleria minimalista (*less is more*: solo video 16:9 + titolo, zero descrizioni) divisa in due `<h2>` (**🇮🇹 Italiano** con 12 trailer e **🇬🇧 Inglese** con 2 trailer), anteprima silenziosa al passaggio del mouse e lightbox 16:9 con audio al click. Link aggiunti nel drawer e footer (`src/layouts/Layout.astro`) + test TDD (`scripts/test_pages.py`).
+
+## [1.3.8] - 2026-12-22
+### Added 🇬🇧
+- **Trailer Netflix bilingue IT / EN (`src/pages/index.astro`, `public/videos/swarm/50_shades_of_yellow_en_16x9.mp4`)**: Quando il sito è in inglese (`?lang=en` o toggle `🇬🇧`), l'overlay Netflix riproduce automaticamente **«50 Shades of Yellow — International Edition»** (`idea-5-english_final.mp4`), mentre in italiano riproduce **«Fendinebbia Palladiano»**. Aggiunto anche il pulsante rapido `🇬🇧 EN / 🇮🇹 IT` nella barra superiore del player per cambiare lingua e trailer live.
+
+## [1.3.7] - 2026-12-22
+### Changed 🔊
+- **Netflix Trailer Autoplay con `audio=true` di default (`src/pages/index.astro`)**: Il trailer *Fendinebbia Palladiano* ora tenta subito la riproduzione con audio attivo (`muted=false`, override con `?audio=0` / `?muted=1`) e fa fallback istantaneo a `muted` solo se il browser blocca l'autoplay sonoro (`NotAllowedError`), evitando che il video resti bloccato.
 
 ## [1.3.6] - 2026-12-22
 ### Changed 🎙️

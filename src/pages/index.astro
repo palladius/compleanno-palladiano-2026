@@ -217,6 +217,10 @@ const dishes = [
           <span class="nf-tag-pill">AI SLOP 16:9</span>
         </div>
         <div class="nf-topbar-right">
+          <button type="button" class="nf-icon-btn" id="nfTopLangSwitchBtn" title="Cambia lingua trailer IT / EN">
+            <span class="nf-switch-to-en">🇬🇧 EN</span>
+            <span class="nf-switch-to-it">🇮🇹 IT</span>
+          </button>
           <button type="button" class="nf-icon-btn" id="nfTopMuteBtn" title="Attiva/Disattiva audio / Toggle audio">
             <span class="nf-mute-icon" id="nfTopMuteIcon">🔇</span>
             <span class="nf-mute-lbl" id="nfTopMuteLblIt" lang-it>Audio OFF</span>
@@ -232,10 +236,9 @@ const dishes = [
           id="nfTrailerVideo"
           data-src-it={`${baseUrl}/videos/swarm/fendinebbia_palladiano_16x9.mp4`}
           data-poster-it={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
-          data-src-en={`${baseUrl}/videos/swarm/fifty_shades_of_yellow_en_16x9.mp4`}
-          data-poster-en={`${baseUrl}/videos/swarm/fifty_shades_of_yellow_en_poster.jpg`}
+          data-src-en={`${baseUrl}/videos/swarm/50_shades_of_yellow_en_16x9.mp4`}
+          data-poster-en={`${baseUrl}/videos/swarm/50_shades_of_yellow_en_poster.jpg`}
           poster={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
-          muted
           loop
           playsinline
           preload="metadata"
@@ -398,7 +401,7 @@ const dishes = [
         </a>
         <button type="button" id="btnReplayTrailer" class="btn btn-trailer-replay">
           <span lang-it>🎬 Trailer: Fendinebbia (🇮🇹 / 🇬🇧)</span>
-          <span lang-en>🎬 Watch Trailer: 50 Shades of Yellow (🇬🇧 / 🇮🇹)</span>
+          <span lang-en>🎬 Trailer: 50 Shades of Yellow (🇬🇧 / 🇮🇹)</span>
         </button>
       </div>
 
@@ -987,6 +990,7 @@ const dishes = [
     const nfCloseX = document.getElementById('nfCloseX');
     const nfSoundBtn = document.getElementById('nfSoundBtn');
     const nfTopMuteBtn = document.getElementById('nfTopMuteBtn');
+    const nfTopLangSwitchBtn = document.getElementById('nfTopLangSwitchBtn');
     const nfLangSwitchBtn = document.getElementById('nfLangSwitchBtn');
     const btnReplayTrailer = document.getElementById('btnReplayTrailer');
     const NF_SESSION_KEY = 'palladius_fendinebbia_dismissed_v1';
@@ -1120,13 +1124,14 @@ const dishes = [
     if (nfBackdrop) nfBackdrop.addEventListener('click', dismissNetflixTrailer);
     if (nfSoundBtn) nfSoundBtn.addEventListener('click', toggleNfMute);
     if (nfTopMuteBtn) nfTopMuteBtn.addEventListener('click', toggleNfMute);
-    if (nfLangSwitchBtn) {
-      nfLangSwitchBtn.addEventListener('click', () => {
-        const currentVideoLang = nfOverlay ? nfOverlay.getAttribute('data-video-lang') : 'it';
-        const nextLang = currentVideoLang === 'en' ? 'it' : 'en';
-        setNfVideoLang(nextLang, { autoplay: true, unmute: true });
-      });
+    function switchNfTrailerLanguage() {
+      const currentVideoLang = nfOverlay ? nfOverlay.getAttribute('data-video-lang') : 'it';
+      const nextLang = currentVideoLang === 'en' ? 'it' : 'en';
+      setNfVideoLang(nextLang, { autoplay: true, unmute: true });
     }
+
+    if (nfLangSwitchBtn) nfLangSwitchBtn.addEventListener('click', switchNfTrailerLanguage);
+    if (nfTopLangSwitchBtn) nfTopLangSwitchBtn.addEventListener('click', switchNfTrailerLanguage);
     if (btnReplayTrailer) btnReplayTrailer.addEventListener('click', () => openNetflixTrailer(true));
 
     // Sync trailer language if user switches site language in header while overlay is open
@@ -1137,7 +1142,7 @@ const dishes = [
       }
     });
 
-    // Auto-open on first visit in session (or if ?trailer=1 / ?trailer=en / ?trailer=it is passed)
+    // Auto-open on first visit in session (or if ?trailer=1 / ?trailer=en / ?trailer=it is passed), trying audio=true by default
     (function initNetflixIntro() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -1145,14 +1150,19 @@ const dishes = [
         const forcedLang = (trailerParam === 'en' || trailerParam === 'it') ? trailerParam : null;
         const forceTrailer = trailerParam === '1' || Boolean(forcedLang);
         const skipTrailer = trailerParam === '0';
+        const forceMuted = params.get('audio') === '0' || params.get('muted') === '1';
         const alreadyDismissed = sessionStorage.getItem(NF_SESSION_KEY) === '1';
         if (!skipTrailer && (forceTrailer || !alreadyDismissed)) {
-          openNetflixTrailer(false, forcedLang);
+          if (forcedLang) {
+            openNetflixTrailer(!forceMuted, forcedLang);
+          } else {
+            openNetflixTrailer(!forceMuted);
+          }
         } else {
           setNfVideoLang(getSiteLang(), { autoplay: false, unmute: false });
         }
       } catch (e) {
-        openNetflixTrailer(false);
+        openNetflixTrailer(true);
       }
     })();
 </script>
