@@ -149,27 +149,30 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
     </div>
   </main>
 
-  <script is:inline define:vars={{ karaokeLines: KARAOKE_LINES }}>
+  <script is:inline data-astro-rerun define:vars={{ karaokeLines: KARAOKE_LINES }}>
     (function () {
-      const audio = document.getElementById('palladianoGlobalAudio');
-      const pageEl = document.getElementById('karaokePage');
-      const stageEl = document.getElementById('karaokeStage');
-      const playBtn = document.getElementById('kPlayBtn');
-      const playLabel = document.getElementById('kPlayLabel');
-      const rewBtn = document.getElementById('kRewBtn');
-      const fwdBtn = document.getElementById('kFwdBtn');
-      const restartBtn = document.getElementById('kRestartBtn');
-      const muteBtn = document.getElementById('kMuteBtn');
-      const muteIcon = document.getElementById('kMuteIcon');
-      const partyBtn = document.getElementById('btnPartyMode');
-      const progressBar = document.getElementById('kProgressBar');
-      const progressFill = document.getElementById('kProgressFill');
-      const progressThumb = document.getElementById('kProgressThumb');
-      const curTimeEl = document.getElementById('kCurrentTime');
-      const totTimeEl = document.getElementById('kTotalTime');
-      const lineEls = Array.from(document.querySelectorAll('.k-line[data-time]'));
+      function initKaraokePage() {
+        const audio = document.getElementById('palladianoGlobalAudio');
+        const pageEl = document.getElementById('karaokePage');
+        const stageEl = document.getElementById('karaokeStage');
+        const playBtn = document.getElementById('kPlayBtn');
+        const playLabel = document.getElementById('kPlayLabel');
+        const rewBtn = document.getElementById('kRewBtn');
+        const fwdBtn = document.getElementById('kFwdBtn');
+        const restartBtn = document.getElementById('kRestartBtn');
+        const muteBtn = document.getElementById('kMuteBtn');
+        const muteIcon = document.getElementById('kMuteIcon');
+        const partyBtn = document.getElementById('btnPartyMode');
+        const progressBar = document.getElementById('kProgressBar');
+        const progressFill = document.getElementById('kProgressFill');
+        const progressThumb = document.getElementById('kProgressThumb');
+        const curTimeEl = document.getElementById('kCurrentTime');
+        const totTimeEl = document.getElementById('kTotalTime');
+        const lineEls = Array.from(document.querySelectorAll('.k-line[data-time]'));
 
-      if (!audio || !stageEl || !lineEls.length) return;
+        if (!audio || !stageEl || !lineEls.length) return;
+        if (stageEl.dataset.karaokeBound === '1') return;
+        stageEl.dataset.karaokeBound = '1';
 
       let activeIdx = -1;
       let rafId = null;
@@ -308,6 +311,9 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
           dragging = true;
           scrubAt(e.clientX);
         });
+        progressBar.addEventListener('click', (e) => {
+          scrubAt(e.clientX);
+        });
         window.addEventListener('pointermove', (e) => {
           if (dragging) scrubAt(e.clientX);
         });
@@ -343,8 +349,16 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
       }
       document.addEventListener('keydown', onKeyDown);
 
-      updateTeleprompter(true);
-      rafId = requestAnimationFrame(tick);
+        updateTeleprompter(true);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initKaraokePage, { once: true });
+      } else {
+        initKaraokePage();
+      }
+      document.addEventListener('astro:page-load', initKaraokePage);
     })();
   </script>
 </Layout>
@@ -511,7 +525,7 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
 
   .karaoke-stage {
     position: relative;
-    height: min(56vh, 470px);
+    height: min(46vh, 390px);
     overflow-y: auto;
     scroll-behavior: smooth;
     background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.1), rgba(15, 23, 42, 0.92));

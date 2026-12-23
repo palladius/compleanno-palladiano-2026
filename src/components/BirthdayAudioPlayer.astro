@@ -349,7 +349,11 @@ const karaokeUrl = `${baseUrl}/karaoke`;
         if (sessionStorage.getItem(MINIMIZED_KEY) === '1') setMinimized(true);
       } catch (e) {}
 
-      audio.addEventListener('play', syncUi);
+      audio.addEventListener('play', () => {
+        clearTimers();
+        waitingForGesture = false;
+        syncUi();
+      });
       audio.addEventListener('pause', syncUi);
       audio.addEventListener('timeupdate', syncUi);
       audio.addEventListener('loadedmetadata', syncUi);
@@ -365,7 +369,11 @@ const karaokeUrl = `${baseUrl}/karaoke`;
       }
 
       document.addEventListener('astro:page-load', onPageReady);
-      onPageReady();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onPageReady, { once: true });
+      } else {
+        onPageReady();
+      }
     })();
   </script>
 </div>

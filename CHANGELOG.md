@@ -1,5 +1,12 @@
 # Changelog 📝✨
 
+## [1.4.2] - 2026-12-23
+### Fixed 🎤🔧
+- **Fix Karaoke su caricamento diretto (`/karaoke/`) & E2E Playwright (`src/layouts/Layout.astro`, `src/pages/karaoke.astro`, `src/components/BirthdayAudioPlayer.astro`, `scripts/test_karaoke_playwright.py`)**:
+  - Spostato `<BirthdayAudioPlayer />` prima di `<slot />` nel `<body>` di `Layout.astro` (prima `#palladianoGlobalAudio` veniva parsato *dopo* lo script inline di `/karaoke/`, che usciva senza agganciare i listener su hard load).
+  - Aggiunto `data-astro-rerun`, hook `DOMContentLoaded` + `astro:page-load`, supporto `click` + `pointerdown` sulla barra di scrubbing e stage compatto (`46vh`).
+  - Aggiunto e verificato test E2E reale in Chromium (`scripts/test_karaoke_playwright.py`): Play/Pausa, click su strofe, pillole sezioni, barra scrubbing, `←`/`→`/`Spazio`, Party Mode e continuità audio senza reset su `/karaoke/ → /programma/ → /karaoke/`.
+
 ## [1.4.1] - 2026-12-23
 ### Added 🎨💿
 - **Copertina Album 1:1 (Nano Banana 3 + Character Consistency) & MP3 YT Music-ready (`public/audio/inno_50_palladiano_cover.jpg`, `public/audio/inno_50_palladiano.mp3`)**:
