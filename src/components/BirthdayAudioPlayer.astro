@@ -1,0 +1,570 @@
+---
+const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
+const audioSrc = `${baseUrl}/audio/inno_50_palladiano.mp3`;
+const karaokeUrl = `${baseUrl}/karaoke`;
+---
+
+<div
+  id="palladianoAudioDock"
+  class="bg-audio-dock"
+  transition:persist="palladiano-audio"
+  data-base-url={baseUrl}
+  data-karaoke-url={karaokeUrl}
+  role="region"
+  aria-label="Inno del 50° Compleanno Palladiano"
+>
+  <audio id="palladianoGlobalAudio" preload="metadata" loop>
+    <source src={audioSrc} type="audio/mpeg" />
+  </audio>
+
+  <!-- EXPANDED PILL -->
+  <div class="bg-audio-pill" id="bgAudioPill">
+    <button
+      type="button"
+      class="bg-audio-play"
+      id="bgAudioPlayBtn"
+      title="Play / Pausa Inno 50°"
+      aria-label="Play / Pausa Inno 50°"
+    >
+      <span id="bgAudioPlayIcon">▶</span>
+    </button>
+
+    <div class="bg-audio-meta">
+      <div class="bg-audio-top-row">
+        <span class="bg-audio-title">
+          <span lang-it>🎂 Inno 50°</span>
+          <span lang-en>🎂 50th Anthem</span>
+        </span>
+        <span class="bg-audio-status" id="bgAudioStatus">
+          <span lang-it>parte tra 5s…</span>
+          <span lang-en>starts in 5s…</span>
+        </span>
+        <span class="bg-audio-time" id="bgAudioTime">0:00 / 2:25</span>
+      </div>
+      <div
+        class="bg-audio-seek"
+        id="bgAudioSeek"
+        role="slider"
+        aria-label="Avanzamento canzone"
+        aria-valuemin="0"
+        aria-valuemax="145"
+        aria-valuenow="0"
+        tabindex="0"
+      >
+        <div class="bg-audio-seek-fill" id="bgAudioSeekFill"></div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="bg-audio-icon-btn"
+      id="bgAudioMuteBtn"
+      title="Muto / Audio"
+      aria-label="Muto / Audio"
+    >
+      <span id="bgAudioMuteIcon">🔊</span>
+    </button>
+
+    <a
+      href={karaokeUrl}
+      class="bg-audio-karaoke-btn"
+      title="Apri Karaoke sincronizzato"
+      aria-label="Apri Karaoke sincronizzato"
+    >
+      <span>🎤</span>
+      <span class="bg-audio-karaoke-lbl">Karaoke</span>
+    </a>
+
+    <button
+      type="button"
+      class="bg-audio-icon-btn bg-audio-min-btn"
+      id="bgAudioMinBtn"
+      title="Riduci a icona"
+      aria-label="Riduci a icona"
+    >
+      ▾
+    </button>
+  </div>
+
+  <!-- MINIMIZED FLOATING DISC -->
+  <button
+    type="button"
+    class="bg-audio-mini-fab"
+    id="bgAudioMiniFab"
+    title="Apri player Inno 50°"
+    aria-label="Apri player Inno 50°"
+    hidden
+  >
+    <span class="mini-fab-icon" id="bgAudioMiniIcon">🎵</span>
+  </button>
+
+  <script is:inline>
+    (function () {
+      if (window.__palladianoAudioInit) return;
+      window.__palladianoAudioInit = true;
+
+      const USER_PAUSED_KEY = 'palladiano_bgm_user_paused_v1';
+      const MINIMIZED_KEY = 'palladiano_bgm_minimized_v1';
+      const AUTOSTART_DELAY_MS = 5000;
+
+      const dock = document.getElementById('palladianoAudioDock');
+      const audio = document.getElementById('palladianoGlobalAudio');
+      const pill = document.getElementById('bgAudioPill');
+      const playBtn = document.getElementById('bgAudioPlayBtn');
+      const playIcon = document.getElementById('bgAudioPlayIcon');
+      const statusEl = document.getElementById('bgAudioStatus');
+      const timeEl = document.getElementById('bgAudioTime');
+      const seekBar = document.getElementById('bgAudioSeek');
+      const seekFill = document.getElementById('bgAudioSeekFill');
+      const muteBtn = document.getElementById('bgAudioMuteBtn');
+      const muteIcon = document.getElementById('bgAudioMuteIcon');
+      const minBtn = document.getElementById('bgAudioMinBtn');
+      const miniFab = document.getElementById('bgAudioMiniFab');
+      const miniIcon = document.getElementById('bgAudioMiniIcon');
+
+      if (!dock || !audio) return;
+
+      audio.volume = 0.72;
+
+      let autostartTimer = null;
+      let countdownInterval = null;
+      let waitingForGesture = false;
+      let userManuallyPaused = false;
+      try {
+        userManuallyPaused = sessionStorage.getItem(USER_PAUSED_KEY) === '1';
+      } catch (e) {}
+
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function setStatus(itText, enText) {
+        if (!statusEl) return;
+        statusEl.innerHTML = `<span lang-it>${itText}</span><span lang-en>${enText}</span>`;
+      }
+
+      function isOnKaraokePage() {
+        return /\/karaoke\/?$/.test(window.location.pathname);
+      }
+
+      function isVideoBlockingAudio() {
+        const nf = document.getElementById('netflixTrailerOverlay');
+        if (nf && nf.classList.contains('active')) return true;
+        const vids = document.querySelectorAll('video');
+        for (let i = 0; i < vids.length; i++) {
+          const v = vids[i];
+          if (!v.paused && !v.ended && !v.muted) return true;
+        }
+        return false;
+      }
+
+      function syncUi() {
+        const playing = !audio.paused && !audio.ended;
+        if (playIcon) playIcon.textContent = playing ? '⏸' : '▶';
+        if (playBtn) {
+          playBtn.classList.toggle('is-playing', playing);
+          playBtn.classList.toggle('needs-gesture', waitingForGesture && !playing);
+        }
+        if (miniFab) miniFab.classList.toggle('is-playing', playing);
+        if (miniIcon) miniIcon.textContent = playing ? '🎶' : '🎵';
+        if (muteIcon) muteIcon.textContent = audio.muted ? '🔇' : '🔊';
+
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 145.13;
+        const cur = audio.currentTime || 0;
+        const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+        if (seekFill) seekFill.style.width = pct + '%';
+        if (timeEl) timeEl.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+        if (seekBar) {
+          seekBar.setAttribute('aria-valuemax', String(Math.round(dur)));
+          seekBar.setAttribute('aria-valuenow', String(Math.round(cur)));
+        }
+
+        if (playing) {
+          setStatus('in riproduzione 🎻', 'playing 🎻');
+        } else if (waitingForGesture) {
+          setStatus('clicca ▶ per partire!', 'tap ▶ to start!');
+        } else if (userManuallyPaused) {
+          setStatus('in pausa', 'paused');
+        }
+      }
+
+      function clearTimers() {
+        if (autostartTimer) {
+          clearTimeout(autostartTimer);
+          autostartTimer = null;
+        }
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+      }
+
+      function tryAutoStart() {
+        if (userManuallyPaused || !audio.paused) return;
+        if (isVideoBlockingAudio()) {
+          setStatus('attende fine video…', 'waiting for video…');
+          return;
+        }
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            waitingForGesture = false;
+            syncUi();
+          }).catch(() => {
+            // Browser blocked unmuted autoplay prior to user gesture: arm 1-tap unlock
+            waitingForGesture = true;
+            syncUi();
+          });
+        }
+      }
+
+      function scheduleDelayedAutoStart() {
+        clearTimers();
+        if (userManuallyPaused || !audio.paused) {
+          syncUi();
+          return;
+        }
+        if (isVideoBlockingAudio()) {
+          setStatus('attende fine video…', 'waiting for video…');
+          return;
+        }
+        let remaining = Math.round(AUTOSTART_DELAY_MS / 1000);
+        setStatus(`parte tra ${remaining}s…`, `starts in ${remaining}s…`);
+        countdownInterval = setInterval(() => {
+          remaining--;
+          if (remaining > 0 && audio.paused && !userManuallyPaused && !isVideoBlockingAudio()) {
+            setStatus(`parte tra ${remaining}s…`, `starts in ${remaining}s…`);
+          } else {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+        }, 1000);
+
+        autostartTimer = setTimeout(() => {
+          clearTimers();
+          tryAutoStart();
+        }, AUTOSTART_DELAY_MS);
+      }
+
+      // First user interaction unlocks audio if browser blocked 5s autoplay
+      function handleGestureUnlock(ev) {
+        if (!waitingForGesture || userManuallyPaused || !audio.paused) return;
+        // Ignore clicks on our own pause/minimize buttons or video elements
+        if (ev.target && (ev.target.closest('#palladianoAudioDock') || ev.target.closest('video') || ev.target.closest('#netflixTrailerOverlay'))) {
+          return;
+        }
+        if (isVideoBlockingAudio()) return;
+        waitingForGesture = false;
+        audio.play().then(syncUi).catch(() => {});
+      }
+
+      document.addEventListener('pointerdown', handleGestureUnlock, true);
+      document.addEventListener('keydown', handleGestureUnlock, true);
+
+      // Pause background song automatically whenever any unmuted video starts playing
+      document.addEventListener(
+        'play',
+        (ev) => {
+          const el = ev.target;
+          if (el && el.tagName === 'VIDEO' && !el.muted && !audio.paused) {
+            audio.pause();
+            clearTimers();
+            setStatus('in pausa (video attivo)', 'paused (video playing)');
+            syncUi();
+          }
+        },
+        true
+      );
+
+      // If Netflix trailer closes on Home, kick off the 5s countdown cleanly!
+      function attachOverlayWatcher() {
+        const nf = document.getElementById('netflixTrailerOverlay');
+        if (!nf || nf.dataset.bgmWatched) return;
+        nf.dataset.bgmWatched = '1';
+        const obs = new MutationObserver(() => {
+          if (!nf.classList.contains('active') && audio.paused && !userManuallyPaused && !autostartTimer) {
+            scheduleDelayedAutoStart();
+          }
+        });
+        obs.observe(nf, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // Controls
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          clearTimers();
+          waitingForGesture = false;
+          if (audio.paused) {
+            userManuallyPaused = false;
+            try { sessionStorage.removeItem(USER_PAUSED_KEY); } catch (e) {}
+            audio.play().then(syncUi).catch(syncUi);
+          } else {
+            userManuallyPaused = true;
+            try { sessionStorage.setItem(USER_PAUSED_KEY, '1'); } catch (e) {}
+            audio.pause();
+            syncUi();
+          }
+        });
+      }
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+          audio.muted = !audio.muted;
+          syncUi();
+        });
+      }
+
+      if (seekBar) {
+        seekBar.addEventListener('click', (e) => {
+          const rect = seekBar.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 145.13;
+          audio.currentTime = ratio * dur;
+          syncUi();
+        });
+      }
+
+      function setMinimized(minimized) {
+        if (!pill || !miniFab) return;
+        pill.hidden = minimized;
+        miniFab.hidden = !minimized;
+        try { sessionStorage.setItem(MINIMIZED_KEY, minimized ? '1' : '0'); } catch (e) {}
+      }
+
+      if (minBtn) minBtn.addEventListener('click', () => setMinimized(true));
+      if (miniFab) miniFab.addEventListener('click', () => setMinimized(false));
+
+      try {
+        if (sessionStorage.getItem(MINIMIZED_KEY) === '1') setMinimized(true);
+      } catch (e) {}
+
+      audio.addEventListener('play', syncUi);
+      audio.addEventListener('pause', syncUi);
+      audio.addEventListener('timeupdate', syncUi);
+      audio.addEventListener('loadedmetadata', syncUi);
+
+      function onPageReady() {
+        dock.classList.toggle('on-karaoke-page', isOnKaraokePage());
+        attachOverlayWatcher();
+        if (audio.paused && !userManuallyPaused && !waitingForGesture && !autostartTimer) {
+          scheduleDelayedAutoStart();
+        } else {
+          syncUi();
+        }
+      }
+
+      document.addEventListener('astro:page-load', onPageReady);
+      onPageReady();
+    })();
+  </script>
+</div>
+
+<style>
+  .bg-audio-dock {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 950;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .bg-audio-dock.on-karaoke-page .bg-audio-pill,
+  .bg-audio-dock.on-karaoke-page .bg-audio-mini-fab {
+    display: none !important;
+  }
+
+  .bg-audio-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.65rem;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 9999px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(245, 158, 11, 0.16);
+    color: #f8fafc;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .bg-audio-pill[hidden] {
+    display: none;
+  }
+
+  .bg-audio-play {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: none;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #0b1120;
+    font-size: 0.95rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .bg-audio-play:hover {
+    transform: scale(1.07);
+  }
+
+  .bg-audio-play.needs-gesture {
+    animation: bgPulseGold 1.6s infinite;
+  }
+
+  @keyframes bgPulseGold {
+    0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
+    70% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+  }
+
+  .bg-audio-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 145px;
+    max-width: 210px;
+  }
+
+  .bg-audio-top-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .bg-audio-title {
+    font-weight: 700;
+    color: #fbbf24;
+  }
+
+  .bg-audio-status {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bg-audio-time {
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
+  }
+
+  .bg-audio-seek {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .bg-audio-seek-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    border-radius: 9999px;
+    transition: width 0.12s linear;
+  }
+
+  .bg-audio-icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .bg-audio-icon-btn:hover {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.5);
+  }
+
+  .bg-audio-karaoke-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+
+  .bg-audio-karaoke-btn:hover {
+    background: rgba(245, 158, 11, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .bg-audio-mini-fab {
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    border: 2px solid #f59e0b;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fbbf24;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .bg-audio-mini-fab[hidden] {
+    display: none;
+  }
+
+  .bg-audio-mini-fab:hover {
+    transform: scale(1.08);
+  }
+
+  .bg-audio-mini-fab.is-playing {
+    animation: bgPulseGold 2.2s infinite;
+  }
+
+  @media (max-width: 640px) {
+    .bg-audio-dock {
+      right: 0.65rem;
+      bottom: 0.65rem;
+    }
+    .bg-audio-status {
+      display: none;
+    }
+    .bg-audio-meta {
+      min-width: 110px;
+      max-width: 135px;
+    }
+    .bg-audio-karaoke-lbl {
+      display: none;
+    }
+  }
+</style>

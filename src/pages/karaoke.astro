@@ -1,0 +1,602 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { KARAOKE_LINES, KARAOKE_SONG } from '../data/karaokeLyrics';
+
+const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
+const audioUrl = `${baseUrl}${KARAOKE_SONG.audioPath}`;
+const lrcUrl = `${baseUrl}${KARAOKE_SONG.lrcPath}`;
+const srtUrl = `${baseUrl}${KARAOKE_SONG.srtPath}`;
+const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
+---
+
+<Layout title="🎤 Karaoke — Inno del 50° Compleanno Palladiano" currentPage="karaoke">
+  <main class="container karaoke-page" id="karaokePage">
+    <header class="karaoke-header">
+      <div class="karaoke-badges">
+        <span class="k-badge">🎤 KARAOKE UFFICIALE</span>
+        <span class="k-badge k-badge-soft">🎸 Lyria 4 • 48 kHz • 126 BPM</span>
+      </div>
+      <h1 class="karaoke-title font-serif gold-text">
+        <span lang-it>{KARAOKE_SONG.titleIt}</span>
+        <span lang-en>{KARAOKE_SONG.titleEn}</span>
+      </h1>
+      <p class="karaoke-sub">
+        <span lang-it>{KARAOKE_SONG.subtitleIt} — Clicca su una qualsiasi riga per saltare a quel punto!</span>
+        <span lang-en>{KARAOKE_SONG.subtitleEn} — Click any lyric line to jump straight to that moment!</span>
+      </p>
+
+      <div class="karaoke-top-actions">
+        <button type="button" class="k-action-btn" id="btnPartyMode">
+          <span>📺</span>
+          <span lang-it>Modalità Schermo Festa</span>
+          <span lang-en>Party / TV Mode</span>
+        </button>
+        <a href={audioUrl} download="inno_50_palladiano.mp3" class="k-action-btn k-action-ghost">
+          <span>⬇️</span>
+          <span>MP3</span>
+        </a>
+        <a href={lrcUrl} download="inno_50_palladiano.lrc" class="k-action-btn k-action-ghost">
+          <span>📄</span>
+          <span>.LRC</span>
+        </a>
+        <a href={srtUrl} download="inno_50_palladiano.srt" class="k-action-btn k-action-ghost">
+          <span>🎬</span>
+          <span>.SRT</span>
+        </a>
+        <a href={txtUrl} target="_blank" rel="noopener noreferrer" class="k-action-btn k-action-ghost">
+          <span>📜</span>
+          <span>.TXT</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- SYNCED LYRICS TELEPROMPTER STAGE -->
+    <section class="karaoke-stage" id="karaokeStage" aria-label="Testo sincronizzato karaoke">
+      <div class="karaoke-lyrics-list" id="karaokeLyricsList">
+        {KARAOKE_LINES.map((line, idx) => (
+          <>
+            {line.section && (
+              <div class="k-section-divider">
+                <span>{line.section}</span>
+              </div>
+            )}
+            <button
+              type="button"
+              class={`k-line ${line.isShout ? 'k-line-shout' : ''} ${line.isInstrumental ? 'k-line-inst' : ''}`}
+              data-idx={idx}
+              data-time={line.time}
+            >
+              <span class="k-line-ts">
+                {Math.floor(line.time / 60)}:{String(Math.floor(line.time % 60)).padStart(2, '0')}
+              </span>
+              <span class="k-line-text">{line.text}</span>
+            </button>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <!-- STICKY KARAOKE CONTROL BAR WITH CLICKABLE SCRUBBING BAR -->
+    <div class="karaoke-deck" id="karaokeDeck">
+      <div class="k-scrub-row">
+        <span class="k-time" id="kCurrentTime">0:00</span>
+        <div
+          class="k-progress-bar"
+          id="kProgressBar"
+          role="slider"
+          aria-label="Barra di avanzamento karaoke (clicca per REW/FF)"
+          aria-valuemin="0"
+          aria-valuemax="145"
+          aria-valuenow="0"
+          tabindex="0"
+        >
+          <div class="k-progress-fill" id="kProgressFill"></div>
+          <div class="k-progress-thumb" id="kProgressThumb"></div>
+        </div>
+        <span class="k-time" id="kTotalTime">2:25</span>
+      </div>
+
+      <div class="k-controls-row">
+        <button type="button" class="k-ctrl-btn" id="kRewBtn" title="Indietro 5 secondi (←)">
+          ⏪ -5s
+        </button>
+        <button type="button" class="k-ctrl-btn k-ctrl-play" id="kPlayBtn" title="Play / Pausa (Spazio)">
+          <span id="kPlayLabel">▶ Play</span>
+        </button>
+        <button type="button" class="k-ctrl-btn" id="kFwdBtn" title="Avanti 5 secondi (→)">
+          +5s ⏩
+        </button>
+        <button type="button" class="k-ctrl-btn" id="kRestartBtn" title="Ricomincia da 0:00">
+          ⏮ 0:00
+        </button>
+        <button type="button" class="k-ctrl-btn" id="kMuteBtn" title="Muto / Audio">
+          <span id="kMuteIcon">🔊</span>
+        </button>
+      </div>
+
+      <p class="k-shortcuts-hint">
+        <span lang-it>💡 Scorciatoie: <strong>Spazio</strong> = Play/Pausa · <strong>← / →</strong> = ±5s · <strong>Clicca barra o riga</strong> per saltare</span>
+        <span lang-en>💡 Shortcuts: <strong>Space</strong> = Play/Pause · <strong>← / →</strong> = ±5s · <strong>Click bar or lyric line</strong> to seek</span>
+      </p>
+    </div>
+  </main>
+
+  <script is:inline define:vars={{ karaokeLines: KARAOKE_LINES }}>
+    (function () {
+      const audio = document.getElementById('palladianoGlobalAudio');
+      const pageEl = document.getElementById('karaokePage');
+      const stageEl = document.getElementById('karaokeStage');
+      const playBtn = document.getElementById('kPlayBtn');
+      const playLabel = document.getElementById('kPlayLabel');
+      const rewBtn = document.getElementById('kRewBtn');
+      const fwdBtn = document.getElementById('kFwdBtn');
+      const restartBtn = document.getElementById('kRestartBtn');
+      const muteBtn = document.getElementById('kMuteBtn');
+      const muteIcon = document.getElementById('kMuteIcon');
+      const partyBtn = document.getElementById('btnPartyMode');
+      const progressBar = document.getElementById('kProgressBar');
+      const progressFill = document.getElementById('kProgressFill');
+      const progressThumb = document.getElementById('kProgressThumb');
+      const curTimeEl = document.getElementById('kCurrentTime');
+      const totTimeEl = document.getElementById('kTotalTime');
+      const lineEls = Array.from(document.querySelectorAll('.k-line[data-time]'));
+
+      if (!audio || !stageEl || !lineEls.length) return;
+
+      let activeIdx = -1;
+      let rafId = null;
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function findActiveLine(t) {
+        let idx = 0;
+        for (let i = 0; i < karaokeLines.length; i++) {
+          if (t >= karaokeLines[i].time - 0.15) {
+            idx = i;
+          } else {
+            break;
+          }
+        }
+        return idx;
+      }
+
+      function updateTeleprompter(forceScroll) {
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 145.13;
+        const t = audio.currentTime || 0;
+        const pct = Math.min(100, Math.max(0, (t / dur) * 100));
+
+        if (progressFill) progressFill.style.width = pct + '%';
+        if (progressThumb) progressThumb.style.left = pct + '%';
+        if (curTimeEl) curTimeEl.textContent = fmt(t);
+        if (totTimeEl) totTimeEl.textContent = fmt(dur);
+        if (progressBar) {
+          progressBar.setAttribute('aria-valuemax', String(Math.round(dur)));
+          progressBar.setAttribute('aria-valuenow', String(Math.round(t)));
+        }
+
+        if (playLabel) {
+          playLabel.textContent = audio.paused ? '▶ Play' : '⏸ Pausa';
+        }
+        if (muteIcon) {
+          muteIcon.textContent = audio.muted ? '🔇' : '🔊';
+        }
+
+        const nextIdx = findActiveLine(t);
+        if (nextIdx !== activeIdx || forceScroll) {
+          activeIdx = nextIdx;
+          lineEls.forEach((el, i) => {
+            el.classList.toggle('is-active', i === activeIdx);
+            el.classList.toggle('is-past', i < activeIdx);
+          });
+          const activeEl = lineEls[activeIdx];
+          if (activeEl && stageEl) {
+            const targetTop = activeEl.offsetTop - stageEl.clientHeight / 2 + activeEl.clientHeight / 2;
+            stageEl.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+          }
+        }
+      }
+
+      function tick() {
+        if (!document.body.contains(stageEl)) {
+          cancelAnimationFrame(rafId);
+          return;
+        }
+        updateTeleprompter(false);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function seekTo(sec) {
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 145.13;
+        audio.currentTime = Math.min(dur, Math.max(0, sec));
+        updateTeleprompter(true);
+      }
+
+      function togglePlay() {
+        if (audio.paused) {
+          try { sessionStorage.removeItem('palladiano_bgm_user_paused_v1'); } catch (e) {}
+          audio.play().catch(() => {});
+        } else {
+          try { sessionStorage.setItem('palladiano_bgm_user_paused_v1', '1'); } catch (e) {}
+          audio.pause();
+        }
+        updateTeleprompter(false);
+      }
+
+      lineEls.forEach((el) => {
+        el.addEventListener('click', () => {
+          const t = parseFloat(el.getAttribute('data-time') || '0');
+          seekTo(t);
+          if (audio.paused) {
+            try { sessionStorage.removeItem('palladiano_bgm_user_paused_v1'); } catch (e) {}
+            audio.play().catch(() => {});
+          }
+        });
+      });
+
+      if (playBtn) playBtn.addEventListener('click', togglePlay);
+      if (rewBtn) rewBtn.addEventListener('click', () => seekTo((audio.currentTime || 0) - 5));
+      if (fwdBtn) fwdBtn.addEventListener('click', () => seekTo((audio.currentTime || 0) + 5));
+      if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+          seekTo(0);
+          if (audio.paused) {
+            try { sessionStorage.removeItem('palladiano_bgm_user_paused_v1'); } catch (e) {}
+            audio.play().catch(() => {});
+          }
+        });
+      }
+      if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+          audio.muted = !audio.muted;
+          updateTeleprompter(false);
+        });
+      }
+
+      if (progressBar) {
+        let dragging = false;
+        const scrubAt = (clientX) => {
+          const rect = progressBar.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+          const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 145.13;
+          seekTo(ratio * dur);
+        };
+        progressBar.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          scrubAt(e.clientX);
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (dragging) scrubAt(e.clientX);
+        });
+        window.addEventListener('pointerup', () => {
+          dragging = false;
+        });
+      }
+
+      if (partyBtn && pageEl) {
+        partyBtn.addEventListener('click', () => {
+          pageEl.classList.toggle('party-mode');
+          updateTeleprompter(true);
+        });
+      }
+
+      function onKeyDown(e) {
+        if (!document.body.contains(stageEl)) {
+          document.removeEventListener('keydown', onKeyDown);
+          return;
+        }
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          seekTo((audio.currentTime || 0) - 5);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          seekTo((audio.currentTime || 0) + 5);
+        } else if (e.key === ' ' || e.code === 'Space') {
+          e.preventDefault();
+          togglePlay();
+        }
+      }
+      document.addEventListener('keydown', onKeyDown);
+
+      updateTeleprompter(true);
+      rafId = requestAnimationFrame(tick);
+    })();
+  </script>
+</Layout>
+
+<style>
+  .karaoke-page {
+    max-width: 920px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .karaoke-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .karaoke-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .k-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fbbf24;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+
+  .k-badge-soft {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+  }
+
+  .karaoke-title {
+    font-size: clamp(1.7rem, 4vw, 2.7rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .karaoke-sub {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 1rem;
+  }
+
+  .karaoke-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .k-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.14);
+    color: #fde68a;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .k-action-btn:hover {
+    background: rgba(245, 158, 11, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .k-action-ghost {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+  }
+
+  .karaoke-stage {
+    position: relative;
+    height: min(56vh, 470px);
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.1), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 22px;
+    padding: 2.5rem 1.25rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.25rem;
+  }
+
+  .karaoke-lyrics-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding-bottom: 6rem;
+  }
+
+  .k-section-divider {
+    margin-top: 1rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(251, 191, 36, 0.65);
+  }
+
+  .k-line {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.55rem 1rem;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease, opacity 0.22s ease;
+  }
+
+  .k-line:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+
+  .k-line-ts {
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    color: rgba(148, 163, 184, 0.55);
+    flex-shrink: 0;
+  }
+
+  .k-line.is-past {
+    opacity: 0.48;
+  }
+
+  .k-line.is-active {
+    opacity: 1;
+    color: #facc15;
+    font-weight: 800;
+    transform: scale(1.05);
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.45);
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.22);
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+  }
+
+  .k-line.is-active .k-line-ts {
+    color: #fde68a;
+  }
+
+  .k-line-shout.is-active {
+    color: #fef08a;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 88, 12, 0.24));
+    border-color: #fbbf24;
+  }
+
+  .k-line-inst {
+    font-style: italic;
+    color: #94a3b8;
+  }
+
+  /* PARTY / TV MODE */
+  .karaoke-page.party-mode {
+    max-width: 1180px;
+  }
+  .karaoke-page.party-mode .karaoke-stage {
+    height: 68vh;
+  }
+  .karaoke-page.party-mode .k-line {
+    font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+  }
+
+  /* BOTTOM SCRUBBING CONTROL DECK */
+  .karaoke-deck {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  .k-scrub-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .k-time {
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+    min-width: 38px;
+    text-align: center;
+  }
+
+  .k-progress-bar {
+    position: relative;
+    flex: 1;
+    height: 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .k-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  }
+
+  .k-progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #fef08a;
+    border: 2px solid #0b1120;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+    pointer-events: none;
+  }
+
+  .k-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .k-ctrl-btn {
+    padding: 0.55rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .k-ctrl-btn:hover {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+
+  .k-ctrl-play {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #0b1120;
+    border-color: transparent;
+    min-width: 118px;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+  }
+
+  .k-ctrl-play:hover {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    transform: scale(1.03);
+  }
+
+  .k-shortcuts-hint {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-top: 0.7rem;
+  }
+</style>

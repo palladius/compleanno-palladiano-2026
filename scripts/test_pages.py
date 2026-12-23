@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parent.parent
 DIST = REPO / "dist"
 BASE = "/compleanno-palladiano-2026"
 LIVE_URL = "https://palladius.github.io" + BASE
-PAGES = ["", "dormire", "map", "invitati", "letti", "programma", "stats", "contatti", "trailers"]
+PAGES = ["", "dormire", "map", "invitati", "letti", "programma", "stats", "contatti", "trailers", "karaoke"]
 
 
 @pytest.fixture(scope="session")
@@ -201,6 +201,26 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
         "riccardo_birthday_action_trailer.mp4",
     ]:
         assert slug_file in html
+
+
+def test_global_persistent_birthday_audio_player_and_karaoke(dist):
+    home = _page(dist, "")
+    assert "palladianoGlobalAudio" in home
+    assert "inno_50_palladiano.mp3" in home
+    assert "data-astro-transition-persist=\"palladiano-audio\"" in home
+    assert "AUTOSTART_DELAY_MS = 5000" in home
+    assert (dist / "audio" / "inno_50_palladiano.mp3").exists()
+    assert (dist / "audio" / "inno_50_palladiano.lrc").exists()
+    assert (dist / "audio" / "inno_50_palladiano.srt").exists()
+    assert (dist / "audio" / "inno_50_palladiano.txt").exists()
+
+    karaoke = _page(dist, "karaoke")
+    assert "Da Bologna a Zurigo" in karaoke
+    assert "Da Marchese a Questore di Montecristo" in karaoke
+    assert "Snootchie Boochies" in karaoke
+    assert "Ho fatto jackpot, the unicorn!" in karaoke
+    assert "kProgressBar" in karaoke
+    assert "btnPartyMode" in karaoke
 
 
 @pytest.mark.skipif(os.environ.get("LIVE") != "1", reason="set LIVE=1 per pingare GitHub Pages")

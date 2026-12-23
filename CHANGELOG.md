@@ -1,5 +1,15 @@
 # Changelog 📝✨
 
+## [1.4.0] - 2026-12-23
+### Added 🎵🎤
+- **Inno Ufficiale del 50° in sottofondo continuo tra tutte le pagine (`src/components/BirthdayAudioPlayer.astro`, `src/layouts/Layout.astro`, `public/audio/inno_50_palladiano.mp3`)**:
+  - Integrata la canzone finale *«Da Bologna a Zurigo (Montecristo & Fittone)»* (generata e rifinita con Google **Lyria 4** 48 kHz stereo).
+  - **Riproduzione continua senza interruzioni** cambiando pagina grazie ad Astro `<ViewTransitions />` + `transition:persist="palladiano-audio"`.
+  - **Partenza automatica con ritardo di 5 secondi** su qualsiasi pagina aperta, con gestione intelligente dell'autoplay policy dei browser (sblocco automatico al primo tap/click + pulse visivo sul pulsante Play) e pausa automatica quando l'overlay Netflix o un video su `/trailers` è in riproduzione.
+- **Pagina `/karaoke/` sincronizzata (`src/pages/karaoke.astro`, `src/data/karaokeLyrics.ts`, `public/audio/inno_50_palladiano.{lrc,srt,txt}`)**:
+  - Teleprompter sincronizzato con Whisper collegato allo stesso `<audio>` persistente (zero doppi flussi audio!), righe cliccabili, barra di scrubbing cliccabile (REW/FF), scorciatoie tastiera (`Spazio`, `←`/`→` ±5s), **Modalità Schermo Festa / TV** e download `.mp3/.lrc/.srt/.txt`.
+- **ViewTransitions compatibility & tests**: Aggiornati `CircularProgress.astro`, `map.astro` e `programma.astro` per inizializzazione sicura con navigazione SPA, aggiornato `COMPLEANNO4AGENTS.md` (preservando il canary dress-code Viola) e aggiunti test TDD in `scripts/test_pages.py`.
+
 ## [1.3.9] - 2026-12-22
 ### Added 🍿
 - **Pagina `/trailers/` stile Netflix (`src/pages/trailers.astro`)**: Galleria minimalista (*less is more*: solo video 16:9 + titolo, zero descrizioni) divisa in due `<h2>` (**🇮🇹 Italiano** con 12 trailer e **🇬🇧 Inglese** con 2 trailer), anteprima silenziosa al passaggio del mouse e lightbox 16:9 con audio al click. Link aggiunti nel drawer e footer (`src/layouts/Layout.astro`) + test TDD (`scripts/test_pages.py`).
