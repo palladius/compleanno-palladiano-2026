@@ -1,16 +1,18 @@
-Soprannome,Gruppo,Stato,Cardinalità,Città
-Antonella T.,Classe76 Argenta,✅ CI SONO,1,Argenta
-Celhainmano,Goliardia,⏳ FORSE,1,Argenta
-Missilis,Goliardia,✅ CI SONO,1,Pieve di Cento (FE)
-Matteo A.,Argenta / Estero,❌ NON CI SONO,0,Londra (da Argenta)
-Chiara T.,"Estero, ex",❌ NON CI SONO,1,Londra
-Maurizio I.,Community • Ruby & DevFest,❌ NON CI SONO,0,Modena
-Cipolla,Cretini (Goliardia Bologna),⏳ FORSE,,Bologna
+Nome,Gruppo,Status,Persone,Provenienza
+Mamma + Papà (Lidia e Mauro),Famiglia,✅ CI SONO,2,Argenta
+Kate + Bimbi (Ale e Sebi),Famiglia,✅ CI SONO,3,Zurigo
+Matteo (fratello) + Giada + Nipotino (Tancredi),Famiglia,✅ CI SONO,3,Argenta
+Elena (cugina) + Luca + Bimba (Vittoria),Famiglia,✅ CI SONO,3,Bologna
+Zio Antonio + Zia Luciana,Famiglia,✅ CI SONO,2,Argenta
+Zia Franca,Famiglia,❌ NON CI SONO,0,Argenta
+Zia Lucilla,Famiglia,❌ NON CI SONO,0,Argenta
+Sgualo (Luca Mengozzi),Amici Argenta,⏳ FORSE,,Argenta
+Fagiano (Marco Sangiorgi),Amici Argenta,⏳ FORSE,,Argenta
 Paccorabanne,Cretini (Goliardia Bologna),⏳ FORSE,,Bologna
 Levriero,Cretini (Goliardia Bologna),⏳ FORSE,,Bologna
 Fraffo,Cretini (Goliardia Bologna),⏳ FORSE,,Bologna
 Naser,Cretini (Goliardia Bologna),⏳ FORSE,,Bologna
-Aladano,Cretini (Goliardia Bologna),✅ CI SONO,1,Bologna
+Aladano,Cretini (Goliardia Bologna),⏳ FORSE,,Bologna
 Maximillian,Goliardia,❌ NON CI SONO,0,
 Garga,Goliardia,❌ NON CI SONO,0,Torino
 Bicio,Dublino,❌ NON CI SONO,0,
@@ -21,7 +23,7 @@ Silvana + Alfio,,❌ NON CI SONO,0,
 Checco,Classe76 Argenta,❌ NON CI SONO,0,Argenta
 Bicio P.,Classe76 Argenta,❌ NON CI SONO,0,Argenta
 Francesco B.,Equipaggio Riviera,✅ CI SONO,1,Parigi / Rimini
-Andrea D.,Equipaggio Riviera,❌ NON CI SONO,0,San Marino RSM
+Andrea D.,Equipaggio Riviera,⏳ FORSE,1,San Marino RSM
 ? C.,,❌ NON CI SONO,0,
 Davide F.,Amici,✅ CI SONO,2,Amsterdam
 Pier Paolo M.,Goliardia,⏳ FORSE,1,
@@ -34,5 +36,5 @@ Natalie D.,Amici,❌ NON CI SONO,0,
 Matteo T.,Amici,⏳ FORSE,1,Svizzera
 Domenico S.,Goliardia Torino,❌ NON CI SONO,0,Torino
 Chris G.,Dell / Dublino,⏳ FORSE,1,Dublino
-
 Simone P.,Amici,⏳ FORSE,1,
+Ribot,Goliardia,❌ NON CI SONO,0,
