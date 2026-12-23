@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "summary": {
     "total_rooms": 18,
     "total_capacity": 72,
@@ -13,8 +13,8 @@
         "name": "Ristorante Ai Dossi",
         "rooms_count": 12,
         "capacity": 32,
-        "occupied": 25,
-        "confirmed": 25,
+        "occupied": 17,
+        "confirmed": 17,
         "maybe": 0
       },
       {
@@ -29,8 +29,8 @@
         "name": "B&B 2 • Tenuta Garusola",
         "rooms_count": 2,
         "capacity": 24,
-        "occupied": 0,
-        "confirmed": 0,
+        "occupied": 8,
+        "confirmed": 8,
         "maybe": 0
       },
       {
@@ -98,104 +98,38 @@
     {
       "id": "DOSSI-T2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 2 (2+1 Di Fronte) • Famiglia P.",
+      "room_name": "Tripla 2 (2+1 Di Fronte) • Disponibile (liberata da Fam. P.)",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
-      "compact_label": "Paolo+Diana+2",
+      "compact_label": "",
       "stay_notes": [],
       "capacity": 4,
-      "occupied": 4,
-      "status": "confirmed",
-      "status_label": "🟢 CONFERMATO",
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": [
-        {
-          "display_name": "Paolo P.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        },
-        {
-          "display_name": "Diana L.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        },
-        {
-          "display_name": "Sofia P.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        },
-        {
-          "display_name": "Patricia P.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        }
-      ]
+      "occupants": []
     },
     {
       "id": "DOSSI-T3",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 3 (2+1 Di Fronte) • Famiglia Nicola G. + 3 🐶",
+      "room_name": "Tripla 3 (2+1 Di Fronte) • Disponibile (liberata da Fam. Nicola G.)",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
-      "compact_label": "Nicola+3",
+      "compact_label": "",
       "stay_notes": [],
       "capacity": 4,
-      "occupied": 4,
-      "status": "confirmed",
-      "status_label": "🟢 CONFERMATO",
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": [
-        {
-          "display_name": "Nicola G.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        },
-        {
-          "display_name": "Familiare N.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        },
-        {
-          "display_name": "Familiare N.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        },
-        {
-          "display_name": "Familiare N.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        }
-      ]
+      "occupants": []
     },
     {
       "id": "DOSSI-T4",
@@ -536,38 +470,108 @@
     {
       "id": "BNB2-APP",
       "structure": "B&B 2 • Tenuta Garusola",
-      "room_name": "Appartamento (4+ pax) • Disponibile (Opzione Famiglia / Dog-Friendly 🐶)",
+      "room_name": "Quadrupla / Appartamento 1 • Famiglia Nicola G. + 3 🐶",
       "room_type": "Appartamento / Quadrupla (4)",
-      "short_type": "Appartamento (4)",
-      "compact_label": "",
-      "stay_notes": [],
+      "short_type": "Quadrupla (4)",
+      "compact_label": "Nicola+3",
+      "stay_notes": [
+        "spostati da Jasmin alla Garusola"
+      ],
       "capacity": 4,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
+      "occupied": 4,
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": []
+      "occupants": [
+        {
+          "display_name": "Nicola G.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Familiare N.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Familiare N.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Familiare N.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        }
+      ]
     },
     {
       "id": "BNB2-C01..10",
       "structure": "B&B 2 • Tenuta Garusola",
-      "room_name": "10 Camere (Singole, Matrimoniali e Triple) • Disponibili",
-      "room_type": "Singola / Matr / Tripla (Garusola)",
-      "short_type": "Camere (20)",
-      "compact_label": "",
-      "stay_notes": [],
+      "room_name": "Quadrupla 2 • Famiglia Paolo P. (4) + altre camere disponibili",
+      "room_type": "Quadrupla / Camere (Garusola)",
+      "short_type": "Quadrupla (4)",
+      "compact_label": "Paolo+Diana+2",
+      "stay_notes": [
+        "spostati da Jasmin alla Garusola"
+      ],
       "capacity": 20,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
+      "occupied": 4,
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": []
+      "occupants": [
+        {
+          "display_name": "Paolo P.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Diana L.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Sofia P.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Patricia P.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        }
+      ]
     },
     {
       "id": "ARG-01..05",
