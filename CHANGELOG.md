@@ -1,5 +1,12 @@
 # Changelog 📝✨
 
+## [1.4.1] - 2026-12-23
+### Added 🎨💿
+- **Copertina Album 1:1 (Nano Banana 3 + Character Consistency) & MP3 YT Music-ready (`public/audio/inno_50_palladiano_cover.jpg`, `public/audio/inno_50_palladiano.mp3`)**:
+  - Generata copertina album quadrata 1:1 con Riccardo in giallo oro, calice d'Amarone, Puffin con occhiali, Due Torri di Bologna, lanterne di Dublino e Lago di Zurigo.
+  - Embeddata come `APIC` Type 3 (Front Cover) nell'MP3 insieme a tutti i tag ID3v2.3 completi per **YouTube Music** (`TIT2`, `TPE1`, `TPE2`, `TALB`, `TRCK`, `TDRC`, `TCON`, `USLT` lyrics pulite, `SYLT` 38 righe sincronizzate, `COMM`, `APIC` Type 8 artist).
+  - Integrata nella hero di `/karaoke/` (con pillole di salto rapido alle sezioni e bottone download MP3 YT Music) e come miniatura nel mini-player persistente.
+
 ## [1.4.0] - 2026-12-23
 ### Added 🎵🎤
 - **Inno Ufficiale del 50° in sottofondo continuo tra tutte le pagine (`src/components/BirthdayAudioPlayer.astro`, `src/layouts/Layout.astro`, `public/audio/inno_50_palladiano.mp3`)**:

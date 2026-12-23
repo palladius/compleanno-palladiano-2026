@@ -210,12 +210,14 @@ def test_global_persistent_birthday_audio_player_and_karaoke(dist):
     assert "data-astro-transition-persist=\"palladiano-audio\"" in home
     assert "AUTOSTART_DELAY_MS = 5000" in home
     assert (dist / "audio" / "inno_50_palladiano.mp3").exists()
+    assert (dist / "audio" / "inno_50_palladiano_cover.jpg").exists()
     assert (dist / "audio" / "inno_50_palladiano.lrc").exists()
     assert (dist / "audio" / "inno_50_palladiano.srt").exists()
     assert (dist / "audio" / "inno_50_palladiano.txt").exists()
 
     karaoke = _page(dist, "karaoke")
     assert "Da Bologna a Zurigo" in karaoke
+    assert "inno_50_palladiano_cover.jpg" in karaoke
     assert "Da Marchese a Questore di Montecristo" in karaoke
     assert "Snootchie Boochies" in karaoke
     assert "Ho fatto jackpot, the unicorn!" in karaoke

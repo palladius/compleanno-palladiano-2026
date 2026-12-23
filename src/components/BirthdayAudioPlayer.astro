@@ -1,6 +1,7 @@
 ---
 const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
 const audioSrc = `${baseUrl}/audio/inno_50_palladiano.mp3`;
+const coverSrc = `${baseUrl}/audio/inno_50_palladiano_cover.jpg`;
 const karaokeUrl = `${baseUrl}/karaoke`;
 ---
 
@@ -19,6 +20,13 @@ const karaokeUrl = `${baseUrl}/karaoke`;
 
   <!-- EXPANDED PILL -->
   <div class="bg-audio-pill" id="bgAudioPill">
+    <img
+      src={coverSrc}
+      alt="Copertina Inno 50°"
+      class="bg-audio-cover"
+      width="36"
+      height="36"
+    />
     <button
       type="button"
       class="bg-audio-play"
@@ -393,6 +401,15 @@ const karaokeUrl = `${baseUrl}/karaoke`;
 
   .bg-audio-pill[hidden] {
     display: none;
+  }
+
+  .bg-audio-cover {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 1.5px solid rgba(251, 191, 36, 0.7);
+    flex-shrink: 0;
   }
 
   .bg-audio-play {

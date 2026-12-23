@@ -4,49 +4,77 @@ import { KARAOKE_LINES, KARAOKE_SONG } from '../data/karaokeLyrics';
 
 const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
 const audioUrl = `${baseUrl}${KARAOKE_SONG.audioPath}`;
+const coverUrl = `${baseUrl}/audio/inno_50_palladiano_cover.jpg`;
 const lrcUrl = `${baseUrl}${KARAOKE_SONG.lrcPath}`;
 const srtUrl = `${baseUrl}${KARAOKE_SONG.srtPath}`;
 const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
+const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
 ---
 
 <Layout title="🎤 Karaoke — Inno del 50° Compleanno Palladiano" currentPage="karaoke">
   <main class="container karaoke-page" id="karaokePage">
     <header class="karaoke-header">
-      <div class="karaoke-badges">
-        <span class="k-badge">🎤 KARAOKE UFFICIALE</span>
-        <span class="k-badge k-badge-soft">🎸 Lyria 4 • 48 kHz • 126 BPM</span>
-      </div>
-      <h1 class="karaoke-title font-serif gold-text">
-        <span lang-it>{KARAOKE_SONG.titleIt}</span>
-        <span lang-en>{KARAOKE_SONG.titleEn}</span>
-      </h1>
-      <p class="karaoke-sub">
-        <span lang-it>{KARAOKE_SONG.subtitleIt} — Clicca su una qualsiasi riga per saltare a quel punto!</span>
-        <span lang-en>{KARAOKE_SONG.subtitleEn} — Click any lyric line to jump straight to that moment!</span>
-      </p>
+      <div class="karaoke-hero-card">
+        <img
+          src={coverUrl}
+          alt="Copertina Album: Da Bologna a Zurigo — 50° Compleanno Palladiano"
+          class="karaoke-cover-img"
+          width="176"
+          height="176"
+        />
+        <div class="karaoke-hero-info">
+          <div class="karaoke-badges">
+            <span class="k-badge">🎤 KARAOKE UFFICIALE</span>
+            <span class="k-badge k-badge-soft">🎸 Lyria 4 • 48 kHz • 126 BPM</span>
+          </div>
+          <h1 class="karaoke-title font-serif gold-text">
+            <span lang-it>{KARAOKE_SONG.titleIt}</span>
+            <span lang-en>{KARAOKE_SONG.titleEn}</span>
+          </h1>
+          <p class="karaoke-sub">
+            <span lang-it>{KARAOKE_SONG.subtitleIt} — Clicca su una riga o sezione per saltare a quel punto!</span>
+            <span lang-en>{KARAOKE_SONG.subtitleEn} — Click any lyric line or section to jump straight there!</span>
+          </p>
 
-      <div class="karaoke-top-actions">
-        <button type="button" class="k-action-btn" id="btnPartyMode">
-          <span>📺</span>
-          <span lang-it>Modalità Schermo Festa</span>
-          <span lang-en>Party / TV Mode</span>
-        </button>
-        <a href={audioUrl} download="inno_50_palladiano.mp3" class="k-action-btn k-action-ghost">
-          <span>⬇️</span>
-          <span>MP3</span>
-        </a>
-        <a href={lrcUrl} download="inno_50_palladiano.lrc" class="k-action-btn k-action-ghost">
-          <span>📄</span>
-          <span>.LRC</span>
-        </a>
-        <a href={srtUrl} download="inno_50_palladiano.srt" class="k-action-btn k-action-ghost">
-          <span>🎬</span>
-          <span>.SRT</span>
-        </a>
-        <a href={txtUrl} target="_blank" rel="noopener noreferrer" class="k-action-btn k-action-ghost">
-          <span>📜</span>
-          <span>.TXT</span>
-        </a>
+          <div class="karaoke-top-actions">
+            <button type="button" class="k-action-btn" id="btnPartyMode">
+              <span>📺</span>
+              <span lang-it>Modalità Schermo Festa</span>
+              <span lang-en>Party / TV Mode</span>
+            </button>
+            <a
+              href={audioUrl}
+              download="Riccardo_Carlesso_-_Da_Bologna_a_Zurigo_50_Compleanno.mp3"
+              class="k-action-btn k-action-yt"
+              title="MP3 48 kHz con copertina e tag ID3v2.3 pronti per YouTube Music"
+            >
+              <span>🎵</span>
+              <span lang-it>MP3 YT Music (ID3 + Cover)</span>
+              <span lang-en>YT Music MP3 (ID3 + Cover)</span>
+            </a>
+            <a href={lrcUrl} download="inno_50_palladiano.lrc" class="k-action-btn k-action-ghost">
+              <span>📄</span>
+              <span>.LRC</span>
+            </a>
+            <a href={srtUrl} download="inno_50_palladiano.srt" class="k-action-btn k-action-ghost">
+              <span>🎬</span>
+              <span>.SRT</span>
+            </a>
+            <a href={txtUrl} target="_blank" rel="noopener noreferrer" class="k-action-btn k-action-ghost">
+              <span>📜</span>
+              <span>.TXT</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK SECTION JUMP PILLS -->
+      <div class="k-section-pills" aria-label="Salta alla sezione">
+        {sectionJumps.map((s) => (
+          <button type="button" class="k-sec-pill" data-jump={s.time}>
+            {s.section}
+          </button>
+        ))}
       </div>
     </header>
 
@@ -238,6 +266,17 @@ const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
         });
       });
 
+      document.querySelectorAll('.k-sec-pill[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = parseFloat(btn.getAttribute('data-jump') || '0');
+          seekTo(t);
+          if (audio.paused) {
+            try { sessionStorage.removeItem('palladiano_bgm_user_paused_v1'); } catch (e) {}
+            audio.play().catch(() => {});
+          }
+        });
+      });
+
       if (playBtn) playBtn.addEventListener('click', togglePlay);
       if (rewBtn) rewBtn.addEventListener('click', () => seekTo((audio.currentTime || 0) - 5));
       if (fwdBtn) fwdBtn.addEventListener('click', () => seekTo((audio.currentTime || 0) + 5));
@@ -318,16 +357,92 @@ const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
   }
 
   .karaoke-header {
-    text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .karaoke-hero-card {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 22px;
+    padding: 1.15rem 1.35rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    margin-bottom: 0.9rem;
+  }
+
+  .karaoke-cover-img {
+    width: 168px;
+    height: 168px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 2px solid rgba(251, 191, 36, 0.65);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(245, 158, 11, 0.2);
+    flex-shrink: 0;
+  }
+
+  .karaoke-hero-info {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
   }
 
   .karaoke-badges {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .k-action-yt {
+    border-color: rgba(239, 68, 68, 0.5);
+    background: rgba(239, 68, 68, 0.16);
+    color: #fecaca;
+  }
+
+  .k-action-yt:hover {
+    background: rgba(239, 68, 68, 0.3);
+  }
+
+  .k-section-pills {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .k-sec-pill {
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    background: rgba(15, 23, 42, 0.78);
+    color: #fcd34d;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .k-sec-pill:hover {
+    background: rgba(245, 158, 11, 0.24);
+    border-color: #fbbf24;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 680px) {
+    .karaoke-hero-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .karaoke-hero-info {
+      text-align: center;
+    }
+    .karaoke-badges,
+    .karaoke-top-actions {
+      justify-content: center;
+    }
   }
 
   .k-badge {
@@ -363,8 +478,7 @@ const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
   .karaoke-top-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .k-action-btn {
