@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.4.6] - 2026-12-24
+### Removed 🗑️🎬
+- Rimossi dal sito (`/trailers`) e da git anche *«Action Birthday Trailer»* (`riccardo_birthday_action_trailer.mp4` + poster) e *«Filo: Mission Nebbia»* (`filo_02_mission_nebbia_it.mp4` + poster) — altri ~31 MB risparmiati.
+
 ## [1.4.5] - 2026-12-24
 ### Removed 🗑️🎬
 - Rimossi dal sito (`/trailers`) e da git i 2 vecchi video scartati *«Mission: Torta»* (`riccardo_birthday_mission_torta_it.mp4` + poster) e *«The Expendables del 50°»* (`riccardo_birthday_expendables_it.mp4` + poster) — ~43 MB risparmiati.

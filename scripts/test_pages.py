@@ -223,11 +223,12 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
         "compleanno_palladiano_50_interleaved_it.mp4",
         "compleanno_palladiano_50_supercut.mp4",
         "50_shades_of_yellow_en_16x9.mp4",
-        "riccardo_birthday_action_trailer.mp4",
     ]:
         assert slug_file in html
     assert "riccardo_birthday_mission_torta_it.mp4" not in html
     assert "riccardo_birthday_expendables_it.mp4" not in html
+    assert "riccardo_birthday_action_trailer.mp4" not in html
+    assert "filo_02_mission_nebbia_it.mp4" not in html
 
 
 def test_global_persistent_birthday_audio_player_and_karaoke(dist):
