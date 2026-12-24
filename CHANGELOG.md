@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.4.8] - 2026-12-24
+### Removed 🗑️🎬
+- Rimosso dal sito (`/trailers`) e da git anche *«Filo: JFK nella Nebbia»* (`filo_01_jfk_nebbia_it.mp4` + poster) — altri ~16 MB risparmiati.
+
 ## [1.4.7] - 2026-12-24
 ### Removed 🗑️🎬
 - Rimosso dal sito (`/trailers`) e da git anche *«Filo: 00Vino Argenta»* (`filo_03_00vino_argenta_it.mp4` + poster) — altri ~12 MB risparmiati.
