@@ -168,6 +168,14 @@ def test_layout_supports_lang_en_permalink(dist):
     assert "searchParams" in html
     assert "qLang === 'en'" in html
     assert "url.searchParams.set('lang', 'en')" in html
+    assert "url.searchParams.set('lang', 'it')" in html
+    assert "astro:page-load" in html
+
+
+def test_menu_shows_real_dec_29_menu(dist):
+    html = _page(dist, "menu")
+    for dish in ["Tortellini alla panna", "aceto balsamico di Modena IGP", "Salama da sugo", "Zuppa inglese", "Latte brulè"]:
+        assert dish in html
 
 
 def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
@@ -190,8 +198,23 @@ def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
 
 def test_trailers_page_has_netflix_it_and_en_sections(dist):
     html = _page(dist, "trailers")
+    css = "\n".join(p.read_text(encoding="utf-8") for p in (dist / "_astro").glob("*.css"))
     assert "🇮🇹 Italiano</h2>" in html
     assert "🇬🇧 Inglese</h2>" in html
+    assert "row-it" in html
+    assert "row-en" in html
+    assert '?lang=it' in html
+    assert '?lang=en' in html
+    # CSS switches top/bottom row order dynamically by html[data-lang]
+    assert 'data-lang=en' in css or 'data-lang="en"' in css
+    for yt_url in [
+        "https://youtu.be/NlXHdz3vwuc",
+        "https://youtu.be/abVPrq4nX_k",
+        "https://youtu.be/7MLvXFKx4rA",
+        "https://youtu.be/70Twdomu3WM",
+        "https://youtu.be/wwVyw3pQF1U",
+    ]:
+        assert yt_url in html
     for slug_file in [
         "fendinebbia_palladiano_16x9.mp4",
         "idea-2-salama_v2_final.mp4",

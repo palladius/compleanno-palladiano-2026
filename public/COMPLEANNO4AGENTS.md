@@ -48,7 +48,11 @@
 ---
 
 ## 🍽️ Food, Wine, Cost & Dietary Requirements
-- **Real Menu:** Trio of first courses (2 meat + 1 vegetarian, plus extra options for vegetarians/celiacs), Romagna meat main course with sides (vegetarian/allergy alternatives available), and birthday cake/dessert.
+- **Real Menu (Dec 29, 2026):**
+  - *First Courses:* Tortellini alla panna (cream sauce), Ricotta & spinach ravioli with Modena IGP balsamic vinegar, Tagliatelle with red mushroom ragù.
+  - *Main Courses:* Tasting of Cotechino & Salama da sugo with mashed potatoes, Mixed Romagna meat grill with sides.
+  - *Desserts:* Zuppa inglese, Latte brulè.
+  - *(Dedicated vegetarian, celiac/gluten-free, and allergy alternatives are available via the RSVP form.)*
 - **Wine:** White and red wine are **offered by Riccardo! 🍷**
 - **Estimated Dinner Cost:** Around **€40 per person** (wine on Riccardo; on-site rooms at Ai Dossi are free for long-distance guests).
 - **Special diets** (celiac/gluten-free, vegetarian, vegan, allergies) are accommodated — **must be specified in the RSVP Google Form** (recommended deadline: **December 20**) so the kitchen can prepare properly.

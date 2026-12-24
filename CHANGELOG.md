@@ -1,5 +1,16 @@
 # Changelog 📝✨
 
+## [1.4.4] - 2026-12-24
+### Added & Fixed 🎬🌐🍽️
+- **Querystring `?lang=it` / `?lang=en` persistente nel selettore lingua in alto (`src/layouts/Layout.astro`)**:
+  - Cliccare `🇮🇹` o `🇬🇧` aggiorna sempre esplicitamente `?lang=it` / `?lang=en` nella barra URL, propaga `?lang=` sui link di navigazione interni e si riaggancia pulitamente su ogni transizione Astro (`astro:page-load` + `popstate`).
+- **Pagina `/trailers` ordinata dinamicamente per lingua + tutti gli 11 link YouTube (`src/pages/trailers.astro`)**:
+  - La lingua scelta (`?lang=it` o `?lang=en`) viene mostrata **in cima** (con badge evidenza) e l'altra lingua **in basso**, invertendosi istantaneamente al cambio lingua in alto o dalle pillole `?lang=it` / `?lang=en`.
+  - Aggiunti tutti gli **11 link YouTube verificati** (inclusi i 4 verticali `9:16` `#Shorts` e il Supercut da 2:00) con chip `▶ YT` sulle card e player YouTube integrato nel lightbox.
+- **Menu Ufficiale Reale 29.12.2026 (`src/pages/menu.astro`, `docs/COMPLEANNO4AGENTS.md`, `public/COMPLEANNO4AGENTS.md`)**:
+  - Aggiornato lo spoiler del menu reale con Tortellini alla panna, Ravioli ricotta e spinaci al balsamico di Modena IGP, Tagliatelle al ragù rosso di funghi, Cotechino & Salama da sugo con patate schiacciate, Grigliata mista, Zuppa inglese (*zopa ingleisa!*) e Latte brulè.
+- **Test di regressione (`scripts/test_pages.py`)**: verificati `?lang=it`/`?lang=en`, riordino CSS `.row-it`/`.row-en`, link YouTube e piatti del menu reale.
+
 ## [1.4.3] - 2026-12-23
 ### Added 🎬🇬🇧🇮🇹
 - **Pulsante bidirezionale «🇬🇧 See it in English» / «🇮🇹 Guardalo in Italiano» nel dock del trailer (`src/pages/index.astro`, `src/layouts/Layout.astro`)**:

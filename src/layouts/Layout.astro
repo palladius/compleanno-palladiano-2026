@@ -290,44 +290,43 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
     <!-- LANGUAGE & MOBILE MENU CONTROLLER SCRIPT -->
     <script is:inline>
       (function() {
-        const params = new URLSearchParams(window.location.search);
-        const queryLang = (params.get('lang') || '').toLowerCase();
-        const initialLang = (queryLang === 'en' || queryLang === 'it')
-          ? queryLang
-          : (localStorage.getItem('palladius_lang') || 'it');
-        setLanguage(initialLang === 'en' ? 'en' : 'it', false);
-
-        const headerEl = document.getElementById('siteHeader');
-        if (headerEl && headerEl.dataset.layoutBound === '1') return;
-        if (headerEl) headerEl.dataset.layoutBound = '1';
-
-        const btnIt = document.getElementById('btnLangIt');
-        const btnEn = document.getElementById('btnLangEn');
-
-        if (btnIt && btnEn) {
-          btnIt.addEventListener('click', () => setLanguage('it', true));
-          btnEn.addEventListener('click', () => setLanguage('en', true));
+        function syncInternalLinksWithLang(lang) {
+          try {
+            const origin = window.location.origin;
+            document.querySelectorAll('header a[href], footer a[href], a[data-preserve-lang]').forEach((a) => {
+              const rawHref = a.getAttribute('href');
+              if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+              if (a.getAttribute('target') === '_blank' || rawHref.endsWith('.md')) return;
+              const parsed = new URL(a.href, window.location.href);
+              if (parsed.origin !== origin) return;
+              parsed.searchParams.set('lang', lang);
+              a.setAttribute('href', parsed.pathname + parsed.search + parsed.hash);
+            });
+          } catch (e) {}
         }
 
         function setLanguage(lang, updateUrl) {
-          document.documentElement.setAttribute('data-lang', lang);
-          document.documentElement.lang = lang;
-          try { localStorage.setItem('palladius_lang', lang); } catch (e) {}
+          const normalized = lang === 'en' ? 'en' : 'it';
+          document.documentElement.setAttribute('data-lang', normalized);
+          document.documentElement.lang = normalized;
+          try { localStorage.setItem('palladius_lang', normalized); } catch (e) {}
 
           if (updateUrl) {
             try {
               const url = new URL(window.location.href);
-              if (lang === 'en') {
+              if (normalized === 'en') {
                 url.searchParams.set('lang', 'en');
               } else {
-                url.searchParams.delete('lang');
+                url.searchParams.set('lang', 'it');
               }
               window.history.replaceState(window.history.state, '', url);
             } catch (e) {}
           }
 
+          syncInternalLinksWithLang(normalized);
+
           document.querySelectorAll('[data-placeholder-it][data-placeholder-en]').forEach((el) => {
-            const nextPh = el.getAttribute(lang === 'en' ? 'data-placeholder-en' : 'data-placeholder-it');
+            const nextPh = el.getAttribute(normalized === 'en' ? 'data-placeholder-en' : 'data-placeholder-it');
             if (nextPh) el.setAttribute('placeholder', nextPh);
           });
 
@@ -335,178 +334,209 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
           const enBtn = document.getElementById('btnLangEn');
 
           if (itBtn && enBtn) {
-            if (lang === 'it') {
+            if (normalized === 'it') {
               itBtn.classList.add('active');
               enBtn.classList.remove('active');
+              itBtn.setAttribute('aria-pressed', 'true');
+              enBtn.setAttribute('aria-pressed', 'false');
             } else {
               enBtn.classList.add('active');
               itBtn.classList.remove('active');
+              enBtn.setAttribute('aria-pressed', 'true');
+              itBtn.setAttribute('aria-pressed', 'false');
             }
           }
 
           try {
-            window.dispatchEvent(new CustomEvent('palladius:langchange', { detail: { lang } }));
+            window.dispatchEvent(new CustomEvent('palladius:langchange', { detail: { lang: normalized } }));
+            window.dispatchEvent(new CustomEvent('palladius-lang-change', { detail: { lang: normalized } }));
           } catch (e) {}
         }
 
-        
-        // Share Modal Controller (triggered from drawer)
-        const shareBtn = document.getElementById('btnShareModalDrawer');
-        const shareModal = document.getElementById('shareModal');
-        const shareBackdrop = document.getElementById('shareModalBackdrop');
-        const shareClose = document.getElementById('shareModalClose');
-        const copyBtn = document.getElementById('copyShareLinkBtn');
-        const shareInput = document.getElementById('shareUrlInput');
-        const qrImg = document.getElementById('qrCodeImg');
-        const waShareBtn = document.getElementById('waShareBtn');
-        const tgShareBtn = document.getElementById('tgShareBtn');
+        window.__palladianoSetLanguage = setLanguage;
 
-        // Universal 3-line App Menu Drawer Controller
-        const toggleBtn = document.getElementById('mobileMenuBtn');
-        const drawer = document.getElementById('mobileDrawer');
+        function initLayout() {
+          const params = new URLSearchParams(window.location.search);
+          const queryLang = (params.get('lang') || '').toLowerCase();
+          const hasExplicitQuery = queryLang === 'en' || queryLang === 'it';
+          const initialLang = hasExplicitQuery
+            ? queryLang
+            : (localStorage.getItem('palladius_lang') || 'it');
+          // Keep ?lang=en/it synced in URL when user already chose a language or passed ?lang=
+          setLanguage(initialLang === 'en' ? 'en' : 'it', !hasExplicitQuery && initialLang === 'en');
 
-        function closeDrawer() {
-          if (!drawer || !toggleBtn) return;
-          drawer.classList.remove('open');
-          toggleBtn.classList.remove('open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
-        }
+          const headerEl = document.getElementById('siteHeader');
+          if (headerEl && headerEl.dataset.layoutBound === '1') return;
+          if (headerEl) headerEl.dataset.layoutBound = '1';
 
-        function openShareModal() {
-          closeDrawer();
-          if (!shareModal) return;
-          const currentUrl = window.location.href;
-          const isEn = document.documentElement.getAttribute('data-lang') === 'en';
-          const shareText = isEn
-            ? '50th Palladian Birthday | 50 Shades of Yellow 💛'
-            : '50° Compleanno Palladiano | 50 Sfumature di Giallo 💛';
-          if (shareInput) shareInput.value = currentUrl;
-          if (qrImg) {
-            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&color=0f172a&bgcolor=ffffff&data=${encodeURIComponent(currentUrl)}`;
-          }
-          if (waShareBtn) {
-            waShareBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + currentUrl)}`;
-          }
-          if (tgShareBtn) {
-            tgShareBtn.href = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+          const btnIt = document.getElementById('btnLangIt');
+          const btnEn = document.getElementById('btnLangEn');
+
+          if (btnIt && btnEn) {
+            btnIt.addEventListener('click', () => setLanguage('it', true));
+            btnEn.addEventListener('click', () => setLanguage('en', true));
           }
 
-          shareModal.classList.add('active');
-          shareModal.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-        }
+          // Share Modal Controller (triggered from drawer)
+          const shareBtn = document.getElementById('btnShareModalDrawer');
+          const shareModal = document.getElementById('shareModal');
+          const shareBackdrop = document.getElementById('shareModalBackdrop');
+          const shareClose = document.getElementById('shareModalClose');
+          const copyBtn = document.getElementById('copyShareLinkBtn');
+          const shareInput = document.getElementById('shareUrlInput');
+          const qrImg = document.getElementById('qrCodeImg');
+          const waShareBtn = document.getElementById('waShareBtn');
+          const tgShareBtn = document.getElementById('tgShareBtn');
 
-        function closeShareModal() {
-          if (!shareModal) return;
-          shareModal.classList.remove('active');
-          shareModal.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-        }
+          // Universal 3-line App Menu Drawer Controller
+          const toggleBtn = document.getElementById('mobileMenuBtn');
+          const drawer = document.getElementById('mobileDrawer');
 
-        if (shareBtn) shareBtn.addEventListener('click', openShareModal);
-        if (shareClose) shareClose.addEventListener('click', closeShareModal);
-        if (shareBackdrop) shareBackdrop.addEventListener('click', closeShareModal);
+          function closeDrawer() {
+            if (!drawer || !toggleBtn) return;
+            drawer.classList.remove('open');
+            toggleBtn.classList.remove('open');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
 
-        if (copyBtn && shareInput) {
-          copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(shareInput.value).then(() => {
-              const itText = document.getElementById('copyBtnText');
-              const enText = document.getElementById('copyBtnTextEn');
-              if (itText) itText.innerText = '✅ Link Copiato!';
-              if (enText) enText.innerText = '✅ Link Copied!';
-              setTimeout(() => {
-                if (itText) itText.innerText = 'Copia Link 📋';
-                if (enText) enText.innerText = 'Copy Link 📋';
-              }, 2500);
-            });
-          });
-        }
-
-        // Open with AI / Copy Markdown Popover
-        const btnAiMenu = document.getElementById('btnAiMenu');
-        const aiPopover = document.getElementById('aiPopover');
-        const btnCopyMd = document.getElementById('btnCopyMd');
-        if (btnAiMenu && aiPopover) {
-          btnAiMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
+          function openShareModal() {
             closeDrawer();
-            const isOpen = aiPopover.classList.toggle('open');
-            btnAiMenu.setAttribute('aria-expanded', String(isOpen));
-          });
+            if (!shareModal) return;
+            const currentUrl = window.location.href;
+            const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+            const shareText = isEn
+              ? '50th Palladian Birthday | 50 Shades of Yellow 💛'
+              : '50° Compleanno Palladiano | 50 Sfumature di Giallo 💛';
+            if (shareInput) shareInput.value = currentUrl;
+            if (qrImg) {
+              qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&color=0f172a&bgcolor=ffffff&data=${encodeURIComponent(currentUrl)}`;
+            }
+            if (waShareBtn) {
+              waShareBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + currentUrl)}`;
+            }
+            if (tgShareBtn) {
+              tgShareBtn.href = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+            }
+
+            shareModal.classList.add('active');
+            shareModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+          }
+
+          function closeShareModal() {
+            if (!shareModal) return;
+            shareModal.classList.remove('active');
+            shareModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+          }
+
+          if (shareBtn) shareBtn.addEventListener('click', openShareModal);
+          if (shareClose) shareClose.addEventListener('click', closeShareModal);
+          if (shareBackdrop) shareBackdrop.addEventListener('click', closeShareModal);
+
+          if (copyBtn && shareInput) {
+            copyBtn.addEventListener('click', () => {
+              navigator.clipboard.writeText(shareInput.value).then(() => {
+                const itText = document.getElementById('copyBtnText');
+                const enText = document.getElementById('copyBtnTextEn');
+                if (itText) itText.innerText = '✅ Link Copiato!';
+                if (enText) enText.innerText = '✅ Link Copied!';
+                setTimeout(() => {
+                  if (itText) itText.innerText = 'Copia Link 📋';
+                  if (enText) enText.innerText = 'Copy Link 📋';
+                }, 2500);
+              });
+            });
+          }
+
+          // Open with AI / Copy Markdown Popover
+          const btnAiMenu = document.getElementById('btnAiMenu');
+          const aiPopover = document.getElementById('aiPopover');
+          const btnCopyMd = document.getElementById('btnCopyMd');
+          if (btnAiMenu && aiPopover) {
+            btnAiMenu.addEventListener('click', (e) => {
+              e.stopPropagation();
+              closeDrawer();
+              const isOpen = aiPopover.classList.toggle('open');
+              btnAiMenu.setAttribute('aria-expanded', String(isOpen));
+            });
+          }
+          if (btnCopyMd) {
+            btnCopyMd.addEventListener('click', async () => {
+              const mdUrl = btnCopyMd.getAttribute('data-md-url');
+              if (!mdUrl) return;
+              try {
+                const res = await fetch(mdUrl);
+                const mdText = await res.text();
+                await navigator.clipboard.writeText(mdText);
+                const itEl = document.getElementById('copyMdLabelIt');
+                const enEl = document.getElementById('copyMdLabelEn');
+                if (itEl) itEl.innerText = '✅ Copiato!';
+                if (enEl) enEl.innerText = '✅ Copied!';
+                setTimeout(() => {
+                  if (itEl) itEl.innerText = 'Copia Markdown';
+                  if (enEl) enEl.innerText = 'Copy Markdown';
+                }, 2200);
+              } catch (err) {
+                window.open(mdUrl, '_blank', 'noopener,noreferrer');
+              }
+            });
+          }
+
+          if (toggleBtn && drawer) {
+            toggleBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const isOpen = drawer.classList.toggle('open');
+              toggleBtn.classList.toggle('open', isOpen);
+              toggleBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+          }
+        }
+
+        if (!window.__palladianoLayoutDocBound) {
+          window.__palladianoLayoutDocBound = true;
           document.addEventListener('click', (e) => {
-            if (!aiPopover.contains(e.target) && e.target !== btnAiMenu) {
-              aiPopover.classList.remove('open');
-              btnAiMenu.setAttribute('aria-expanded', 'false');
+            const curDrawer = document.getElementById('mobileDrawer');
+            const curToggle = document.getElementById('mobileMenuBtn');
+            const curAiPop = document.getElementById('aiPopover');
+            const curAiBtn = document.getElementById('btnAiMenu');
+            if (curDrawer && curToggle && curDrawer.classList.contains('open') && !curDrawer.contains(e.target) && !curToggle.contains(e.target)) {
+              curDrawer.classList.remove('open');
+              curToggle.classList.remove('open');
+              curToggle.setAttribute('aria-expanded', 'false');
+            }
+            if (curAiPop && curAiBtn && !curAiPop.contains(e.target) && e.target !== curAiBtn) {
+              curAiPop.classList.remove('open');
+              curAiBtn.setAttribute('aria-expanded', 'false');
             }
           });
-        }
-        if (btnCopyMd) {
-          btnCopyMd.addEventListener('click', async () => {
-            const mdUrl = btnCopyMd.getAttribute('data-md-url');
-            if (!mdUrl) return;
-            try {
-              const res = await fetch(mdUrl);
-              const mdText = await res.text();
-              await navigator.clipboard.writeText(mdText);
-              const itEl = document.getElementById('copyMdLabelIt');
-              const enEl = document.getElementById('copyMdLabelEn');
-              if (itEl) itEl.innerText = '✅ Copiato!';
-              if (enEl) enEl.innerText = '✅ Copied!';
-              setTimeout(() => {
-                if (itEl) itEl.innerText = 'Copia Markdown';
-                if (enEl) enEl.innerText = 'Copy Markdown';
-              }, 2200);
-            } catch (err) {
-              window.open(mdUrl, '_blank', 'noopener,noreferrer');
-            }
-          });
-        }
 
-        if (toggleBtn && drawer) {
-          toggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = drawer.classList.toggle('open');
-            toggleBtn.classList.toggle('open', isOpen);
-            toggleBtn.setAttribute('aria-expanded', String(isOpen));
-          });
-
-          if (!window.__palladianoLayoutDocBound) {
-            window.__palladianoLayoutDocBound = true;
-            document.addEventListener('click', (e) => {
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
               const curDrawer = document.getElementById('mobileDrawer');
               const curToggle = document.getElementById('mobileMenuBtn');
-              const curAiPop = document.getElementById('aiPopover');
-              const curAiBtn = document.getElementById('btnAiMenu');
-              if (curDrawer && curToggle && curDrawer.classList.contains('open') && !curDrawer.contains(e.target) && !curToggle.contains(e.target)) {
+              const curModal = document.getElementById('shareModal');
+              if (curDrawer && curToggle) {
                 curDrawer.classList.remove('open');
                 curToggle.classList.remove('open');
                 curToggle.setAttribute('aria-expanded', 'false');
               }
-              if (curAiPop && curAiBtn && !curAiPop.contains(e.target) && e.target !== curAiBtn) {
-                curAiPop.classList.remove('open');
-                curAiBtn.setAttribute('aria-expanded', 'false');
+              if (curModal) {
+                curModal.classList.remove('active');
+                curModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
               }
-            });
+            }
+          });
 
-            document.addEventListener('keydown', (e) => {
-              if (e.key === 'Escape') {
-                const curDrawer = document.getElementById('mobileDrawer');
-                const curToggle = document.getElementById('mobileMenuBtn');
-                const curModal = document.getElementById('shareModal');
-                if (curDrawer && curToggle) {
-                  curDrawer.classList.remove('open');
-                  curToggle.classList.remove('open');
-                  curToggle.setAttribute('aria-expanded', 'false');
-                }
-                if (curModal) {
-                  curModal.classList.remove('active');
-                  curModal.setAttribute('aria-hidden', 'true');
-                  document.body.style.overflow = '';
-                }
-              }
-            });
-          }
+          document.addEventListener('astro:page-load', initLayout);
+          window.addEventListener('popstate', () => {
+            const q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+            if (q === 'en' || q === 'it') setLanguage(q, false);
+          });
         }
+
+        initLayout();
       })();
     </script>
 

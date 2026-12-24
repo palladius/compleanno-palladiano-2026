@@ -3,42 +3,71 @@ import Layout from '../layouts/Layout.astro';
 
 const baseUrl = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
 
-const italianTrailers = [
+interface TrailerItem {
+  id: string;
+  title: string;
+  badge?: string;
+  src?: string;
+  poster?: string;
+  youtubeId?: string;
+  youtubeUrl?: string;
+  isShort?: boolean;
+}
+
+const italianTrailers: TrailerItem[] = [
+  {
+    id: 'interleaved-it',
+    title: "Director's Cut Alternato (70s)",
+    badge: '★ Consigliato',
+    src: `${baseUrl}/videos/swarm/compleanno_palladiano_50_interleaved_it.mp4`,
+    poster: `${baseUrl}/videos/swarm/compleanno_palladiano_50_interleaved_it_poster.jpg`,
+    youtubeId: 'NlXHdz3vwuc',
+    youtubeUrl: 'https://youtu.be/NlXHdz3vwuc',
+  },
   {
     id: 'fendinebbia',
     title: 'Fendinebbia Palladiano',
+    badge: '1/4',
     src: `${baseUrl}/videos/swarm/fendinebbia_palladiano_16x9.mp4`,
     poster: `${baseUrl}/videos/swarm/fendinebbia_poster.jpg`,
+    youtubeId: 'xsImQSfPXxk',
+    youtubeUrl: 'https://youtu.be/xsImQSfPXxk',
   },
   {
     id: 'salama',
     title: 'La Salama da Sugo',
+    badge: '2/4',
     src: `${baseUrl}/videos/swarm/idea-2-salama_v2_final.mp4`,
     poster: `${baseUrl}/videos/swarm/idea-2-salama_v2_poster.jpg`,
+    youtubeId: '70Twdomu3WM',
+    youtubeUrl: 'https://youtu.be/70Twdomu3WM',
   },
   {
     id: 'luisona',
     title: "La Luisona del '76",
+    badge: '3/4',
     src: `${baseUrl}/videos/swarm/idea-3-luisona_final.mp4`,
     poster: `${baseUrl}/videos/swarm/idea-3-luisona_poster.jpg`,
+    youtubeId: 'ht1gpjEEUDE',
+    youtubeUrl: 'https://youtu.be/ht1gpjEEUDE',
   },
   {
     id: 'giallo50',
     title: '50 Sfumature di Giallo',
+    badge: '4/4',
     src: `${baseUrl}/videos/swarm/idea-4-giallo50_final.mp4`,
     poster: `${baseUrl}/videos/swarm/idea-4-giallo50_poster.jpg`,
-  },
-  {
-    id: 'interleaved-it',
-    title: "Director's Cut Alternato",
-    src: `${baseUrl}/videos/swarm/compleanno_palladiano_50_interleaved_it.mp4`,
-    poster: `${baseUrl}/videos/swarm/compleanno_palladiano_50_interleaved_it_poster.jpg`,
+    youtubeId: '3MEiFqO5sC4',
+    youtubeUrl: 'https://youtu.be/3MEiFqO5sC4',
   },
   {
     id: 'supercut',
-    title: 'Il Supercut Completo',
+    title: 'Il Supercut Completo (2:00)',
+    badge: '4 Film',
     src: `${baseUrl}/videos/swarm/compleanno_palladiano_50_supercut.mp4`,
     poster: `${baseUrl}/videos/swarm/compleanno_palladiano_50_supercut_poster.jpg`,
+    youtubeId: 'wwVyw3pQF1U',
+    youtubeUrl: 'https://youtu.be/wwVyw3pQF1U',
   },
   {
     id: 'filo-jfk',
@@ -78,12 +107,54 @@ const italianTrailers = [
   },
 ];
 
-const englishTrailers = [
+const italianShorts: TrailerItem[] = [
+  {
+    id: 'short-nebbia',
+    title: 'Fendinebbia Palladiano (9:16)',
+    badge: '📱 #Shorts',
+    poster: `${baseUrl}/videos/swarm/fendinebbia_poster.jpg`,
+    youtubeId: 'nvluzpwKEpo',
+    youtubeUrl: 'https://youtu.be/nvluzpwKEpo',
+    isShort: true,
+  },
+  {
+    id: 'short-salama',
+    title: 'La Salama da Sugo & Menu (9:16)',
+    badge: '📱 #Shorts',
+    poster: `${baseUrl}/videos/swarm/idea-2-salama_v2_poster.jpg`,
+    youtubeId: 'T4S2t4iVEQE',
+    youtubeUrl: 'https://youtu.be/T4S2t4iVEQE',
+    isShort: true,
+  },
+  {
+    id: 'short-giallo50',
+    title: '50 Sfumature di Giallo (9:16)',
+    badge: '📱 #Shorts',
+    poster: `${baseUrl}/videos/swarm/idea-4-giallo50_poster.jpg`,
+    youtubeId: 'O7qlvfYi88M',
+    youtubeUrl: 'https://youtu.be/O7qlvfYi88M',
+    isShort: true,
+  },
+];
+
+const englishTrailers: TrailerItem[] = [
   {
     id: 'shades-yellow-en',
-    title: '50 Shades of Yellow',
+    title: '50 Shades of Yellow — International Edition',
+    badge: '★ Featured (16:9)',
     src: `${baseUrl}/videos/swarm/50_shades_of_yellow_en_16x9.mp4`,
     poster: `${baseUrl}/videos/swarm/50_shades_of_yellow_en_poster.jpg`,
+    youtubeId: 'abVPrq4nX_k',
+    youtubeUrl: 'https://youtu.be/abVPrq4nX_k',
+  },
+  {
+    id: 'shades-yellow-en-short',
+    title: '50 Shades of Yellow — Vertical #Shorts (9:16)',
+    badge: '📱 #Shorts',
+    poster: `${baseUrl}/videos/swarm/50_shades_of_yellow_en_poster.jpg`,
+    youtubeId: '7MLvXFKx4rA',
+    youtubeUrl: 'https://youtu.be/7MLvXFKx4rA',
+    isShort: true,
   },
   {
     id: 'action-en',
@@ -97,161 +168,344 @@ const englishTrailers = [
 <Layout title="Trailers | 50 Sfumature di Giallo 🎬" currentPage="trailers">
   <main class="trailers-shell">
     <header class="trailers-head">
-      <span class="nf-pill"><span class="nf-n">P</span> PALLADIUS ORIGINALS</span>
-      <h1>Trailers</h1>
+      <div class="trailers-head-top">
+        <div>
+          <span class="nf-pill"><span class="nf-n">P</span> PALLADIUS ORIGINALS</span>
+          <h1>Trailers &amp; Video</h1>
+        </div>
+        <div class="lang-order-bar" aria-label="Language order permalink">
+          <a href="?lang=it" class="lang-pill lang-pill-it" data-switch-lang="it">
+            <span>🇮🇹</span>
+            <span>Italiano in cima</span>
+          </a>
+          <a href="?lang=en" class="lang-pill lang-pill-en" data-switch-lang="en">
+            <span>🇬🇧</span>
+            <span>English on top</span>
+          </a>
+        </div>
+      </div>
+      <p class="trailers-sub">
+        <span lang-it>La lingua selezionata in alto (<code>?lang=it</code> / <code>?lang=en</code>) appare sempre per prima; l'altra lingua resta subito sotto. Clicca una card per il player o apri su YouTube.</span>
+        <span lang-en>Your selected language at the top (<code>?lang=en</code> / <code>?lang=it</code>) always appears first, with the other language right below. Click any card to play or open on YouTube.</span>
+      </p>
     </header>
 
-    <section class="trailer-row" aria-labelledby="heading-it">
-      <h2 id="heading-it">🇮🇹 Italiano</h2>
-      <div class="netflix-grid">
-        {italianTrailers.map((item) => (
-          <article
-            class="nf-card"
-            role="button"
-            tabindex="0"
-            data-src={item.src}
-            data-poster={item.poster}
-            data-title={item.title}
-            aria-label={item.title}
-          >
-            <div class="nf-thumb">
-              <video
-                src={item.src}
-                poster={item.poster}
-                muted
-                loop
-                playsinline
-                preload="none"
-                class="nf-card-video"
-              ></video>
-              <div class="nf-play-badge" aria-hidden="true">▶</div>
-            </div>
-            <h3 class="nf-card-title">{item.title}</h3>
-          </article>
-        ))}
-      </div>
-    </section>
+    <div class="trailers-rows" id="trailersRows">
+      <!-- ITALIAN ROW -->
+      <section class="trailer-row row-it" aria-labelledby="heading-it">
+        <div class="row-header">
+          <h2 id="heading-it">🇮🇹 Italiano</h2>
+          <span class="row-priority-tag tag-top-it">★ <span lang-it>Lingua scelta</span><span lang-en>Selected</span></span>
+          <span class="row-priority-tag tag-bottom-it"><span lang-it>Altra lingua</span><span lang-en>Italian Originals (Other Language)</span></span>
+        </div>
+        <div class="netflix-grid">
+          {italianTrailers.map((item) => (
+            <article
+              class="nf-card"
+              role="button"
+              tabindex="0"
+              data-src={item.src || ''}
+              data-poster={item.poster || ''}
+              data-title={item.title}
+              data-yt-id={item.youtubeId || ''}
+              data-yt-url={item.youtubeUrl || ''}
+              aria-label={item.title}
+            >
+              <div class="nf-thumb">
+                {item.src ? (
+                  <video
+                    src={item.src}
+                    poster={item.poster}
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    class="nf-card-video"
+                  ></video>
+                ) : (
+                  <img src={item.poster} alt={item.title} class="nf-card-video" loading="lazy" />
+                )}
+                {item.badge && <span class="nf-corner-badge">{item.badge}</span>}
+                <div class="nf-play-badge" aria-hidden="true">▶</div>
+              </div>
+              <div class="nf-card-foot">
+                <h3 class="nf-card-title">{item.title}</h3>
+                {item.youtubeUrl && (
+                  <a
+                    href={item.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yt-chip"
+                    title="Apri su YouTube"
+                  >▶ YT</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
 
-    <section class="trailer-row" aria-labelledby="heading-en">
-      <h2 id="heading-en">🇬🇧 Inglese</h2>
-      <div class="netflix-grid">
-        {englishTrailers.map((item) => (
-          <article
-            class="nf-card"
-            role="button"
-            tabindex="0"
-            data-src={item.src}
-            data-poster={item.poster}
-            data-title={item.title}
-            aria-label={item.title}
-          >
-            <div class="nf-thumb">
-              <video
-                src={item.src}
-                poster={item.poster}
-                muted
-                loop
-                playsinline
-                preload="none"
-                class="nf-card-video"
-              ></video>
-              <div class="nf-play-badge" aria-hidden="true">▶</div>
-            </div>
-            <h3 class="nf-card-title">{item.title}</h3>
-          </article>
-        ))}
-      </div>
-    </section>
+        <div class="shorts-subrow">
+          <h3 class="shorts-heading">
+            <span lang-it>📱 Verticali 9:16 per Smartphone (#Shorts su YouTube)</span>
+            <span lang-en>📱 Vertical 9:16 Mobile Cuts (Italian #Shorts on YouTube)</span>
+          </h3>
+          <div class="shorts-grid">
+            {italianShorts.map((item) => (
+              <article
+                class="nf-card nf-card-short"
+                role="button"
+                tabindex="0"
+                data-src=""
+                data-poster={item.poster || ''}
+                data-title={item.title}
+                data-yt-id={item.youtubeId || ''}
+                data-yt-url={item.youtubeUrl || ''}
+                aria-label={item.title}
+              >
+                <div class="nf-thumb">
+                  <img src={item.poster} alt={item.title} class="nf-card-video" loading="lazy" />
+                  {item.badge && <span class="nf-corner-badge">{item.badge}</span>}
+                  <div class="nf-play-badge" aria-hidden="true">▶</div>
+                </div>
+                <div class="nf-card-foot">
+                  <h4 class="nf-card-title">{item.title}</h4>
+                  {item.youtubeUrl && (
+                    <a
+                      href={item.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="yt-chip"
+                      title="Apri su YouTube"
+                    >▶ YT</a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGLISH ROW -->
+      <section class="trailer-row row-en" aria-labelledby="heading-en">
+        <div class="row-header">
+          <h2 id="heading-en">🇬🇧 Inglese</h2>
+          <span class="row-priority-tag tag-top-en">★ <span lang-it>Lingua scelta</span><span lang-en>Selected Language</span></span>
+          <span class="row-priority-tag tag-bottom-en"><span lang-it>Altra lingua (per ospiti internazionali)</span><span lang-en>Other Language</span></span>
+        </div>
+        <div class="netflix-grid">
+          {englishTrailers.map((item) => (
+            <article
+              class="nf-card"
+              role="button"
+              tabindex="0"
+              data-src={item.src || ''}
+              data-poster={item.poster || ''}
+              data-title={item.title}
+              data-yt-id={item.youtubeId || ''}
+              data-yt-url={item.youtubeUrl || ''}
+              aria-label={item.title}
+            >
+              <div class="nf-thumb">
+                {item.src ? (
+                  <video
+                    src={item.src}
+                    poster={item.poster}
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    class="nf-card-video"
+                  ></video>
+                ) : (
+                  <img src={item.poster} alt={item.title} class="nf-card-video" loading="lazy" />
+                )}
+                {item.badge && <span class="nf-corner-badge">{item.badge}</span>}
+                <div class="nf-play-badge" aria-hidden="true">▶</div>
+              </div>
+              <div class="nf-card-foot">
+                <h3 class="nf-card-title">{item.title}</h3>
+                {item.youtubeUrl && (
+                  <a
+                    href={item.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yt-chip"
+                    title="Open on YouTube"
+                  >▶ YT</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- NETFLIX FULLSCREEN LIGHTBOX PLAYER -->
+  <!-- NETFLIX FULLSCREEN LIGHTBOX PLAYER (MP4 + YOUTUBE EMBED) -->
   <div id="trailerLightbox" class="lb-overlay" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="lb-backdrop" id="lbBackdrop"></div>
     <div class="lb-box">
       <div class="lb-bar">
         <span class="lb-title" id="lbTitle"></span>
-        <button type="button" class="lb-close" id="lbClose" aria-label="Chiudi / Close">&times;</button>
+        <div class="lb-bar-actions">
+          <a id="lbYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="lb-yt-btn" style="display: none;">
+            ▶ YouTube ↗
+          </a>
+          <button type="button" class="lb-close" id="lbClose" aria-label="Chiudi / Close">&times;</button>
+        </div>
       </div>
       <div class="lb-stage">
         <video id="lbVideo" controls autoplay playsinline class="lb-video"></video>
+        <iframe
+          id="lbIframe"
+          class="lb-iframe"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="display: none;"
+        ></iframe>
       </div>
     </div>
   </div>
 
   <script is:inline>
     (function () {
-      const cards = document.querySelectorAll('.nf-card');
-      const lightbox = document.getElementById('trailerLightbox');
-      const lbBackdrop = document.getElementById('lbBackdrop');
-      const lbClose = document.getElementById('lbClose');
-      const lbVideo = document.getElementById('lbVideo');
-      const lbTitle = document.getElementById('lbTitle');
+      function initTrailersPage() {
+        const root = document.getElementById('trailersRows');
+        if (!root || root.dataset.trailersBound === '1') return;
+        root.dataset.trailersBound = '1';
 
-      function openLightbox(card) {
-        if (!lightbox || !lbVideo) return;
-        const src = card.getAttribute('data-src') || '';
-        const poster = card.getAttribute('data-poster') || '';
-        const title = card.getAttribute('data-title') || '';
+        const cards = root.querySelectorAll('.nf-card');
+        const lightbox = document.getElementById('trailerLightbox');
+        const lbBackdrop = document.getElementById('lbBackdrop');
+        const lbClose = document.getElementById('lbClose');
+        const lbVideo = document.getElementById('lbVideo');
+        const lbIframe = document.getElementById('lbIframe');
+        const lbTitle = document.getElementById('lbTitle');
+        const lbYoutubeLink = document.getElementById('lbYoutubeLink');
 
-        const preview = card.querySelector('video');
-        if (preview) {
-          preview.pause();
-          preview.currentTime = 0;
-        }
-
-        if (lbTitle) lbTitle.textContent = title;
-        lbVideo.setAttribute('poster', poster);
-        lbVideo.src = src;
-        lbVideo.muted = false;
-        lbVideo.currentTime = 0;
-
-        lightbox.classList.add('active');
-        lightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-
-        lbVideo.play().catch(() => {
-          lbVideo.muted = true;
-          lbVideo.play().catch(() => {});
-        });
-      }
-
-      function closeLightbox() {
-        if (!lightbox || !lightbox.classList.contains('active')) return;
-        lightbox.classList.remove('active');
-        lightbox.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lbVideo) {
-          lbVideo.pause();
-          lbVideo.removeAttribute('src');
-          lbVideo.load();
-        }
-      }
-
-      cards.forEach((card) => {
-        const preview = card.querySelector('video');
-        if (preview) {
-          card.addEventListener('mouseenter', () => {
-            preview.play().catch(() => {});
+        // Inline language switch pills sync with Layout's querystring setter
+        document.querySelectorAll('[data-switch-lang]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const targetLang = link.getAttribute('data-switch-lang');
+            if (targetLang && typeof window.__palladianoSetLanguage === 'function') {
+              e.preventDefault();
+              window.__palladianoSetLanguage(targetLang, true);
+            }
           });
-          card.addEventListener('mouseleave', () => {
+        });
+
+        function openLightbox(card) {
+          if (!lightbox || !lbVideo) return;
+          const src = card.getAttribute('data-src') || '';
+          const poster = card.getAttribute('data-poster') || '';
+          const title = card.getAttribute('data-title') || '';
+          const ytId = card.getAttribute('data-yt-id') || '';
+          const ytUrl = card.getAttribute('data-yt-url') || '';
+
+          const preview = card.querySelector('video');
+          if (preview) {
             preview.pause();
             preview.currentTime = 0;
+          }
+
+          if (lbTitle) lbTitle.textContent = title;
+          if (lbYoutubeLink) {
+            if (ytUrl) {
+              lbYoutubeLink.href = ytUrl;
+              lbYoutubeLink.style.display = 'inline-flex';
+            } else {
+              lbYoutubeLink.style.display = 'none';
+            }
+          }
+
+          if (src) {
+            if (lbIframe) {
+              lbIframe.style.display = 'none';
+              lbIframe.src = '';
+            }
+            lbVideo.style.display = 'block';
+            lbVideo.setAttribute('poster', poster);
+            lbVideo.src = src;
+            lbVideo.muted = false;
+            lbVideo.currentTime = 0;
+            lbVideo.play().catch(() => {
+              lbVideo.muted = true;
+              lbVideo.play().catch(() => {});
+            });
+          } else if (ytId && lbIframe) {
+            lbVideo.pause();
+            lbVideo.removeAttribute('src');
+            lbVideo.style.display = 'none';
+            lbIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+            lbIframe.style.display = 'block';
+          }
+
+          lightbox.classList.add('active');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          if (!lightbox || !lightbox.classList.contains('active')) return;
+          lightbox.classList.remove('active');
+          lightbox.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (lbVideo) {
+            lbVideo.pause();
+            lbVideo.removeAttribute('src');
+            lbVideo.load();
+          }
+          if (lbIframe) {
+            lbIframe.src = '';
+            lbIframe.style.display = 'none';
+          }
+        }
+
+        cards.forEach((card) => {
+          const preview = card.querySelector('video');
+          if (preview) {
+            card.addEventListener('mouseenter', () => {
+              preview.play().catch(() => {});
+            });
+            card.addEventListener('mouseleave', () => {
+              preview.pause();
+              preview.currentTime = 0;
+            });
+          }
+          card.querySelectorAll('.yt-chip').forEach((chip) => {
+            chip.addEventListener('click', (e) => e.stopPropagation());
+          });
+          card.addEventListener('click', () => openLightbox(card));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(card);
+            }
+          });
+        });
+
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+
+        if (!window.__palladianoTrailersEscBound) {
+          window.__palladianoTrailersEscBound = true;
+          window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              const curLb = document.getElementById('trailerLightbox');
+              if (curLb && curLb.classList.contains('active')) {
+                document.getElementById('lbClose')?.click();
+              }
+            }
           });
         }
-        card.addEventListener('click', () => openLightbox(card));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openLightbox(card);
-          }
-        });
-      });
+      }
 
-      if (lbClose) lbClose.addEventListener('click', closeLightbox);
-      if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeLightbox();
-      });
+      if (!window.__palladianoTrailersPageLoadBound) {
+        window.__palladianoTrailersPageLoadBound = true;
+        document.addEventListener('astro:page-load', initTrailersPage);
+      }
+      initTrailersPage();
     })();
   </script>
 </Layout>
@@ -266,9 +520,111 @@ const englishTrailers = [
   .trailers-head {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.75rem;
     margin-bottom: 2.2rem;
+  }
+
+  .trailers-head-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .trailers-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 72ch;
+    margin: 0;
+  }
+
+  .trailers-sub code {
+    color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.12);
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    font-size: 0.86em;
+  }
+
+  .lang-order-bar {
+    display: inline-flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .lang-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: all 0.2s ease;
+  }
+
+  .lang-pill:hover {
+    border-color: rgba(245, 158, 11, 0.6);
+    color: #fff;
+  }
+
+  :global(html[data-lang="it"]) .lang-pill-it,
+  :global(html[data-lang="en"]) .lang-pill-en {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.75);
+    color: #fde68a;
+  }
+
+  /* DYNAMIC LANGUAGE-DRIVEN TOP / BOTTOM ROW ORDERING */
+  .trailers-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  :global(html[data-lang="it"]) .row-it { order: 1; }
+  :global(html[data-lang="it"]) .row-en { order: 2; }
+  :global(html[data-lang="en"]) .row-en { order: 1; }
+  :global(html[data-lang="en"]) .row-it { order: 2; }
+
+  .row-priority-tag {
+    display: none;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  :global(html[data-lang="it"]) .tag-top-it,
+  :global(html[data-lang="en"]) .tag-top-en {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(245, 158, 11, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+  }
+
+  :global(html[data-lang="it"]) .tag-bottom-en,
+  :global(html[data-lang="en"]) .tag-bottom-it {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+
+  :global(html[data-lang="it"]) .row-en,
+  :global(html[data-lang="en"]) .row-it {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .nf-pill {
@@ -302,19 +658,24 @@ const englishTrailers = [
     color: #f8fafc;
     letter-spacing: -0.02em;
     line-height: 1.05;
+    margin-top: 0.35rem;
   }
 
-  .trailer-row {
-    margin-bottom: 3rem;
+  .row-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
   }
 
   .trailer-row h2 {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 800;
     letter-spacing: 0.01em;
     color: #f8fafc;
-    margin-bottom: 1.1rem;
+    margin: 0;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -324,6 +685,24 @@ const englishTrailers = [
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
     gap: 1.35rem;
+  }
+
+  .shorts-subrow {
+    margin-top: 2rem;
+  }
+
+  .shorts-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin: 0 0 0.9rem 0;
+  }
+
+  .shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.1rem;
   }
 
   .nf-card {
@@ -340,7 +719,7 @@ const englishTrailers = [
 
   .nf-card:hover,
   .nf-card:focus-visible {
-    transform: scale(1.035);
+    transform: scale(1.03);
     border-color: rgba(245, 158, 11, 0.65);
     box-shadow: 0 22px 50px rgba(0, 0, 0, 0.78), 0 0 28px rgba(245, 158, 11, 0.2);
     z-index: 5;
@@ -359,6 +738,21 @@ const englishTrailers = [
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .nf-corner-badge {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fef3c7;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
   }
 
   .nf-play-badge {
@@ -381,12 +775,19 @@ const englishTrailers = [
     transform: scale(1.15);
   }
 
+  .nf-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.75rem 0.95rem;
+  }
+
   .nf-card-title {
     font-family: 'Outfit', sans-serif;
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: #f1f5f9;
-    padding: 0.8rem 1rem;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -395,6 +796,28 @@ const englishTrailers = [
 
   .nf-card:hover .nf-card-title {
     color: var(--accent-gold);
+  }
+
+  .yt-chip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .yt-chip:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
   }
 
   /* LIGHTBOX */
@@ -436,9 +859,34 @@ const englishTrailers = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: 0.7rem 1.15rem;
     background: #0f172a;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .lb-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .lb-yt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.18s ease;
+  }
+
+  .lb-yt-btn:hover {
+    background: #b91c1c;
   }
 
   .lb-title {
@@ -477,15 +925,18 @@ const englishTrailers = [
     background: #000;
   }
 
-  .lb-video {
+  .lb-video,
+  .lb-iframe {
     width: 100%;
     height: 100%;
     display: block;
+    border: 0;
     background: #000;
   }
 
   @media (max-width: 640px) {
-    .netflix-grid {
+    .netflix-grid,
+    .shorts-grid {
       grid-template-columns: 1fr;
     }
   }
