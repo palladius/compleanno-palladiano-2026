@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.4.7] - 2026-12-24
+### Removed 🗑️🎬
+- Rimosso dal sito (`/trailers`) e da git anche *«Filo: 00Vino Argenta»* (`filo_03_00vino_argenta_it.mp4` + poster) — altri ~12 MB risparmiati.
+
 ## [1.4.6] - 2026-12-24
 ### Removed 🗑️🎬
 - Rimossi dal sito (`/trailers`) e da git anche *«Action Birthday Trailer»* (`riccardo_birthday_action_trailer.mp4` + poster) e *«Filo: Mission Nebbia»* (`filo_02_mission_nebbia_it.mp4` + poster) — altri ~31 MB risparmiati.
