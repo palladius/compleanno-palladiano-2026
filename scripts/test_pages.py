@@ -226,6 +226,8 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
         "riccardo_birthday_action_trailer.mp4",
     ]:
         assert slug_file in html
+    assert "riccardo_birthday_mission_torta_it.mp4" not in html
+    assert "riccardo_birthday_expendables_it.mp4" not in html
 
 
 def test_global_persistent_birthday_audio_player_and_karaoke(dist):

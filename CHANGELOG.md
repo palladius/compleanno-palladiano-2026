@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.4.5] - 2026-12-24
+### Removed 🗑️🎬
+- Rimossi dal sito (`/trailers`) e da git i 2 vecchi video scartati *«Mission: Torta»* (`riccardo_birthday_mission_torta_it.mp4` + poster) e *«The Expendables del 50°»* (`riccardo_birthday_expendables_it.mp4` + poster) — ~43 MB risparmiati.
+
 ## [1.4.4] - 2026-12-24
 ### Added & Fixed 🎬🌐🍽️
 - **Querystring `?lang=it` / `?lang=en` persistente nel selettore lingua in alto (`src/layouts/Layout.astro`)**:
