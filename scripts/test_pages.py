@@ -231,6 +231,7 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
     assert "filo_02_mission_nebbia_it.mp4" not in html
     assert "filo_03_00vino_argenta_it.mp4" not in html
     assert "filo_01_jfk_nebbia_it.mp4" not in html
+    assert "riccardo_birthday_00vino_it.mp4" not in html
 
 
 def test_global_persistent_birthday_audio_player_and_karaoke(dist):

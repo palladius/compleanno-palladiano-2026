@@ -1,5 +1,9 @@
 # Changelog 📝✨
 
+## [1.4.9] - 2026-12-25
+### Changed 🎬
+- Tolto il link da `/trailers` a *«00Vino — Licenza di Brindare»* (4/10, tenuto archiviato nel repo in `public/videos/trailer_50/riccardo_birthday_00vino_it.mp4` senza esporlo sul sito).
+
 ## [1.4.8] - 2026-12-24
 ### Removed 🗑️🎬
 - Rimosso dal sito (`/trailers`) e da git anche *«Filo: JFK nella Nebbia»* (`filo_01_jfk_nebbia_it.mp4` + poster) — altri ~16 MB risparmiati.
