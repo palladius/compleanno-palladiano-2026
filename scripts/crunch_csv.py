@@ -454,18 +454,21 @@ def build_guests_data(
             continue
         raw_c = v.get("citta", "")
         v_region, _ = resolve_location(raw_c, mappings)
+        v_is_pair = (" + " in v_name or " + " in v_nick or str(v.get("party_size", "")) == "2")
+        v_party = int(v.get("party_size", 2 if v_is_pair else 1)) if str(v.get("party_size", "")).isdigit() else (2 if v_is_pair else 1)
+        v_plus = max(0, v_party - 1)
         maybe_verbal_list.append({
             "id": f"verbal-{v_idx}",
             "name": v_name,
             "nickname": v_nick,
             "status": "maybe_verbal",
             "source": v.get("fonte", "WhatsApp 💬"),
-            "party_size": 1,
-            "plus_ones": 0,
+            "party_size": v_party,
+            "plus_ones": v_plus,
             "is_family": False,
-            "plus_label_it": "",
-            "plus_label_en": "",
-            "partner_friend": "",
+            "plus_label_it": f"+{v_plus}" if v_plus else "",
+            "plus_label_en": f"+{v_plus}" if v_plus else "",
+            "partner_friend": "Sara" if "sara" in v_name.lower() else "",
             "city": raw_c,
             "region": v_region or raw_c,
             "group": v.get("gruppo", ""),
