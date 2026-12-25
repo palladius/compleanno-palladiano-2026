@@ -1,7 +1,7 @@
 {
   "summary": {
-    "confirmed_heads": 54,
-    "confirmed_cards": 35,
+    "confirmed_heads": 53,
+    "confirmed_cards": 34,
     "plus_ones_total": 19,
     "maybe_form_heads": 6,
     "maybe_form_cards": 5,
@@ -201,29 +201,6 @@
         "elvetica",
         "svizzera",
         "famiglia"
-      ],
-      "goliardia_url": ""
-    },
-    {
-      "id": "guest-8",
-      "name": "Antonella T.",
-      "nickname": "",
-      "status": "confirmed",
-      "source": "form",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Argenta (FE)",
-      "region": "Ferrara",
-      "group": "",
-      "role_badge": "",
-      "music_note": "🕺 Disco Inferno!",
-      "hashtags": [
-        "argenta",
-        "ferrara"
       ],
       "goliardia_url": ""
     },
