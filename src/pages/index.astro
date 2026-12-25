@@ -214,7 +214,7 @@ const dishes = [
             <span class="nf-title-it">Fendinebbia Palladiano 🇮🇹</span>
             <span class="nf-title-en">50 Shades of Yellow 🇬🇧</span>
           </span>
-          <span class="nf-tag-pill">AI SLOP 16:9</span>
+          <span class="nf-tag-pill" id="nfRatioTagPill">AI SLOP 16:9</span>
         </div>
         <div class="nf-topbar-right">
           <button type="button" class="nf-icon-btn" id="nfTopLangSwitchBtn" title="Cambia lingua trailer IT / EN">
@@ -230,14 +230,18 @@ const dishes = [
         </div>
       </div>
 
-      <!-- Pure 16:9 Cinema Video Frame (unobstructed!) -->
+      <!-- Responsive Cinema Video Frame: 9:16 on portrait mobile, 16:9 on landscape/desktop -->
       <div class="nf-video-frame" id="nfVideoFrame">
         <video
           id="nfTrailerVideo"
           data-src-it={`${baseUrl}/videos/swarm/fendinebbia_palladiano_16x9.mp4`}
           data-poster-it={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
+          data-src-it-portrait={`${baseUrl}/videos/swarm/fendinebbia_palladiano_9x16.mp4`}
+          data-poster-it-portrait={`${baseUrl}/videos/swarm/fendinebbia_9x16_poster.jpg`}
           data-src-en={`${baseUrl}/videos/swarm/50_shades_of_yellow_en_16x9.mp4`}
           data-poster-en={`${baseUrl}/videos/swarm/50_shades_of_yellow_en_poster.jpg`}
+          data-src-en-portrait={`${baseUrl}/videos/swarm/50_shades_of_yellow_en_9x16.mp4`}
+          data-poster-en-portrait={`${baseUrl}/videos/swarm/50_shades_of_yellow_en_9x16_poster.jpg`}
           poster={`${baseUrl}/videos/swarm/fendinebbia_poster.jpg`}
           loop
           playsinline
@@ -265,7 +269,7 @@ const dishes = [
             <span class="nf-switch-to-en">🇬🇧 See it in English</span>
             <span class="nf-switch-to-it">🇮🇹 Guardalo in Italiano</span>
           </button>
-          <span class="nf-meta-chip">HD 16:9</span>
+          <span class="nf-meta-chip" id="nfRatioChip">HD 16:9</span>
           <span class="nf-meta-chip">
             <span lang-it>Filo d'Argenta • 29 Dic 2026</span>
             <span lang-en>Filo d'Argenta • Dec 29, 2026</span>
@@ -1024,32 +1028,75 @@ const dishes = [
       if (nfSoundHint) nfSoundHint.classList.toggle('hidden', !isMuted);
     }
 
+    function isPortraitViewport() {
+      try {
+        const qRatio = (new URLSearchParams(window.location.search).get('ratio') || '').toLowerCase();
+        if (qRatio === '9x16' || qRatio === 'portrait') return true;
+        if (qRatio === '16x9' || qRatio === 'landscape') return false;
+      } catch (e) {}
+      return window.innerHeight > window.innerWidth;
+    }
+
     function setNfVideoLang(lang, options = {}) {
       if (!nfOverlay || !nfVideo) return;
       const videoLang = lang === 'en' ? 'en' : 'it';
+      const portrait = isPortraitViewport();
+      const orientationKey = portrait ? '9x16' : '16x9';
       const unmute = Boolean(options.unmute);
       const autoplay = options.autoplay !== false;
+      const preserveTime = Boolean(options.preserveTime);
 
       nfOverlay.setAttribute('data-video-lang', videoLang);
+      nfOverlay.setAttribute('data-video-ratio', orientationKey);
+      nfOverlay.classList.toggle('is-portrait', portrait);
       nfOverlay.setAttribute(
         'aria-label',
         videoLang === 'en' ? 'Trailer 50 Shades of Yellow (English)' : 'Trailer Fendinebbia Palladiano (Italiano)'
       );
 
-      const targetSrc = nfVideo.getAttribute(videoLang === 'en' ? 'data-src-en' : 'data-src-it');
-      const targetPoster = nfVideo.getAttribute(videoLang === 'en' ? 'data-poster-en' : 'data-poster-it');
-      const prevLang = nfVideo.getAttribute('data-loaded-lang');
+      const ratioTagPill = document.getElementById('nfRatioTagPill');
+      const ratioChip = document.getElementById('nfRatioChip');
+      if (ratioTagPill) ratioTagPill.textContent = portrait ? 'AI SLOP 9:16' : 'AI SLOP 16:9';
+      if (ratioChip) ratioChip.textContent = portrait ? 'HD 9:16' : 'HD 16:9';
+
+      const srcAttr = videoLang === 'en'
+        ? (portrait ? 'data-src-en-portrait' : 'data-src-en')
+        : (portrait ? 'data-src-it-portrait' : 'data-src-it');
+      const posterAttr = videoLang === 'en'
+        ? (portrait ? 'data-poster-en-portrait' : 'data-poster-en')
+        : (portrait ? 'data-poster-it-portrait' : 'data-poster-it');
+
+      const targetSrc = nfVideo.getAttribute(srcAttr) || nfVideo.getAttribute(videoLang === 'en' ? 'data-src-en' : 'data-src-it');
+      const targetPoster = nfVideo.getAttribute(posterAttr) || nfVideo.getAttribute(videoLang === 'en' ? 'data-poster-en' : 'data-poster-it');
+      const loadKey = `${videoLang}:${orientationKey}`;
+      const prevKey = nfVideo.getAttribute('data-loaded-key');
+      const resumeAt = preserveTime && isFinite(nfVideo.currentTime) ? nfVideo.currentTime : 0;
 
       if (targetPoster) nfVideo.poster = targetPoster;
-      if (targetSrc && prevLang !== videoLang) {
+      if (targetSrc && prevKey !== loadKey) {
         nfVideo.src = targetSrc;
+        nfVideo.setAttribute('data-loaded-key', loadKey);
         nfVideo.setAttribute('data-loaded-lang', videoLang);
         nfVideo.load();
+        if (resumeAt > 0.2) {
+          nfVideo.addEventListener(
+            'loadedmetadata',
+            () => {
+              try {
+                if (nfVideo.duration && resumeAt < nfVideo.duration - 0.5) {
+                  nfVideo.currentTime = resumeAt;
+                }
+              } catch (e) {}
+            },
+            { once: true }
+          );
+        }
+      } else if (!preserveTime) {
+        if (nfProgressFill) nfProgressFill.style.width = '0%';
+        try { nfVideo.currentTime = 0; } catch (e) {}
       }
 
-      if (nfProgressFill) nfProgressFill.style.width = '0%';
       nfVideo.muted = !unmute;
-      try { nfVideo.currentTime = 0; } catch (e) {}
 
       if (autoplay) {
         const p = nfVideo.play();
@@ -1073,9 +1120,18 @@ const dishes = [
       syncNfMuteUi();
     }
 
+    function emitVideoMode(active) {
+      window.__palladianoVideoModeActive = active;
+      try {
+        window.dispatchEvent(new CustomEvent('palladius:video-mode', { detail: { active, source: 'home-trailer' } }));
+      } catch (e) {}
+    }
+
     function openNetflixTrailer(unmute, forcedLang) {
       if (!nfOverlay) return;
       const targetLang = (forcedLang === 'en' || forcedLang === 'it') ? forcedLang : getSiteLang();
+      nfOverlay.dataset.nfIntroResolved = '1';
+      emitVideoMode(true);
       nfOverlay.classList.remove('closing');
       nfOverlay.classList.add('active');
       nfOverlay.setAttribute('aria-hidden', 'false');
@@ -1094,6 +1150,7 @@ const dishes = [
         nfOverlay.classList.remove('active', 'closing');
         nfOverlay.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        emitVideoMode(false);
       }, 240);
     }
 
@@ -1142,6 +1199,24 @@ const dishes = [
       }
     });
 
+    // React to mobile portrait <-> landscape rotation smoothly (9:16 <-> 16:9)
+    let nfResizeTimer = null;
+    function handleNfViewportChange() {
+      if (nfResizeTimer) clearTimeout(nfResizeTimer);
+      nfResizeTimer = setTimeout(() => {
+        if (!nfOverlay || !nfVideo) return;
+        const curLang = nfOverlay.getAttribute('data-video-lang') || getSiteLang();
+        const isActive = nfOverlay.classList.contains('active');
+        setNfVideoLang(curLang, {
+          autoplay: isActive && !nfVideo.paused,
+          unmute: !nfVideo.muted,
+          preserveTime: true,
+        });
+      }, 160);
+    }
+    window.addEventListener('resize', handleNfViewportChange);
+    window.addEventListener('orientationchange', handleNfViewportChange);
+
     // Auto-open on first visit in session (or if ?trailer=1 / ?trailer=en / ?trailer=it is passed), trying audio=true by default
     (function initNetflixIntro() {
       try {
@@ -1159,7 +1234,9 @@ const dishes = [
             openNetflixTrailer(!forceMuted);
           }
         } else {
+          if (nfOverlay) nfOverlay.dataset.nfIntroResolved = '1';
           setNfVideoLang(getSiteLang(), { autoplay: false, unmute: false });
+          emitVideoMode(false);
         }
       } catch (e) {
         openNetflixTrailer(true);
@@ -2407,6 +2484,50 @@ const dishes = [
     background: #000;
     overflow: hidden;
     cursor: pointer;
+  }
+
+  /* Responsive 9:16 Portrait Mobile Mode */
+  .nf-overlay.is-portrait .nf-stage {
+    width: min(94vw, 440px);
+    max-height: 96dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nf-overlay.is-portrait .nf-video-frame {
+    aspect-ratio: 9 / 16;
+    max-height: min(68dvh, 720px);
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .nf-overlay.is-portrait .nf-video {
+    object-fit: contain;
+  }
+
+  .nf-overlay.is-portrait .nf-topbar {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .nf-overlay.is-portrait .nf-originals,
+  .nf-overlay.is-portrait .nf-sep {
+    display: none;
+  }
+
+  .nf-overlay.is-portrait .nf-dock {
+    padding: 0.7rem 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .nf-overlay.is-portrait .nf-dock-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nf-overlay.is-portrait .nf-btn-dismiss {
+    width: 100%;
+    justify-content: center;
   }
 
   .nf-video {

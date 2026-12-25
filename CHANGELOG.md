@@ -1,5 +1,12 @@
 # Changelog 📝✨
 
+## [1.5.0] - 2026-12-25
+### Added & Fixed 📱🎬🎵
+- **Autoplay Homepage reattivo `9:16` vs `16:9` (`src/pages/index.astro`, `public/videos/swarm/`)**:
+  - Rileva automaticamente il rapporto viewport del client (`window.innerHeight > window.innerWidth`): su mobile verticale serve la versione **`9:16`** di *Fendinebbia Palladiano* (IT) e *50 Shades of Yellow* (EN), su mobile orizzontale e desktop serve **`16:9`**, con switch fluido su rotazione schermo (`resize`/`orientationchange`) e bottoni lingua IT/EN in alto a destra e nel dock.
+- **Esclusione mutua blindata tra Inno 50° e Video (`src/components/BirthdayAudioPlayer.astro`, `src/pages/index.astro`, `src/pages/trailers.astro`)**:
+  - Introdotto il bus eventi `palladius:video-mode` + controllo race-condition su apertura trailer + listener su `play`, `volumechange` (unmute) e `MutationObserver` su `#netflixTrailerOverlay` e `#trailerLightbox` (inclusi gli iframe YouTube `#Shorts`): se parte o è aperto un video la canzone sta ferma e non sovrappone mai; la canzone parte solo in modalità non-video (e se l'utente preme manualmente Play sulla canzone, mette in pausa eventuali video attivi).
+
 ## [1.4.9] - 2026-12-25
 ### Changed 🎬
 - Tolto il link da `/trailers` a *«00Vino — Licenza di Brindare»* (4/10, tenuto archiviato nel repo in `public/videos/trailer_50/riccardo_birthday_00vino_it.mp4` senza esporlo sul sito).

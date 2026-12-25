@@ -182,7 +182,12 @@ def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
     html = _page(dist, "")
     assert "netflixTrailerOverlay" in html
     assert "fendinebbia_palladiano_16x9.mp4" in html
+    assert "fendinebbia_palladiano_9x16.mp4" in html
     assert "50_shades_of_yellow_en_16x9.mp4" in html
+    assert "50_shades_of_yellow_en_9x16.mp4" in html
+    assert "isPortraitViewport" in html
+    assert "palladius:video-mode" in html
+    assert "pauseSongForVideo" in html
     assert "See it in English" in html
     assert "Guardalo in Italiano" in html
     assert "Rimuovi questa ciofeca, voglio vedere il sito" in html
@@ -192,8 +197,12 @@ def test_home_has_netflix_fendinebbia_autoplay_overlay(dist):
     assert "openNetflixTrailer(!forceMuted)" in html
     assert (dist / "videos" / "swarm" / "fendinebbia_palladiano_16x9.mp4").exists()
     assert (dist / "videos" / "swarm" / "fendinebbia_poster.jpg").exists()
+    assert (dist / "videos" / "swarm" / "fendinebbia_palladiano_9x16.mp4").exists()
+    assert (dist / "videos" / "swarm" / "fendinebbia_9x16_poster.jpg").exists()
     assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_16x9.mp4").exists()
     assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_poster.jpg").exists()
+    assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_9x16.mp4").exists()
+    assert (dist / "videos" / "swarm" / "50_shades_of_yellow_en_9x16_poster.jpg").exists()
 
 
 def test_trailers_page_has_netflix_it_and_en_sections(dist):

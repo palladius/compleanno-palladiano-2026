@@ -403,6 +403,9 @@ const englishTrailers: TrailerItem[] = [
           lightbox.classList.add('active');
           lightbox.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
+          try {
+            window.dispatchEvent(new CustomEvent('palladius:video-mode', { detail: { active: true, source: 'trailers-lightbox' } }));
+          } catch (e) {}
         }
 
         function closeLightbox() {
@@ -419,6 +422,9 @@ const englishTrailers: TrailerItem[] = [
             lbIframe.src = '';
             lbIframe.style.display = 'none';
           }
+          try {
+            window.dispatchEvent(new CustomEvent('palladius:video-mode', { detail: { active: false, source: 'trailers-lightbox' } }));
+          } catch (e) {}
         }
 
         cards.forEach((card) => {

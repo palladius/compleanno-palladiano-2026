@@ -158,15 +158,59 @@ const karaokeUrl = `${baseUrl}/karaoke`;
         return /\/karaoke\/?$/.test(window.location.pathname);
       }
 
+      function isHomeIntroExpectedToOpen() {
+        const nf = document.getElementById('netflixTrailerOverlay');
+        if (!nf) return false;
+        if (nf.classList.contains('active')) return true;
+        if (nf.dataset.nfIntroResolved === '1') return false;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const trailerParam = (params.get('trailer') || '').toLowerCase();
+          if (trailerParam === '0') return false;
+          if (trailerParam === '1' || trailerParam === 'en' || trailerParam === 'it') return true;
+          return sessionStorage.getItem('palladius_fendinebbia_dismissed_v1') !== '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
       function isVideoBlockingAudio() {
+        if (window.__palladianoVideoModeActive) return true;
+        if (isHomeIntroExpectedToOpen()) return true;
         const nf = document.getElementById('netflixTrailerOverlay');
         if (nf && nf.classList.contains('active')) return true;
+        const lb = document.getElementById('trailerLightbox');
+        if (lb && lb.classList.contains('active')) return true;
+        const dishModal = document.getElementById('dishModal');
+        const modalVid = document.getElementById('modalVid');
+        if (dishModal && dishModal.classList.contains('active') && modalVid && modalVid.style.display !== 'none') {
+          return true;
+        }
         const vids = document.querySelectorAll('video');
         for (let i = 0; i < vids.length; i++) {
           const v = vids[i];
-          if (!v.paused && !v.ended && !v.muted) return true;
+          const isHoverPreview = v.classList.contains('nf-card-video') || v.classList.contains('card-video');
+          if (!v.paused && !v.ended && (!v.muted || !isHoverPreview)) return true;
         }
         return false;
+      }
+
+      function pauseAllPageVideos() {
+        document.querySelectorAll('video').forEach((v) => {
+          try {
+            if (!v.paused) v.pause();
+          } catch (e) {}
+        });
+      }
+
+      function pauseSongForVideo() {
+        clearTimers();
+        waitingForGesture = false;
+        if (!audio.paused) {
+          audio.pause();
+        }
+        syncUi();
+        setStatus('in pausa (video attivo)', 'paused (video active)');
       }
 
       function syncUi() {
@@ -272,32 +316,57 @@ const karaokeUrl = `${baseUrl}/karaoke`;
       document.addEventListener('pointerdown', handleGestureUnlock, true);
       document.addEventListener('keydown', handleGestureUnlock, true);
 
-      // Pause background song automatically whenever any unmuted video starts playing
+      // Pause background song automatically whenever ANY real video plays or gets unmuted
       document.addEventListener(
         'play',
         (ev) => {
           const el = ev.target;
-          if (el && el.tagName === 'VIDEO' && !el.muted && !audio.paused) {
-            audio.pause();
-            clearTimers();
-            setStatus('in pausa (video attivo)', 'paused (video playing)');
-            syncUi();
+          if (!el || el.tagName !== 'VIDEO') return;
+          const isHoverPreview = el.classList.contains('nf-card-video') || el.classList.contains('card-video');
+          if (!isHoverPreview || !el.muted) {
+            pauseSongForVideo();
           }
         },
         true
       );
 
-      // If Netflix trailer closes on Home, kick off the 5s countdown cleanly!
-      function attachOverlayWatcher() {
-        const nf = document.getElementById('netflixTrailerOverlay');
-        if (!nf || nf.dataset.bgmWatched) return;
-        nf.dataset.bgmWatched = '1';
-        const obs = new MutationObserver(() => {
-          if (!nf.classList.contains('active') && audio.paused && !userManuallyPaused && !autostartTimer) {
-            scheduleDelayedAutoStart();
+      document.addEventListener(
+        'volumechange',
+        (ev) => {
+          const el = ev.target;
+          if (el && el.tagName === 'VIDEO' && !el.muted && !el.paused && !el.ended) {
+            pauseSongForVideo();
           }
+        },
+        true
+      );
+
+      // Explicit cross-component video-mode bus (Home trailer overlay, /trailers lightbox + YouTube iframe)
+      window.addEventListener('palladius:video-mode', (ev) => {
+        const active = Boolean(ev && ev.detail && ev.detail.active);
+        window.__palladianoVideoModeActive = active;
+        if (active) {
+          pauseSongForVideo();
+        } else if (audio.paused && !userManuallyPaused && !isVideoBlockingAudio()) {
+          scheduleDelayedAutoStart();
+        }
+      });
+
+      // Watch video overlays (#netflixTrailerOverlay & #trailerLightbox) for both open (pause song) & close (resume 5s timer)
+      function attachOverlayWatcher() {
+        ['netflixTrailerOverlay', 'trailerLightbox'].forEach((id) => {
+          const overlay = document.getElementById(id);
+          if (!overlay || overlay.dataset.bgmWatched) return;
+          overlay.dataset.bgmWatched = '1';
+          const obs = new MutationObserver(() => {
+            if (overlay.classList.contains('active')) {
+              pauseSongForVideo();
+            } else if (audio.paused && !userManuallyPaused && !autostartTimer && !isVideoBlockingAudio()) {
+              scheduleDelayedAutoStart();
+            }
+          });
+          obs.observe(overlay, { attributes: true, attributeFilter: ['class'] });
         });
-        obs.observe(nf, { attributes: true, attributeFilter: ['class'] });
       }
 
       // Controls
@@ -308,6 +377,8 @@ const karaokeUrl = `${baseUrl}/karaoke`;
           if (audio.paused) {
             userManuallyPaused = false;
             try { sessionStorage.removeItem(USER_PAUSED_KEY); } catch (e) {}
+            // Never overlap: if user explicitly presses Play on the song, pause any active video
+            pauseAllPageVideos();
             audio.play().then(syncUi).catch(syncUi);
           } else {
             userManuallyPaused = true;
