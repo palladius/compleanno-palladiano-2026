@@ -1,13 +1,11 @@
 Auto,Guidatore,Partenza (Da dove),Destinazione,Stato,Capienza Totale,Posti Occupati,Posti Liberi,Note / Passeggeri
-Zurigo · Riccardo C. · 1 libero,Riccardo C.,Svizzera (Zurigo),"Ai Dossi (Argenta, FE)",Confermata,5,4,1,Famiglia Palladiana (4 persone). Carica di cioccolato svizzero.
-Oberbuchsiten (CH) · Paolo P. · 2 liberi,Paolo P.,Svizzera (Oberbuchsiten),"Ai Dossi (Argenta, FE)",Confermata,5,3,2,Famiglia Paolo P. (3 persone) in arrivo da Oberbuchsiten (CH).
-Zurigo / Fano · Andrea P. · 3 liberi,Andrea P.,Svizzera (Zurigo / Fano),"Ai Dossi (Argenta, FE)",Confermata,5,2,3,Andrea P. (2 persone confermate).
-Bologna · Naser · 1 libero,Naser,Bologna,"Ai Dossi (Argenta, FE)",Confermata,5,4,1,"Alessandro T., Guido M., Naser (+ Federico G. in forse). Microfoni caldi!"
-Torino · Lord O · 2 liberi,Lord O,Torino,"Ai Dossi (Argenta, FE)",In Forse,5,3,2,Partenza ore 14:00 circa via A21 / A14 per arrivo con doccia e relax.
-Torino · Dario · pieno,Dario,Torino,"Ai Dossi (Argenta, FE)",In Forse,2,2,0,Macchina da 2 persone in arrivo da Torino con Dario.
-Perugia · Sonanimalo · 2 liberi,Sonanimalo,Perugia,"Ai Dossi (Argenta, FE)",In Forse,5,3,2,In risalita E45 dagli Appennini umbri con specialità locali.
-Rimini · Andrea D. A. · 2 liberi,Andrea D. A.,Rimini / San Marino,"Ai Dossi (Argenta, FE)",In Forse,5,3,2,Andrea D. A. + Francesco B. + Fabio M. (arriva in treno da Raiano e si aggancia in auto a Rimini).
-Milano · Spadino · 3 liberi,Spadino,Milano,"Ai Dossi (Argenta, FE)",Confermata,5,2,3,Spadino + forse papa'. Valentina potrebbe scroccare
-Bologna · Erin · 4 liberi,Erin,Bologna,"Ai Dossi (Argenta, FE)",Confermata,5,1,4,"Partenza da Bologna il 28.12 alle 13:00, ritorno a Bologna il 30.12 alle 15:00."
-Vienna · Vicky · 3 liberi,Vicky,Vienna (Austria),"Ai Dossi (Filo di Argenta, FE)",Confermata,5,2,3,"Vicky + Simon A. (2 persone confermate in arrivo da Vienna, AT!)."
-Fabriano · Luca Fe. · 4 liberi,Luca Fe.,Fabriano (AN),"Ai Dossi (Filo di Argenta, FE)",Confermata,5,1,4,Luca Fe. (1 persona confermata da Fabriano). 4 posti liberi lungo la direttrice Marche / A14!
+Zurigo · Riccardo C. · pieno,Riccardo C.,Svizzera (Zurigo),"Ai Dossi (Filo di Argenta, FE)",Confermata,5,5,0,"Famiglia Palladiana (4) con auto in prestito da Lucy che guida A/R (in 5 stretti, 0 posti liberi)."
+Oberbuchsiten (CH) · Paolo P. · 1 libero,Paolo P.,Svizzera (Oberbuchsiten),"Ai Dossi (Filo di Argenta, FE)",Confermata,5,4,1,"Famiglia Paolo P. (4 persone: Paolo, Diana, Sofia, Patricia) da Oberbuchsiten (CH). 1 posto libero."
+Zurigo / Fano · Andrea P. · 3 liberi,Andrea P.,Svizzera (Zurigo / Fano),"Ai Dossi (Filo di Argenta, FE)",Confermata,5,2,3,Andrea P. + Viktoriya S. (2 confermati).
+Torino · Dario V. · pieno,Dario V.,Torino / Parma,"Ai Dossi (Filo di Argenta, FE)",Confermata,2,2,0,"Dario V. + Behidzhe N. M. (2 posti, piena — da confermare se parte da Parma/Piacenza o Torino)."
+Rimini · Francesco B. · 3 liberi,Francesco B.,Rimini,"Ai Dossi (Filo di Argenta, FE)",Confermata,5,2,3,Francesco B. (Parigi -> Rimini) + Fabio M. (treno da Raiano -> Rimini). 3 posti liberi.
+Milano · Spadino · 3 liberi,Spadino,Milano,"Ai Dossi (Filo di Argenta, FE)",Confermata,5,2,3,Spadino + forse papà. Valentina potrebbe scroccare.
+Bologna · Erin · 4 liberi,Erin,Bologna,"Ai Dossi (Filo di Argenta, FE)",Confermata,5,1,4,"Auto a noleggio da sola. Partenza da Bologna 28.12 ore 13:00, ritorno a Bologna 30.12 ore 15:00."
+Vienna · Vicky · 3 liberi,Vicky,Vienna (Austria),"Ai Dossi (Filo di Argenta, FE)",Confermata,5,2,3,Vicky + Simon A. (da Vienna). Auto a noleggio a BO 27.12 15:00 -> 29.12 15:00 (⚠️ verificare rientro 29/30!).
+Fabriano · Luca Fe. · 4 liberi,Luca Fe.,Fabriano (AN),"Ai Dossi (Filo di Argenta, FE)",In Forse,5,1,4,"Luca Fe. (confermato alla festa, da verificare se viene in macchina)."
+Villafranca (VR) · Toffol · 4 liberi,Toffol,Villafranca (VR),"Ai Dossi (Filo di Argenta, FE)",In Forse,5,1,4,Toffol M. — viene in serata.

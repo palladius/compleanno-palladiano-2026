@@ -137,6 +137,27 @@ HUB_META: dict[str, dict] = {
         "coordinates": [43.1107, 12.3908],
         "emoji": "🚗",
     },
+    "Verona": {
+        "id": "verona-veneto",
+        "city": "Verona",
+        "region": "Veneto",
+        "coordinates": [45.4384, 10.9916],
+        "emoji": "🚗",
+    },
+    "Parma": {
+        "id": "parma-emilia",
+        "city": "Parma / Piacenza",
+        "region": "Emilia-Romagna",
+        "coordinates": [44.8015, 10.3279],
+        "emoji": "🚗",
+    },
+    "La Spezia": {
+        "id": "laspezia-liguria",
+        "city": "La Spezia",
+        "region": "Liguria",
+        "coordinates": [44.1025, 9.8241],
+        "emoji": "🚗",
+    },
 }
 
 # Parole italiane comuni / toponimi che non vanno MAI trattati come "Nome Cognome" da abbreviare
@@ -307,6 +328,12 @@ def short_origin(raw_origin: str) -> str:
         return "Torino"
     if "perugia" in ol:
         return "Perugia"
+    if "villafranca" in ol or "verona" in ol or "(vr)" in ol:
+        return "Villafranca (VR)"
+    if "la spezia" in ol or "spezia" in ol:
+        return "La Spezia"
+    if "parma" in ol or "piacenza" in ol:
+        return "Torino / Parma" if "torino" in ol else "Parma"
     # Togli eventuali parentesi finali
     return re.sub(r"\s*\([^)]*\)\s*$", "", o).strip() or o
 
@@ -329,6 +356,12 @@ def resolve_hub(raw_origin: str) -> tuple[str, dict]:
         return "Rimini", HUB_META["Rimini"]
     if "perugia" in ol:
         return "Perugia", HUB_META["Perugia"]
+    if "villafranca" in ol or "verona" in ol or "(vr)" in ol:
+        return "Verona", HUB_META["Verona"]
+    if "la spezia" in ol or "spezia" in ol:
+        return "La Spezia", HUB_META["La Spezia"]
+    if "parma" in ol or "piacenza" in ol:
+        return "Parma", HUB_META["Parma"]
     loc, coords = resolve_location(raw_origin)
     return loc or raw_origin, {
         "id": re.sub(r"[^a-z0-9]+", "-", (loc or raw_origin).lower()).strip("-") or "hub",
@@ -382,13 +415,16 @@ def build_outputs(
     for row in car_rows:
         raw_driver = row.get("Guidatore", "").strip()
         raw_origin = row.get("Partenza (Da dove)", "").strip()
-        if not raw_driver and not raw_origin:
+        raw_status = row.get("Stato", "In Forse").strip()
+        # Salta righe incomplete (senza guidatore) o esplicitamente annullate / "non viene"
+        if not raw_driver:
+            continue
+        if any(k in raw_status.lower() for k in ("annullat", "cancellat", "non viene")):
             continue
 
         raw_dest = row.get("Destinazione", "Ai Dossi (Argenta, FE)").strip()
         if "conselice" in raw_dest.lower():
             raw_dest = "Ai Dossi (Argenta, FE)"
-        raw_status = row.get("Stato", "In Forse").strip()
         confirmed = _is_confirmed(raw_status)
         if confirmed:
             confirmed_total += 1
