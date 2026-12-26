@@ -174,7 +174,16 @@ def test_layout_supports_lang_en_permalink(dist):
 
 def test_menu_shows_real_dec_29_menu(dist):
     html = _page(dist, "menu")
-    for dish in ["Tortellini alla panna", "aceto balsamico di Modena IGP", "Salama da sugo", "Zuppa inglese", "Latte brulè"]:
+    for dish in [
+        "Tortellini alla panna",
+        "aceto balsamico di Modena IGP",
+        "Salama da sugo",
+        "Zuppa inglese",
+        "Latte brulè",
+        "Drei Donà",
+        "Notturno",
+        "Magnificat",
+    ]:
         assert dish in html
 
 
