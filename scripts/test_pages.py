@@ -217,6 +217,7 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
     # CSS switches top/bottom row order dynamically by html[data-lang]
     assert 'data-lang=en' in css or 'data-lang="en"' in css
     for yt_url in [
+        "https://youtu.be/J2iB3hRf-f8",
         "https://youtu.be/NlXHdz3vwuc",
         "https://youtu.be/abVPrq4nX_k",
         "https://youtu.be/7MLvXFKx4rA",
@@ -224,6 +225,7 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
         "https://youtu.be/wwVyw3pQF1U",
     ]:
         assert yt_url in html
+    assert "da_bologna_a_zurigo_mv_poster.jpg" in html
     for slug_file in [
         "fendinebbia_palladiano_16x9.mp4",
         "idea-2-salama_v2_final.mp4",
@@ -248,6 +250,10 @@ def test_global_persistent_birthday_audio_player_and_karaoke(dist):
     assert "palladianoGlobalAudio" in home
     assert "inno_50_palladiano.mp3" in home
     assert "data-astro-transition-persist=\"palladiano-audio\"" in home
+    karaoke = _page(dist, "karaoke")
+    assert "https://youtu.be/J2iB3hRf-f8" in karaoke
+    assert "karaokeMvPanel" in karaoke
+    assert "palladius:video-mode" in karaoke
     assert "AUTOSTART_DELAY_MS = 5000" in home
     assert (dist / "audio" / "inno_50_palladiano.mp3").exists()
     assert (dist / "audio" / "inno_50_palladiano_cover.jpg").exists()

@@ -1,5 +1,11 @@
 # Changelog 📝✨
 
+## [1.5.1] - 2026-12-26
+### Added 🎬🎤
+- **Videoclip Ufficiale 50° (`Da Bologna a Zurigo`, Director's Cut v4) su YouTube (`https://youtu.be/J2iB3hRf-f8`) & integrato nel sito**:
+  - Aggiunto in evidenza nella sezione `/trailers` (`src/pages/trailers.astro`) con poster 16:9 (`public/videos/swarm/da_bologna_a_zurigo_mv_poster.jpg`), player lightbox YouTube e chip `▶ YT`.
+  - Integrato in `/karaoke` (`src/pages/karaoke.astro`) con pannello Videoclip Ufficiale richiudibile e mutua esclusione audio tramite bus `palladius:video-mode` (aprendo il videoclip si mette in pausa l'MP3 karaoke e viceversa).
+
 ## [1.5.0] - 2026-12-25
 ### Added & Fixed 📱🎬🎵
 - **Autoplay Homepage reattivo `9:16` vs `16:9` (`src/pages/index.astro`, `public/videos/swarm/`)**:

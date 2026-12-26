@@ -8,6 +8,8 @@ const coverUrl = `${baseUrl}/audio/inno_50_palladiano_cover.jpg`;
 const lrcUrl = `${baseUrl}${KARAOKE_SONG.lrcPath}`;
 const srtUrl = `${baseUrl}${KARAOKE_SONG.srtPath}`;
 const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
+const mvYoutubeId = 'J2iB3hRf-f8';
+const mvYoutubeUrl = `https://youtu.be/${mvYoutubeId}`;
 const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
 ---
 
@@ -37,6 +39,21 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
           </p>
 
           <div class="karaoke-top-actions">
+            <button type="button" class="k-action-btn k-action-mv" id="btnToggleMv" aria-expanded="false" aria-controls="karaokeMvPanel">
+              <span>🎬</span>
+              <span lang-it>Guarda Videoclip Ufficiale</span>
+              <span lang-en>Watch Official Music Video</span>
+            </button>
+            <a
+              href={mvYoutubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="k-action-btn k-action-yt"
+              title="Apri Videoclip Ufficiale su YouTube"
+            >
+              <span>▶</span>
+              <span>YouTube</span>
+            </a>
             <button type="button" class="k-action-btn" id="btnPartyMode">
               <span>📺</span>
               <span lang-it>Modalità Schermo Festa</span>
@@ -45,12 +62,12 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
             <a
               href={audioUrl}
               download="Riccardo_Carlesso_-_Da_Bologna_a_Zurigo_50_Compleanno.mp3"
-              class="k-action-btn k-action-yt"
+              class="k-action-btn k-action-ghost"
               title="MP3 48 kHz con copertina e tag ID3v2.3 pronti per YouTube Music"
             >
               <span>🎵</span>
-              <span lang-it>MP3 YT Music (ID3 + Cover)</span>
-              <span lang-en>YT Music MP3 (ID3 + Cover)</span>
+              <span lang-it>MP3 YT Music</span>
+              <span lang-en>YT Music MP3</span>
             </a>
             <a href={lrcUrl} download="inno_50_palladiano.lrc" class="k-action-btn k-action-ghost">
               <span>📄</span>
@@ -77,6 +94,28 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
         ))}
       </div>
     </header>
+
+    <!-- OFFICIAL MUSIC VIDEO PANEL (MUTUALLY EXCLUSIVE WITH MP3 KARAOKE AUDIO) -->
+    <section class="karaoke-mv-panel" id="karaokeMvPanel" data-yt-id={mvYoutubeId} hidden aria-label="Videoclip Ufficiale YouTube">
+      <div class="karaoke-mv-bar">
+        <span class="karaoke-mv-title">
+          🎬 <span lang-it>Videoclip Ufficiale (Veo 3.1 + Lyria 4 • 1080p)</span><span lang-en>Official Music Video (Veo 3.1 + Lyria 4 • 1080p)</span>
+        </span>
+        <div class="karaoke-mv-bar-actions">
+          <a href={mvYoutubeUrl} target="_blank" rel="noopener noreferrer" class="k-mv-yt-link">▶ YouTube ↗</a>
+          <button type="button" class="k-mv-close" id="btnCloseMv" aria-label="Chiudi videoclip">&times;</button>
+        </div>
+      </div>
+      <div class="karaoke-mv-frame-wrap">
+        <iframe
+          id="karaokeMvIframe"
+          class="karaoke-mv-iframe"
+          title="Da Bologna a Zurigo — Videoclip Ufficiale 50° Riccardo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
 
     <!-- SYNCED LYRICS TELEPROMPTER STAGE -->
     <section class="karaoke-stage" id="karaokeStage" aria-label="Testo sincronizzato karaoke">
@@ -163,6 +202,10 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
         const muteBtn = document.getElementById('kMuteBtn');
         const muteIcon = document.getElementById('kMuteIcon');
         const partyBtn = document.getElementById('btnPartyMode');
+        const mvBtn = document.getElementById('btnToggleMv');
+        const mvPanel = document.getElementById('karaokeMvPanel');
+        const mvCloseBtn = document.getElementById('btnCloseMv');
+        const mvIframe = document.getElementById('karaokeMvIframe');
         const progressBar = document.getElementById('kProgressBar');
         const progressFill = document.getElementById('kProgressFill');
         const progressThumb = document.getElementById('kProgressThumb');
@@ -247,8 +290,49 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
         updateTeleprompter(true);
       }
 
+      function closeMvPanel() {
+        if (!mvPanel || mvPanel.hidden) return;
+        mvPanel.hidden = true;
+        if (mvIframe) mvIframe.src = '';
+        if (mvBtn) mvBtn.setAttribute('aria-expanded', 'false');
+        try {
+          window.dispatchEvent(new CustomEvent('palladius:video-mode', { detail: { active: false, source: 'karaoke-mv' } }));
+        } catch (e) {}
+      }
+
+      function openMvPanel() {
+        if (!mvPanel || !mvIframe) return;
+        const ytId = mvPanel.getAttribute('data-yt-id') || '';
+        if (!ytId) return;
+        if (!audio.paused) {
+          audio.pause();
+        }
+        try {
+          window.dispatchEvent(new CustomEvent('palladius:video-mode', { detail: { active: true, source: 'karaoke-mv' } }));
+        } catch (e) {}
+        mvIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+        mvPanel.hidden = false;
+        if (mvBtn) mvBtn.setAttribute('aria-expanded', 'true');
+        updateTeleprompter(false);
+        mvPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      if (mvBtn) {
+        mvBtn.addEventListener('click', () => {
+          if (mvPanel && !mvPanel.hidden) {
+            closeMvPanel();
+          } else {
+            openMvPanel();
+          }
+        });
+      }
+      if (mvCloseBtn) {
+        mvCloseBtn.addEventListener('click', closeMvPanel);
+      }
+
       function togglePlay() {
         if (audio.paused) {
+          closeMvPanel();
           try { sessionStorage.removeItem('palladiano_bgm_user_paused_v1'); } catch (e) {}
           audio.play().catch(() => {});
         } else {
@@ -260,6 +344,7 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
 
       lineEls.forEach((el) => {
         el.addEventListener('click', () => {
+          closeMvPanel();
           const t = parseFloat(el.getAttribute('data-time') || '0');
           seekTo(t);
           if (audio.paused) {
@@ -271,6 +356,7 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
 
       document.querySelectorAll('.k-sec-pill[data-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          closeMvPanel();
           const t = parseFloat(btn.getAttribute('data-jump') || '0');
           seekTo(t);
           if (audio.paused) {
@@ -407,6 +493,100 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
     flex-wrap: wrap;
     gap: 0.45rem;
     margin-bottom: 0.55rem;
+  }
+
+  .k-action-mv {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.25), rgba(245, 158, 11, 0.2));
+    border-color: rgba(251, 191, 36, 0.7);
+    color: #fef08a;
+  }
+
+  .k-action-mv:hover {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.38), rgba(245, 158, 11, 0.32));
+  }
+
+  .karaoke-mv-panel {
+    margin-bottom: 1.25rem;
+    background: #0b1120;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .karaoke-mv-panel[hidden] {
+    display: none;
+  }
+
+  .karaoke-mv-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .karaoke-mv-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fde68a;
+  }
+
+  .karaoke-mv-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .k-mv-yt-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fecaca;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .k-mv-yt-link:hover {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  .k-mv-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .k-mv-close:hover {
+    background: rgba(239, 68, 68, 0.35);
+    border-color: rgba(239, 68, 68, 0.7);
+  }
+
+  .karaoke-mv-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .karaoke-mv-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
   }
 
   .k-action-yt {
