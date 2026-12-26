@@ -1,12 +1,12 @@
 {
   "summary": {
-    "confirmed_heads": 55,
-    "confirmed_cards": 36,
+    "confirmed_heads": 56,
+    "confirmed_cards": 37,
     "plus_ones_total": 19,
-    "maybe_form_heads": 6,
-    "maybe_form_cards": 5,
+    "maybe_form_heads": 4,
+    "maybe_form_cards": 3,
     "maybe_verbal_cards": 8,
-    "total_maybe_heads": 15,
+    "total_maybe_heads": 13,
     "total_seats": 100
   },
   "confirmed": [
@@ -293,6 +293,29 @@
       "hashtags": [
         "elvetica",
         "svizzera"
+      ],
+      "goliardia_url": ""
+    },
+    {
+      "id": "guest-15",
+      "name": "Francesco B.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Parigi 🇫🇷 → Rimini",
+      "region": "Rimini",
+      "group": "Equipaggio Riviera 🏖️",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": [
+        "riviera",
+        "estero"
       ],
       "goliardia_url": ""
     },
@@ -847,29 +870,6 @@
       "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Naser"
     },
     {
-      "id": "guest-15",
-      "name": "Francesco B.",
-      "nickname": "",
-      "status": "maybe",
-      "source": "form",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Parigi 🇫🇷 → Rimini",
-      "region": "Rimini",
-      "group": "Equipaggio Riviera 🏖️",
-      "role_badge": "",
-      "music_note": "",
-      "hashtags": [
-        "riviera",
-        "estero"
-      ],
-      "goliardia_url": ""
-    },
-    {
       "id": "guest-19",
       "name": "Maurizio G.",
       "nickname": "Fraffo",
@@ -892,28 +892,6 @@
         "bologna"
       ],
       "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Fraffo"
-    },
-    {
-      "id": "guest-23",
-      "name": "Silvia C.",
-      "nickname": "",
-      "status": "maybe",
-      "source": "form",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Roma",
-      "region": "Roma",
-      "group": "",
-      "role_badge": "",
-      "music_note": "",
-      "hashtags": [
-        "roma"
-      ],
-      "goliardia_url": ""
     },
     {
       "id": "guest-29",
