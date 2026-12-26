@@ -1,4 +1,6 @@
 {
+  "updated_at": "2026-12-26",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/1jr_2bvt4lvjW5qdLK1gQ7v4n_Meraqy3Hl1ZLJ8E15U/edit",
   "venue": {
     "name": "Albergo Ristorante Ai Dossi",
     "location": "Argenta (FE)",
@@ -10,10 +12,12 @@
     "maps_url": "https://www.google.com/maps/place/Ai+Dossi+Ristorante+Albergo/@44.5876103,11.9251564,17z/data=!4m6!3m5!1s0x477e114004cd3f2f:0xc1734f9bdd22ff6e!8m2!3d44.5876103!4d11.9251564!16s%2Fg%2F119wmhxcn"
   },
   "summary": {
-    "total_cars": 7,
-    "confirmed_cars": 7,
-    "maybe_cars": 0,
-    "cities_count": 5
+    "total_cars": 12,
+    "confirmed_cars": 8,
+    "maybe_cars": 4,
+    "cities_count": 8,
+    "total_occupied": 30,
+    "total_free_seats": 27
   },
   "rides": [
     {
@@ -24,101 +28,111 @@
         46.0037,
         8.9511
       ],
-      "cars_count": 2,
+      "cars_count": 3,
       "people_count": 9,
+      "free_seats_count": 6,
       "status": "confirmed",
-      "status_label_it": "Sicuro (9 persone: 3 equipaggi confermati)",
-      "status_label_en": "Confirmed (9 people: 3 confirmed crews)",
+      "status_label_it": "Confermata (9 pax, 6 liberi)",
+      "status_label_en": "Confirmed (9 pax, 6 free)",
       "color": "green",
-      "driver_or_group": "Carovana Elvetica (Riccardo C. + Paolo P. + Andrea P.)",
-      "hover_text": "Zurigo / Svizzera: 2-3 Auto (9 persone confermate!) 🟢🇨🇭🍫",
-      "hover_text_en": "Zurich / Switzerland: 2-3 Cars (9 people confirmed!) 🟢🇨🇭🍫",
-      "details_it": "Grande discesa transalpina confermata: Riccardo C. (4), Paolo P. da Oberbuchsiten (3) e Andrea P. (2) via San Gottardo / Chiasso / A1.",
-      "details_en": "Major confirmed transalpine convoy: Riccardo C. (4), Paolo P. from Oberbuchsiten (3) and Andrea P. (2) via Gotthard / Chiasso / A1.",
+      "driver_or_group": "Riccardo C., Paolo P., Andrea P.",
+      "hover_text": "Svizzera (Lugano/Zurigo): 3 auto (9 pax, 6 liberi) 🟢🇨🇭",
+      "hover_text_en": "Svizzera (Lugano/Zurigo): 3 cars (9 pax, 6 free) 🟢🇨🇭",
+      "details_it": "Riccardo C. (4/5) · Paolo P. (3/5) · Andrea P. (2/5)",
+      "details_en": "Riccardo C. (4/5) · Paolo P. (3/5) · Andrea P. (2/5)",
       "cars": [
         {
           "name": "Zurigo · Riccardo C. · 1 libero",
           "driver": "Riccardo C.",
+          "origin": "Zurigo",
+          "origin_full": "Svizzera (Zurigo)",
+          "status": "confirmed",
           "tag": "🟢 Confermata · 4/5",
-          "seats_estimate": "4 posti",
-          "note_it": "Riccardo, Kate, Ale e Seby (4). Via San Gottardo / Chiasso / A1. 1 posto libero.",
-          "note_en": "Riccardo, Kate, Ale and Seby (4). Via Gotthard / Chiasso / A1. 1 free seat."
+          "capacity": 5,
+          "occupied": 4,
+          "free_seats": 1,
+          "seats_estimate": "4/5 (1 libero)",
+          "note_it": "Famiglia Palladiana (4 persone). Carica di cioccolato svizzero.",
+          "note_en": "Famiglia Palladiana (4 persone). Carica di cioccolato svizzero."
         },
         {
           "name": "Oberbuchsiten (CH) · Paolo P. · 2 liberi",
           "driver": "Paolo P.",
+          "origin": "Oberbuchsiten (CH)",
+          "origin_full": "Svizzera (Oberbuchsiten)",
+          "status": "confirmed",
           "tag": "🟢 Confermata · 3/5",
-          "seats_estimate": "3 posti",
-          "note_it": "Famiglia di Paolo P. (3) da Oberbuchsiten (Soletta). 2 posti liberi.",
-          "note_en": "Paolo P.'s family (3) from Oberbuchsiten (Solothurn). 2 free seats."
+          "capacity": 5,
+          "occupied": 3,
+          "free_seats": 2,
+          "seats_estimate": "3/5 (2 liberi)",
+          "note_it": "Famiglia Paolo P. (3 persone) in arrivo da Oberbuchsiten (CH).",
+          "note_en": "Famiglia Paolo P. (3 persone) in arrivo da Oberbuchsiten (CH)."
         },
         {
           "name": "Zurigo / Fano · Andrea P. · 3 liberi",
           "driver": "Andrea P.",
+          "origin": "Zurigo / Fano",
+          "origin_full": "Svizzera (Zurigo / Fano)",
+          "status": "confirmed",
           "tag": "🟢 Confermata · 2/5",
-          "seats_estimate": "2 posti",
-          "note_it": "Andrea P. + Viktoriya (2). Partenza da Zurigo o da Fano: 3 posti liberi.",
-          "note_en": "Andrea P. + Viktoriya (2). Leaving from Zurich or Fano: 3 free seats."
+          "capacity": 5,
+          "occupied": 2,
+          "free_seats": 3,
+          "seats_estimate": "2/5 (3 liberi)",
+          "note_it": "Andrea P. (2 persone confermate).",
+          "note_en": "Andrea P. (2 persone confermate)."
         }
       ]
     },
     {
-      "id": "milano-ludovico",
-      "city": "Milano",
-      "region": "Lombardia",
-      "coordinates": [
-        45.4642,
-        9.19
-      ],
-      "cars_count": 1,
-      "people_count": 2,
-      "status": "confirmed",
-      "status_label_it": "Sicuro (Ludovico + 1 in forse)",
-      "status_label_en": "Confirmed (Ludovico + 1 maybe)",
-      "color": "green",
-      "driver_or_group": "Ludovico (+ papà in forse / Luca Fr.)",
-      "hover_text": "Milano: 1 Macchina (Ludovico) 🟢🚗",
-      "hover_text_en": "Milan: 1 Car (Ludovico) 🟢🚗",
-      "details_it": "Partenza da Milano via A1 verso la Romagna con Ludovico (+ papà in forse). Da Milano è confermato anche Luca Fr.!",
-      "details_en": "Departure from Milan via A1 highway to Romagna with Ludovico (+ dad maybe). Luca Fr. is also confirmed from Milan!",
-      "cars": [
-        {
-          "name": "Milano · Ludovico B. · 3 liberi",
-          "driver": "Ludovico B.",
-          "tag": "🟢 Confermata · 2/5",
-          "seats_estimate": "4-5 posti",
-          "note_it": "Ludovico (+ papà in forse) via A1. Possibile passaggio per Luca Fr. 3 posti liberi.",
-          "note_en": "Ludovico (+ dad maybe) via A1. Possible ride for Luca Fr. 3 free seats."
-        }
-      ]
-    },
-    {
-      "id": "bologna-karaoke",
+      "id": "bologna-emilia",
       "city": "Bologna",
       "region": "Emilia-Romagna",
       "coordinates": [
         44.4949,
         11.3426
       ],
-      "cars_count": 1,
-      "people_count": 4,
+      "cars_count": 2,
+      "people_count": 5,
+      "free_seats_count": 5,
       "status": "confirmed",
-      "status_label_it": "Sicuro (+ 1 in forse)",
-      "status_label_en": "Confirmed (+ 1 maybe)",
+      "status_label_it": "Confermata (5 pax, 5 liberi)",
+      "status_label_en": "Confirmed (5 pax, 5 free)",
       "color": "green",
-      "driver_or_group": "Naser (Federico G.) e Karaoke",
-      "hover_text": "Bologna: Naser (Federico G.) e Karaoke 🎤🚗 (Alessandro T., Guido M.)",
-      "hover_text_en": "Bologna: Naser (Federico G.) & Karaoke 🎤🚗 (Alessandro T., Guido M.)",
-      "details_it": "Partenza da Bologna. Carovana karaoke itinerante sulla Via Emilia: Naser (Federico G., in forse), Alessandro T. e Guido M. (Castel Guelfo)!",
-      "details_en": "Departure from Bologna. Roadside karaoke convoy along Via Emilia: Naser (Federico G., maybe), Alessandro T. and Guido M. (Castel Guelfo)!",
+      "driver_or_group": "Naser, Erin",
+      "hover_text": "Bologna: 2 auto (5 pax, 5 liberi) 🟢🎤",
+      "hover_text_en": "Bologna: 2 cars (5 pax, 5 free) 🟢🎤",
+      "details_it": "Naser (4/5) · Erin (1/5)",
+      "details_en": "Naser (4/5) · Erin (1/5)",
       "cars": [
         {
           "name": "Bologna · Naser · 1 libero",
           "driver": "Naser",
+          "origin": "Bologna",
+          "origin_full": "Bologna",
+          "status": "confirmed",
           "tag": "🟢 Confermata · 4/5",
-          "seats_estimate": "3-4 posti",
-          "note_it": "Naser (Federico G., in forse), Alessandro T., Guido M. (Castel Guelfo). Via Emilia / A14. 1 posto libero.",
-          "note_en": "Naser (Federico G., maybe), Alessandro T., Guido M. (Castel Guelfo). Via Emilia / A14. 1 free seat."
+          "capacity": 5,
+          "occupied": 4,
+          "free_seats": 1,
+          "seats_estimate": "4/5 (1 libero)",
+          "note_it": "Alessandro T., Guido M., Naser (+ Federico G. in forse). Microfoni caldi!",
+          "note_en": "Alessandro T., Guido M., Naser (+ Federico G. in forse). Microfoni caldi!"
+        },
+        {
+          "name": "Bologna · Erin · 4 liberi",
+          "driver": "Erin",
+          "origin": "Bologna",
+          "origin_full": "Bologna",
+          "status": "confirmed",
+          "tag": "🟢 Confermata · 1/5",
+          "capacity": 5,
+          "occupied": 1,
+          "free_seats": 4,
+          "seats_estimate": "1/5 (4 liberi)",
+          "note_it": "Partenza da Bologna il 28.12 alle 13:00, ritorno a Bologna il 30.12 alle 15:00.",
+          "note_en": "Partenza da Bologna il 28.12 alle 13:00, ritorno a Bologna il 30.12 alle 15:00."
         }
       ]
     },
@@ -130,25 +144,83 @@
         45.0703,
         7.6869
       ],
-      "cars_count": 1,
-      "people_count": 2,
-      "status": "confirmed",
-      "status_label_it": "Sicuro (Dario V. +1)",
-      "status_label_en": "Confirmed (Dario V. +1)",
-      "color": "green",
-      "driver_or_group": "Dario V. («Girarrostus»)",
-      "hover_text": "Torino: 1 Macchina (Dario V. - piena) 🟢🚗💨",
-      "hover_text_en": "Turin: 1 Car (Dario V. - full) 🟢🚗💨",
-      "details_it": "1 vettura confermata da Torino via A21 / A14 verso la Romagna: Dario V. + Behidzhe (macchina da 2 persone, piena). Musica: Ricky Le Roy!",
-      "details_en": "1 confirmed car from Turin via A21 / A14 highway to Romagna: Dario V. + Behidzhe (2-seater, full). Soundtrack: Ricky Le Roy!",
+      "cars_count": 2,
+      "people_count": 5,
+      "free_seats_count": 2,
+      "status": "maybe",
+      "status_label_it": "In forse (5 pax, 2 liberi)",
+      "status_label_en": "Maybe (5 pax, 2 free)",
+      "color": "yellow",
+      "driver_or_group": "Lord O, Dario",
+      "hover_text": "Torino: 2 auto (5 pax, 2 liberi) 🟡💨",
+      "hover_text_en": "Torino: 2 cars (5 pax, 2 free) 🟡💨",
+      "details_it": "Lord O (3/5) · Dario (2/2)",
+      "details_en": "Lord O (3/5) · Dario (2/2)",
       "cars": [
         {
-          "name": "Torino · Dario V. · pieno",
-          "driver": "Dario V.",
-          "tag": "🟢 Confermata · 2/2",
-          "seats_estimate": "2 posti",
-          "note_it": "Dario + Behidzhe. Auto da 2 posti, piena.",
-          "note_en": "Dario + Behidzhe. 2-seater, full."
+          "name": "Torino · Lord O · 2 liberi",
+          "driver": "Lord O",
+          "origin": "Torino",
+          "origin_full": "Torino",
+          "status": "maybe",
+          "tag": "🟡 In Forse · 3/5",
+          "capacity": 5,
+          "occupied": 3,
+          "free_seats": 2,
+          "seats_estimate": "3/5 (2 liberi)",
+          "note_it": "Partenza ore 14:00 circa via A21 / A14 per arrivo con doccia e relax.",
+          "note_en": "Partenza ore 14:00 circa via A21 / A14 per arrivo con doccia e relax."
+        },
+        {
+          "name": "Torino · Dario · pieno",
+          "driver": "Dario",
+          "origin": "Torino",
+          "origin_full": "Torino",
+          "status": "maybe",
+          "tag": "🟡 In Forse · 2/2",
+          "capacity": 2,
+          "occupied": 2,
+          "free_seats": 0,
+          "seats_estimate": "2/2 (pieno)",
+          "note_it": "Macchina da 2 persone in arrivo da Torino con Dario.",
+          "note_en": "Macchina da 2 persone in arrivo da Torino con Dario."
+        }
+      ]
+    },
+    {
+      "id": "perugia-umbria",
+      "city": "Perugia",
+      "region": "Umbria",
+      "coordinates": [
+        43.1107,
+        12.3908
+      ],
+      "cars_count": 1,
+      "people_count": 3,
+      "free_seats_count": 2,
+      "status": "maybe",
+      "status_label_it": "In forse (3 pax, 2 liberi)",
+      "status_label_en": "Maybe (3 pax, 2 free)",
+      "color": "yellow",
+      "driver_or_group": "Sonanimalo",
+      "hover_text": "Perugia: 1 auto (3 pax, 2 liberi) 🟡🚗",
+      "hover_text_en": "Perugia: 1 cars (3 pax, 2 free) 🟡🚗",
+      "details_it": "Sonanimalo (3/5)",
+      "details_en": "Sonanimalo (3/5)",
+      "cars": [
+        {
+          "name": "Perugia · Sonanimalo · 2 liberi",
+          "driver": "Sonanimalo",
+          "origin": "Perugia",
+          "origin_full": "Perugia",
+          "status": "maybe",
+          "tag": "🟡 In Forse · 3/5",
+          "capacity": 5,
+          "occupied": 3,
+          "free_seats": 2,
+          "seats_estimate": "3/5 (2 liberi)",
+          "note_it": "In risalita E45 dagli Appennini umbri con specialità locali.",
+          "note_en": "In risalita E45 dagli Appennini umbri con specialità locali."
         }
       ]
     },
@@ -161,24 +233,142 @@
         12.5683
       ],
       "cars_count": 1,
-      "people_count": 2,
-      "status": "confirmed",
-      "status_label_it": "Sicuro (Francesco B. + Fabio M., Andrea D. A. 20%)",
-      "status_label_en": "Confirmed (Francesco B. + Fabio M., Andrea D. A. 20%)",
-      "color": "green",
-      "driver_or_group": "Equipaggio Riviera (Francesco B. + Fabio M., + Andrea D. A. 20%)",
-      "hover_text": "Rimini: 1 Macchina (Francesco B. + Fabio M.) 🟢🏖️",
-      "hover_text_en": "Rimini: 1 Car (Francesco B. + Fabio M.) 🟢🏖️",
-      "details_it": "Equipaggio Riviera confermato da Rimini: Francesco B. (Parigi → Rimini) + Fabio M. (treno da Raiano → Rimini), con Andrea D. A. da San Marino al 20% in forse.",
-      "details_en": "Confirmed Riviera crew from Rimini: Francesco B. (Paris → Rimini) + Fabio M. (train from Raiano → Rimini), with Andrea D. A. from San Marino at 20% maybe.",
+      "people_count": 3,
+      "free_seats_count": 2,
+      "status": "maybe",
+      "status_label_it": "In forse (3 pax, 2 liberi)",
+      "status_label_en": "Maybe (3 pax, 2 free)",
+      "color": "yellow",
+      "driver_or_group": "Andrea D. A.",
+      "hover_text": "Rimini: 1 auto (3 pax, 2 liberi) 🟡🏖️",
+      "hover_text_en": "Rimini: 1 cars (3 pax, 2 free) 🟡🏖️",
+      "details_it": "Andrea D. A. (3/5)",
+      "details_en": "Andrea D. A. (3/5)",
       "cars": [
         {
-          "name": "Rimini · Francesco B. · 3 liberi",
-          "driver": "Francesco B.",
+          "name": "Rimini · Andrea D. A. · 2 liberi",
+          "driver": "Andrea D. A.",
+          "origin": "Rimini",
+          "origin_full": "Rimini / San Marino",
+          "status": "maybe",
+          "tag": "🟡 In Forse · 3/5",
+          "capacity": 5,
+          "occupied": 3,
+          "free_seats": 2,
+          "seats_estimate": "3/5 (2 liberi)",
+          "note_it": "Andrea D. A. + Francesco B. + Fabio M. (arriva in treno da Raiano e si aggancia in auto a Rimini).",
+          "note_en": "Andrea D. A. + Francesco B. + Fabio M. (arriva in treno da Raiano e si aggancia in auto a Rimini)."
+        }
+      ]
+    },
+    {
+      "id": "milano-lombardia",
+      "city": "Milano",
+      "region": "Lombardia",
+      "coordinates": [
+        45.4642,
+        9.19
+      ],
+      "cars_count": 1,
+      "people_count": 2,
+      "free_seats_count": 3,
+      "status": "confirmed",
+      "status_label_it": "Confermata (2 pax, 3 liberi)",
+      "status_label_en": "Confirmed (2 pax, 3 free)",
+      "color": "green",
+      "driver_or_group": "Spadino",
+      "hover_text": "Milano: 1 auto (2 pax, 3 liberi) 🟢🚗",
+      "hover_text_en": "Milano: 1 cars (2 pax, 3 free) 🟢🚗",
+      "details_it": "Spadino (2/5)",
+      "details_en": "Spadino (2/5)",
+      "cars": [
+        {
+          "name": "Milano · Spadino · 3 liberi",
+          "driver": "Spadino",
+          "origin": "Milano",
+          "origin_full": "Milano",
+          "status": "confirmed",
           "tag": "🟢 Confermata · 2/5",
-          "seats_estimate": "3 posti liberi",
-          "note_it": "Francesco B. (Parigi → Rimini, confermato) + Fabio M. (treno Raiano → Rimini, confermato) + Andrea D. A. (20% in forse). 3 posti liberi.",
-          "note_en": "Francesco B. (Paris → Rimini, confirmed) + Fabio M. (train Raiano → Rimini, confirmed) + Andrea D. A. (20% maybe). 3 free seats."
+          "capacity": 5,
+          "occupied": 2,
+          "free_seats": 3,
+          "seats_estimate": "2/5 (3 liberi)",
+          "note_it": "Spadino + forse papa'. Valentina potrebbe scroccare",
+          "note_en": "Spadino + forse papa'. Valentina potrebbe scroccare"
+        }
+      ]
+    },
+    {
+      "id": "vienna-at",
+      "city": "Vienna",
+      "region": "Austria 🇦🇹",
+      "coordinates": [
+        48.2082,
+        16.3738
+      ],
+      "cars_count": 1,
+      "people_count": 2,
+      "free_seats_count": 3,
+      "status": "confirmed",
+      "status_label_it": "Confermata (2 pax, 3 liberi)",
+      "status_label_en": "Confirmed (2 pax, 3 free)",
+      "color": "green",
+      "driver_or_group": "Vicky",
+      "hover_text": "Vienna: 1 auto (2 pax, 3 liberi) 🟢🇦🇹",
+      "hover_text_en": "Vienna: 1 cars (2 pax, 3 free) 🟢🇦🇹",
+      "details_it": "Vicky (2/5)",
+      "details_en": "Vicky (2/5)",
+      "cars": [
+        {
+          "name": "Vienna · Vicky · 3 liberi",
+          "driver": "Vicky",
+          "origin": "Vienna",
+          "origin_full": "Vienna (Austria)",
+          "status": "confirmed",
+          "tag": "🟢 Confermata · 2/5",
+          "capacity": 5,
+          "occupied": 2,
+          "free_seats": 3,
+          "seats_estimate": "2/5 (3 liberi)",
+          "note_it": "Vicky + Simon A. (2 persone confermate in arrivo da Vienna, AT!).",
+          "note_en": "Vicky + Simon A. (2 persone confermate in arrivo da Vienna, AT!)."
+        }
+      ]
+    },
+    {
+      "id": "fabriano-marche",
+      "city": "Fabriano (AN)",
+      "region": "Marche",
+      "coordinates": [
+        43.3383,
+        12.9056
+      ],
+      "cars_count": 1,
+      "people_count": 1,
+      "free_seats_count": 4,
+      "status": "confirmed",
+      "status_label_it": "Confermata (1 pax, 4 liberi)",
+      "status_label_en": "Confirmed (1 pax, 4 free)",
+      "color": "green",
+      "driver_or_group": "Luca Fe.",
+      "hover_text": "Fabriano (AN): 1 auto (1 pax, 4 liberi) 🟢🚗",
+      "hover_text_en": "Fabriano (AN): 1 cars (1 pax, 4 free) 🟢🚗",
+      "details_it": "Luca Fe. (1/5)",
+      "details_en": "Luca Fe. (1/5)",
+      "cars": [
+        {
+          "name": "Fabriano · Luca Fe. · 4 liberi",
+          "driver": "Luca Fe.",
+          "origin": "Fabriano",
+          "origin_full": "Fabriano (AN)",
+          "status": "confirmed",
+          "tag": "🟢 Confermata · 1/5",
+          "capacity": 5,
+          "occupied": 1,
+          "free_seats": 4,
+          "seats_estimate": "1/5 (4 liberi)",
+          "note_it": "Luca Fe. (1 persona confermata da Fabriano). 4 posti liberi lungo la direttrice Marche / A14!",
+          "note_en": "Luca Fe. (1 persona confermata da Fabriano). 4 posti liberi lungo la direttrice Marche / A14!"
         }
       ]
     }

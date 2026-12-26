@@ -92,6 +92,74 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
       <div id="palladiusMap" class="map-canvas"></div>
     </div>
 
+    <!-- READ-ONLY CARPOOLING TABLE (SYNCED FROM SHARED SHEET) -->
+    <section class="cars-table-card" aria-label="Elenco auto e passaggi">
+      <div class="cars-table-header">
+        <div>
+          <span class="cars-table-eyebrow">📋 <span lang-it>ELENCO AGGIORNATO (READ-ONLY)</span><span lang-en>LIVE LIST (READ-ONLY)</span></span>
+          <h2 lang-it>Tutte le auto & posti liberi</h2>
+          <h2 lang-en>All cars & free seats</h2>
+        </div>
+        <div class="cars-table-meta">
+          <span class="cars-sync-pill">
+            <span lang-it>Sincronizzato dal foglio condiviso (nomi anonimizzati)</span>
+            <span lang-en>Synced from shared sheet (anonymized names)</span>
+          </span>
+          <a
+            href={carsData.sheet_url ?? "https://docs.google.com/spreadsheets/d/1jr_2bvt4lvjW5qdLK1gQ7v4n_Meraqy3Hl1ZLJ8E15U/edit"}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cars-sheet-link"
+          >
+            <span lang-it>Modifica sul Foglio ↗</span>
+            <span lang-en>Edit on Sheet ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cars-table-scroll">
+        <table class="cars-table">
+          <thead>
+            <tr>
+              <th><span lang-it>Partenza</span><span lang-en>Origin</span></th>
+              <th><span lang-it>Autista</span><span lang-en>Driver</span></th>
+              <th><span lang-it>Stato</span><span lang-en>Status</span></th>
+              <th><span lang-it>Posti</span><span lang-en>Seats</span></th>
+              <th><span lang-it>Note / Passeggeri</span><span lang-en>Notes / Riders</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {carsData.rides.flatMap((ride: any) =>
+              ride.cars.map((car: any) => {
+                const isConfirmed = car.status === 'confirmed';
+                const free = Number(car.free_seats ?? 0);
+                return (
+                  <tr class={isConfirmed ? 'row-confirmed' : 'row-maybe'}>
+                    <td class="cell-origin">{car.origin ?? ride.city}</td>
+                    <td class="cell-driver">{car.driver}</td>
+                    <td>
+                      <span class={`status-badge ${isConfirmed ? 'badge-ok' : 'badge-maybe'}`}>
+                        {isConfirmed ? '🟢' : '🟡'}{' '}
+                        <span lang-it>{isConfirmed ? 'Confermata' : 'In forse'}</span>
+                        <span lang-en>{isConfirmed ? 'Confirmed' : 'Maybe'}</span>
+                      </span>
+                    </td>
+                    <td class="cell-seats">
+                      <span class="seat-ratio">{car.occupied}/{car.capacity}</span>
+                      <span class={`seat-badge ${free > 0 ? 'has-free' : 'is-full'}`}>
+                        {free > 0 ? (free === 1 ? '1 libero' : `${free} liberi`) : 'Pieno'}
+                      </span>
+                    </td>
+                    <td class="cell-notes">{car.note_it}</td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- CARPOOL CTA -->
     <div class="carpool-cta-card">
       <div class="cta-content">
@@ -917,5 +985,175 @@ const telegramUrl = "https://t.me/+kx-bUGjBoFs0ODlk";
   :global(.tooltip-subtitle) {
     font-size: 0.75rem;
     color: #94a3b8;
+  }
+
+  /* READ-ONLY CARPOOLING TABLE */
+  .cars-table-card {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .cars-table-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .cars-table-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fbbf24;
+    margin-bottom: 0.25rem;
+  }
+
+  .cars-table-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #ffffff;
+  }
+
+  .cars-table-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .cars-sync-pill {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .cars-sheet-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fbbf24;
+    text-decoration: none;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.12);
+    border-radius: 9999px;
+    padding: 0.3rem 0.85rem;
+    transition: background 0.2s ease;
+  }
+
+  .cars-sheet-link:hover {
+    background: rgba(245, 158, 11, 0.24);
+  }
+
+  .cars-table-scroll {
+    overflow-x: auto;
+  }
+
+  .cars-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .cars-table th {
+    text-align: left;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: nowrap;
+  }
+
+  .cars-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: #e2e8f0;
+    vertical-align: top;
+  }
+
+  .cars-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cell-origin {
+    font-weight: 600;
+    color: #f8fafc;
+    white-space: nowrap;
+  }
+
+  .cell-driver {
+    font-weight: 700;
+    color: #fde68a;
+    white-space: nowrap;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+
+  .badge-ok {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .badge-maybe {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .cell-seats {
+    white-space: nowrap;
+  }
+
+  .seat-ratio {
+    font-weight: 700;
+    color: #f8fafc;
+    margin-right: 0.45rem;
+  }
+
+  .seat-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.5rem;
+    border-radius: 9999px;
+  }
+
+  .has-free {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .is-full {
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+
+  .cell-notes {
+    color: #cbd5e1;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    min-width: 220px;
   }
 </style>

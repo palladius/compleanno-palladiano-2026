@@ -55,6 +55,10 @@ letti:
 letti-email:
 	uv run scripts/letti.py email
 
+# 🚗 Macchine (sync read-only da Google Sheet condiviso + tab Anonimizzazione -> src/data/cars.json + macchine.csv)
+cars-sync:
+	uv run scripts/sync_cars.py
+
 test:
 	uv run --with pytest pytest scripts/test_crunch_csv.py scripts/test_invitati.py scripts/test_letti.py scripts/test_cars.py scripts/test_pages.py
 	npx astro check
