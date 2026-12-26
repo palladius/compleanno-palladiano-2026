@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "summary": {
     "total_rooms": 18,
     "total_capacity": 72,
-    "confirmed_beds": 25,
-    "maybe_beds": 1,
-    "allocated_beds": 26,
+    "confirmed_beds": 26,
+    "maybe_beds": 2,
+    "allocated_beds": 28,
     "dec28_guests": 5,
-    "dec29_guests": 26,
+    "dec29_guests": 28,
     "structures": [
       {
         "name": "Ristorante Ai Dossi",
         "rooms_count": 12,
         "capacity": 32,
-        "occupied": 18,
-        "confirmed": 17,
-        "maybe": 1
+        "occupied": 20,
+        "confirmed": 18,
+        "maybe": 2
       },
       {
         "name": "B&B 1 • Filo",
@@ -98,38 +98,60 @@
     {
       "id": "DOSSI-T2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 2 (2+1 Di Fronte) • Disponibile (liberata da Fam. P.)",
+      "room_name": "Tripla 2 (2+1 Di Fronte) • Irene G. (La Flaca — In forse)",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
-      "compact_label": "",
-      "stay_notes": [],
+      "compact_label": "Irene G. (?)",
+      "stay_notes": [
+        "in forse 1 notte"
+      ],
       "capacity": 4,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
+      "occupied": 1,
+      "status": "maybe",
+      "status_label": "🟡 IN FORSE",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": []
+      "occupants": [
+        {
+          "display_name": "Irene G.",
+          "nickname": "La Flaca",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        }
+      ]
     },
     {
       "id": "DOSSI-T3",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 3 (2+1 Di Fronte) • Disponibile (liberata da Fam. Nicola G.)",
+      "room_name": "Tripla 3 (2+1 Di Fronte) • Daniel R. (In forse)",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
-      "compact_label": "",
-      "stay_notes": [],
+      "compact_label": "Daniel R. (?)",
+      "stay_notes": [
+        "in forse 1 notte"
+      ],
       "capacity": 4,
-      "occupied": 0,
-      "status": "free",
-      "status_label": "⚪ LIBERA",
+      "occupied": 1,
+      "status": "maybe",
+      "status_label": "🟡 IN FORSE",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": []
+      "occupants": [
+        {
+          "display_name": "Daniel R.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        }
+      ]
     },
     {
       "id": "DOSSI-T4",
@@ -369,17 +391,15 @@
     {
       "id": "DOSSI-P3",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 3 (Di Fronte) • Simone P. (In forse)",
+      "room_name": "Piazza e Mezzo 3 (Di Fronte) • Simone P.",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
       "compact_label": "Simone P.",
-      "stay_notes": [
-        "tentative 1 notte"
-      ],
+      "stay_notes": [],
       "capacity": 2,
       "occupied": 1,
-      "status": "maybe",
-      "status_label": "🟡 IN FORSE",
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
