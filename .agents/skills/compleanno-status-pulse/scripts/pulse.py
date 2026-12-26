@@ -109,7 +109,27 @@ def fetch_fallback_local() -> dict:
     }
 
 
+def sync_wacli_once() -> None:
+    wacli_bin = (
+        shutil.which("wacli")
+        or next((p for p in (str(Path.home() / ".local/bin/wacli"), "/opt/homebrew/bin/wacli", "/usr/local/bin/wacli") if Path(p).exists()), "")
+    )
+    if not wacli_bin:
+        return
+    try:
+        subprocess.run(
+            [wacli_bin, "sync", "--once", "--idle-exit", "3s"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=15,
+            check=False,
+        )
+    except Exception:
+        pass
+
+
 def check_new_wa(last_ts: int) -> tuple[int, list[str]]:
+    sync_wacli_once()
     db_path = Path.home() / ".wacli" / "wacli.db"
     if not db_path.exists():
         return last_ts, []
