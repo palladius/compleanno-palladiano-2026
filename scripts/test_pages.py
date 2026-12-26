@@ -217,7 +217,8 @@ def test_trailers_page_has_netflix_it_and_en_sections(dist):
     # CSS switches top/bottom row order dynamically by html[data-lang]
     assert 'data-lang=en' in css or 'data-lang="en"' in css
     for yt_url in [
-        "https://youtu.be/J2iB3hRf-f8",
+        "https://youtu.be/dqjTOBHSTP4",
+        "https://music.youtube.com/watch?v=dqjTOBHSTP4",
         "https://youtu.be/NlXHdz3vwuc",
         "https://youtu.be/abVPrq4nX_k",
         "https://youtu.be/7MLvXFKx4rA",
@@ -251,7 +252,8 @@ def test_global_persistent_birthday_audio_player_and_karaoke(dist):
     assert "inno_50_palladiano.mp3" in home
     assert "data-astro-transition-persist=\"palladiano-audio\"" in home
     karaoke = _page(dist, "karaoke")
-    assert "https://youtu.be/J2iB3hRf-f8" in karaoke
+    assert "https://youtu.be/dqjTOBHSTP4" in karaoke
+    assert "https://music.youtube.com/watch?v=dqjTOBHSTP4" in karaoke
     assert "karaokeMvPanel" in karaoke
     assert "palladius:video-mode" in karaoke
     assert "AUTOSTART_DELAY_MS = 5000" in home

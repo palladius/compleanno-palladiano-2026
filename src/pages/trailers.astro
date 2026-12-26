@@ -16,14 +16,6 @@ interface TrailerItem {
 
 const italianTrailers: TrailerItem[] = [
   {
-    id: 'music-video-inno-50',
-    title: '🎵 Da Bologna a Zurigo — Videoclip Ufficiale (2:25)',
-    badge: '★ Videoclip 50°',
-    poster: `${baseUrl}/videos/swarm/da_bologna_a_zurigo_mv_poster.jpg`,
-    youtubeId: 'J2iB3hRf-f8',
-    youtubeUrl: 'https://youtu.be/J2iB3hRf-f8',
-  },
-  {
     id: 'interleaved-it',
     title: "Director's Cut Alternato (70s)",
     badge: '★ Consigliato',
@@ -79,6 +71,16 @@ const italianTrailers: TrailerItem[] = [
   },
   // Archived (4/10): riccardo_birthday_00vino_it.mp4 kept in repo, unlisted from /trailers
 ];
+
+const officialMusicVideo: TrailerItem = {
+  id: 'music-video-inno-50',
+  title: '🎵 Da Bologna a Zurigo — Videoclip Ufficiale 50° (2:25)',
+  badge: '★ Final Cut • 1080p',
+  poster: `${baseUrl}/videos/swarm/da_bologna_a_zurigo_mv_poster.jpg`,
+  youtubeId: 'dqjTOBHSTP4',
+  youtubeUrl: 'https://youtu.be/dqjTOBHSTP4',
+};
+const officialMusicVideoYtmUrl = 'https://music.youtube.com/watch?v=dqjTOBHSTP4';
 
 const italianShorts: TrailerItem[] = [
   {
@@ -209,6 +211,52 @@ const englishTrailers: TrailerItem[] = [
               </div>
             </article>
           ))}
+        </div>
+
+        <!-- OFFICIAL MUSIC VIDEO SUBROW (BELOW BIRTHDAY TRAILERS) -->
+        <div class="shorts-subrow">
+          <h3 class="shorts-heading">
+            <span lang-it>🎵 Videoclip Ufficiale dell'Inno del 50° (YouTube &amp; YouTube Music)</span>
+            <span lang-en>🎵 Official 50th Birthday Music Video (YouTube &amp; YouTube Music)</span>
+          </h3>
+          <div class="netflix-grid">
+            <article
+              class="nf-card"
+              role="button"
+              tabindex="0"
+              data-src=""
+              data-poster={officialMusicVideo.poster || ''}
+              data-title={officialMusicVideo.title}
+              data-yt-id={officialMusicVideo.youtubeId || ''}
+              data-yt-url={officialMusicVideo.youtubeUrl || ''}
+              aria-label={officialMusicVideo.title}
+            >
+              <div class="nf-thumb">
+                <img src={officialMusicVideo.poster} alt={officialMusicVideo.title} class="nf-card-video" loading="lazy" />
+                {officialMusicVideo.badge && <span class="nf-corner-badge">{officialMusicVideo.badge}</span>}
+                <div class="nf-play-badge" aria-hidden="true">▶</div>
+              </div>
+              <div class="nf-card-foot">
+                <h4 class="nf-card-title">{officialMusicVideo.title}</h4>
+                <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                  <a
+                    href={officialMusicVideo.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yt-chip"
+                    title="Apri su YouTube"
+                  >▶ YT</a>
+                  <a
+                    href={officialMusicVideoYtmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="yt-chip"
+                    title="Ascolta su YouTube Music"
+                  >🎵 YTM</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <div class="shorts-subrow">

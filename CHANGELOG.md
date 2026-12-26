@@ -1,5 +1,11 @@
 # Changelog 📝✨
 
+## [1.5.2] - 2026-12-26
+### Changed 🎬🎵
+- **Videoclip Ufficiale 50° — Final Director's Cut (`v6`) su YouTube (`https://youtu.be/dqjTOBHSTP4`) e YouTube Music (`https://music.youtube.com/watch?v=dqjTOBHSTP4`)**:
+  - Posizionato su `/trailers` (`src/pages/trailers.astro`) in una sezione dedicata **sotto** ai trailer del compleanno (con chip `▶ YT` e `🎵 YTM`), lasciando in cima il *Director's Cut Alternato* e *Fendinebbia Palladiano*.
+  - Aggiornato anche il pannello Videoclip Ufficiale su `/karaoke` (`src/pages/karaoke.astro`) con link diretto sia a YouTube che a YouTube Music.
+
 ## [1.5.1] - 2026-12-26
 ### Added 🎬🎤
 - **Videoclip Ufficiale 50° (`Da Bologna a Zurigo`, Director's Cut v4) su YouTube (`https://youtu.be/J2iB3hRf-f8`) & integrato nel sito**:

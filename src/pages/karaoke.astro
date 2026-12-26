@@ -8,8 +8,9 @@ const coverUrl = `${baseUrl}/audio/inno_50_palladiano_cover.jpg`;
 const lrcUrl = `${baseUrl}${KARAOKE_SONG.lrcPath}`;
 const srtUrl = `${baseUrl}${KARAOKE_SONG.srtPath}`;
 const txtUrl = `${baseUrl}${KARAOKE_SONG.txtPath}`;
-const mvYoutubeId = 'J2iB3hRf-f8';
+const mvYoutubeId = 'dqjTOBHSTP4';
 const mvYoutubeUrl = `https://youtu.be/${mvYoutubeId}`;
+const mvYtMusicUrl = `https://music.youtube.com/watch?v=${mvYoutubeId}`;
 const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
 ---
 
@@ -53,6 +54,16 @@ const sectionJumps = KARAOKE_LINES.filter((l) => l.section);
             >
               <span>▶</span>
               <span>YouTube</span>
+            </a>
+            <a
+              href={mvYtMusicUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="k-action-btn k-action-yt"
+              title="Ascolta su YouTube Music"
+            >
+              <span>🎵</span>
+              <span>YT Music</span>
             </a>
             <button type="button" class="k-action-btn" id="btnPartyMode">
               <span>📺</span>
