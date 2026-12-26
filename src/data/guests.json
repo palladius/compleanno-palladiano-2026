@@ -1,7 +1,7 @@
 {
   "summary": {
-    "confirmed_heads": 53,
-    "confirmed_cards": 34,
+    "confirmed_heads": 54,
+    "confirmed_cards": 35,
     "plus_ones_total": 19,
     "maybe_form_heads": 6,
     "maybe_form_cards": 5,
@@ -777,6 +777,26 @@
         "toscana",
         "carpooling"
       ],
+      "goliardia_url": ""
+    },
+    {
+      "id": "guest-46",
+      "name": "Daniel R.",
+      "nickname": "",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Omegna It",
+      "region": "Omegna It",
+      "group": "",
+      "role_badge": "",
+      "music_note": "",
+      "hashtags": [],
       "goliardia_url": ""
     }
   ],
