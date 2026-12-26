@@ -30,8 +30,11 @@ def load_env_var(name: str, default: str = "") -> str:
 
 
 def fetch_from_sheet(sheet_id: str) -> dict | None:
-    gws_bin = shutil.which("gws") or "/home/linuxbrew/.linuxbrew/bin/gws"
-    if not sheet_id or not Path(gws_bin).exists():
+    gws_bin = (
+        shutil.which("gws")
+        or next((p for p in ("/opt/homebrew/bin/gws", "/home/linuxbrew/.linuxbrew/bin/gws", "/usr/local/bin/gws") if Path(p).exists()), "")
+    )
+    if not sheet_id or not gws_bin:
         return None
     env = os.environ.copy()
     env.setdefault("GOOGLE_WORKSPACE_CLI_CONFIG_DIR", str(Path.home() / ".config" / "gws-palladiusbonton"))
