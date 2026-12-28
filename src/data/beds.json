@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-28",
   "summary": {
     "total_rooms": 18,
-    "total_capacity": 72,
+    "total_capacity": 60,
     "confirmed_beds": 26,
-    "maybe_beds": 2,
-    "allocated_beds": 28,
-    "dec28_guests": 5,
-    "dec29_guests": 28,
+    "maybe_beds": 0,
+    "allocated_beds": 26,
+    "dec28_guests": 9,
+    "dec29_guests": 26,
     "structures": [
       {
         "name": "Ristorante Ai Dossi",
         "rooms_count": 12,
         "capacity": 32,
-        "occupied": 20,
+        "occupied": 18,
         "confirmed": 18,
-        "maybe": 2
+        "maybe": 0
       },
       {
         "name": "B&B 1 • Filo",
@@ -28,7 +28,7 @@
       {
         "name": "B&B 2 • Tenuta Garusola",
         "rooms_count": 2,
-        "capacity": 24,
+        "capacity": 12,
         "occupied": 8,
         "confirmed": 8,
         "maybe": 0
@@ -98,17 +98,15 @@
     {
       "id": "DOSSI-T2",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 2 (2+1 Di Fronte) • Irene G. (La Flaca — In forse)",
+      "room_name": "Tripla 2 (2+1 Di Fronte) • Irene G. (La Flaca)",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
-      "compact_label": "Irene G. (?)",
-      "stay_notes": [
-        "in forse 1 notte"
-      ],
+      "compact_label": "Irene G.",
+      "stay_notes": [],
       "capacity": 4,
       "occupied": 1,
-      "status": "maybe",
-      "status_label": "🟡 IN FORSE",
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
@@ -127,31 +125,20 @@
     {
       "id": "DOSSI-T3",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Tripla 3 (2+1 Di Fronte) • Daniel R. (In forse)",
+      "room_name": "Tripla 3 (2+1 Di Fronte) • Disponibile",
       "room_type": "Tripla 2+1 (1 Matr + 1 Sing)",
       "short_type": "Tripla (4)",
-      "compact_label": "Daniel R. (?)",
-      "stay_notes": [
-        "in forse 1 notte"
-      ],
+      "compact_label": "",
+      "stay_notes": [],
       "capacity": 4,
-      "occupied": 1,
-      "status": "maybe",
-      "status_label": "🟡 IN FORSE",
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": [
-        {
-          "display_name": "Daniel R.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        }
-      ]
+      "occupants": []
     },
     {
       "id": "DOSSI-T4",
@@ -391,29 +378,20 @@
     {
       "id": "DOSSI-P3",
       "structure": "Ristorante Ai Dossi",
-      "room_name": "Piazza e Mezzo 3 (Di Fronte) • Simone P.",
+      "room_name": "Piazza e Mezzo 3 (Di Fronte) • Disponibile",
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
-      "compact_label": "Simone P.",
+      "compact_label": "",
       "stay_notes": [],
       "capacity": 2,
-      "occupied": 1,
-      "status": "confirmed",
-      "status_label": "🟢 CONFERMATO",
+      "occupied": 0,
+      "status": "free",
+      "status_label": "⚪ LIBERA",
       "check_in": "2026-12-29",
       "check_out": "2026-12-30",
       "nights": 1,
       "has_early_arrival": false,
-      "occupants": [
-        {
-          "display_name": "Simone P.",
-          "nickname": "",
-          "check_in": "2026-12-29",
-          "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
-        }
-      ]
+      "occupants": []
     },
     {
       "id": "DOSSI-P4",
@@ -506,48 +484,49 @@
       "short_type": "Quadrupla (4)",
       "compact_label": "Nicola+3",
       "stay_notes": [
+        "dal 27",
         "spostati da Jasmin alla Garusola"
       ],
       "capacity": 4,
       "occupied": 4,
       "status": "confirmed",
       "status_label": "🟢 CONFERMATO",
-      "check_in": "2026-12-29",
+      "check_in": "2026-12-27",
       "check_out": "2026-12-30",
-      "nights": 1,
-      "has_early_arrival": false,
+      "nights": 3,
+      "has_early_arrival": true,
       "occupants": [
         {
           "display_name": "Nicola G.",
           "nickname": "",
-          "check_in": "2026-12-29",
+          "check_in": "2026-12-27",
           "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
+          "nights": 3,
+          "stay_label": "dal 27"
         },
         {
           "display_name": "Familiare N.",
           "nickname": "",
-          "check_in": "2026-12-29",
+          "check_in": "2026-12-27",
           "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
+          "nights": 3,
+          "stay_label": "dal 27"
         },
         {
           "display_name": "Familiare N.",
           "nickname": "",
-          "check_in": "2026-12-29",
+          "check_in": "2026-12-27",
           "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
+          "nights": 3,
+          "stay_label": "dal 27"
         },
         {
           "display_name": "Familiare N.",
           "nickname": "",
-          "check_in": "2026-12-29",
+          "check_in": "2026-12-27",
           "check_out": "2026-12-30",
-          "nights": 1,
-          "stay_label": ""
+          "nights": 3,
+          "stay_label": "dal 27"
         }
       ]
     },
@@ -561,7 +540,7 @@
       "stay_notes": [
         "spostati da Jasmin alla Garusola"
       ],
-      "capacity": 20,
+      "capacity": 8,
       "occupied": 4,
       "status": "confirmed",
       "status_label": "🟢 CONFERMATO",

@@ -273,4 +273,71 @@ def test_build_guests_data_naser_labs_missilis_and_goliardia_url():
     assert "Matteo Toffol" not in str(res)
 
 
+def test_family_3_plus_counts_real_party_size():
+    rows = [
+        {
+            "Nome e Cognome": "Paolo Test",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "3 o piu (Famiglia / Bambini)",
+            "Nomi degli eventuali accompagnatori (+1 e/o figli)": "Diana T.\nSofia T. 10\nPatricia T. 8",
+            "Servono posti letto? Se si', quanti?": "4",
+            "Da dove vieni/viaggi?": "Oberbuchsiten, CH",
+        }
+    ]
+    data = crunch_data(rows)
+    guests = build_guests_data(rows)
+    assert data["confirmed"] == 4
+    assert guests["confirmed"][0]["party_size"] == 4
+    assert guests["confirmed"][0]["plus_ones"] == 3
+
+
+def test_dietary_filters_declined_and_placeholders_but_keeps_mixed_notes():
+    rows = [
+        {
+            "Nome e Cognome": "Antonella T.",
+            "Ci sarai martedi 29 Dicembre 2026?": "Purtroppo non riesco a venire 😢",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "0",
+            "Intolleranze alimentari, allergie o diete particolari": "Celiaca!",
+        },
+        {
+            "Nome e Cognome": "Marco B.",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "2 (Io + 1)",
+            "Intolleranze alimentari, allergie o diete particolari": "Sara non mangia carne ( ma selvaggina e pesce si) io nessuna",
+        },
+        {
+            "Nome e Cognome": "Vicky A.",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Intolleranze alimentari, allergie o diete particolari": "-",
+        },
+        {
+            "Nome e Cognome": "Erin L.",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Intolleranze alimentari, allergie o diete particolari": "none",
+        },
+    ]
+    data = crunch_data(rows)
+    assert data["rompicoglioni"] == 1
+    assert data["dietary_breakdown"]["celiaci"] == 0
+    assert data["dietary_breakdown"]["altro"] == 1
+
+
+def test_il_dave_form_row_deduplicates_verbal():
+    rows = [
+        {
+            "Nome e Cognome": "IL DAVE",
+            "Ci sarai martedi 29 Dicembre 2026?": "Si, ci saro assolutamente! 🎉",
+            "Quante persone sarete in totale (tu + accompagnatori)?": "1 (Solo io)",
+            "Da dove vieni/viaggi?": "Argenta",
+        }
+    ]
+    res = build_guests_data(rows)
+    assert len(res["confirmed"]) == 1
+    assert res["confirmed"][0]["nickname"] == "IL Dave"
+    assert not any(v["nickname"] == "IL Dave" for v in res["maybe_verbal"])
+
+
+
 

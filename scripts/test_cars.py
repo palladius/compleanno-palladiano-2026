@@ -16,7 +16,7 @@ FULL_SURNAMES = [
     "Carlesso", "Pizzorni", "Patrignani", "Degli Angeli", "Tacchini", "Marchigiani",
     "Guernelli", "Bullini", "Mattei", "Verrecchia", "Besana",
     "Ferroni", "Fregoso", "Moser", "Anreiter", "Pentimalli", "Campana",
-    "Guarino", "Della Casa", "Rabaioli", "Giordani", "Pachera", "Checcoli",
+    "Guarino", "Della Casa", "Rabaioli", "Giordani", "Pachera", "Checcoli", "Guglielmi",
 ]
 # "Zurigo · Riccardo C. · 1 libero"  |  "Torino · Dario V. · pieno"
 NAME_RE = re.compile(r"^[^·]+ · [^·]+ · (\d+ liber[oi]|pieno)$")

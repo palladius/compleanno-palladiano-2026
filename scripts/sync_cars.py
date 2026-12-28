@@ -158,6 +158,13 @@ HUB_META: dict[str, dict] = {
         "coordinates": [44.1025, 9.8241],
         "emoji": "🚗",
     },
+    "Campobasso": {
+        "id": "campobasso-molise",
+        "city": "Campobasso",
+        "region": "Molise",
+        "coordinates": [41.5603, 14.6627],
+        "emoji": "🚗",
+    },
 }
 
 # Parole italiane comuni / toponimi che non vanno MAI trattati come "Nome Cognome" da abbreviare
@@ -173,6 +180,7 @@ NON_NAME_WORDS = {
     "lungo", "direttrice", "potrebbe", "scroccare", "circa", "ore", "pieno", "lord",
     "da", "di", "del", "della", "dei", "degli", "in", "con", "per", "che", "all",
     "alle", "al", "lo", "la", "il", "un", "una", "su", "si", "no", "e", "o", "a",
+    "campobasso", "molise", "pomeriggio", "cane", "andata", "piena", "spezia", "arrivati",
 }
 
 DEFAULT_ANON_MAP: dict[str, str] = {
@@ -332,6 +340,8 @@ def short_origin(raw_origin: str) -> str:
         return "Villafranca (VR)"
     if "la spezia" in ol or "spezia" in ol:
         return "La Spezia"
+    if "campobasso" in ol:
+        return "Campobasso"
     if "parma" in ol or "piacenza" in ol:
         return "Torino / Parma" if "torino" in ol else "Parma"
     # Togli eventuali parentesi finali
@@ -360,6 +370,8 @@ def resolve_hub(raw_origin: str) -> tuple[str, dict]:
         return "Verona", HUB_META["Verona"]
     if "la spezia" in ol or "spezia" in ol:
         return "La Spezia", HUB_META["La Spezia"]
+    if "campobasso" in ol:
+        return "Campobasso", HUB_META["Campobasso"]
     if "parma" in ol or "piacenza" in ol:
         return "Parma", HUB_META["Parma"]
     loc, coords = resolve_location(raw_origin)

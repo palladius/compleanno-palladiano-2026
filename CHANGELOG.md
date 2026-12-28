@@ -1,5 +1,20 @@
 # Changelog 📝✨
 
+## [1.5.3] - 2026-12-28
+### Changed & Fixed 🚗🛏️🍽️
+- **Forfait e nuovi RSVP sincronizzati (`src/data/rsvp_deltas.csv`, `src/data/invitati.csv`, `src/data/nicknames.csv`, `src/data/fomo.json`, `src/data/guests.json`)**:
+  - Registrati i 3 forfait dal Form via delta ledger (senza toccare Sheet 1): `Simone P.` (febbre), `Daniel R.` (treni/rientro 15:30 del 30/12) e `Laura S. G.` / `Lalla Gherardi` (malessere, `-1` no carne).
+  - Aggiornato `invitati.csv` con i forfait WA (`Pier Paolo M.`, `Soumaya`, `Simone P.`, `Valentina F.`, `Daniel R.`) e la conferma di `Marco B. (Pota) + Sara` da Bologna.
+  - Sincronizzati i nuovi RSVP Form del 26–28/12: `IL DAVE` (deduplicato tramite `nicknames.csv`), `Enrico C. +1` (Bologna, allergia nocciole) e `Marco B. + Sara` (Bologna, Sara no carne ma selvaggina e pesce sì).
+- **Fix `scripts/crunch_csv.py` + nuovi test (`scripts/test_crunch_csv.py`)**:
+  - Parsing corretto di `"3 o piu (Famiglia / Bambini)"` (`Paolo P.` e `Nicola G.` conteggiati 4 invece di 3).
+  - Filtro diete applicato solo a confermati/forse (scartando declinati come `Antonella T.` celiaca -> `celiaci: 0` e placeholder `-`/`no`/`none`), preservando note miste come quella di `Sara`.
+- **Camere (`src/data/beds.json`) & test (`scripts/letti.py`)**:
+  - Promossa `Irene G. (La Flaca)` in `DOSSI-T2` a confermata; liberate `DOSSI-T3` (ex `Daniel R.`) e `DOSSI-P3` (ex `Simone P.`); aggiornato `Nicola G.` (`27→30`) e capienza reale Tenuta Garusola (`12`).
+  - Riallineato `Erin` in `DOSSI-P2` in `DEFAULT_ROOMS` (`scripts/letti.py`) così `scripts/test_letti.py` è 100% verde.
+- **Foglio condiviso Macchine (`1jr_2bvt...`) + sync (`scripts/sync_cars.py`, `src/data/cars.json`, `src/data/macchine.csv`, `scripts/test_cars.py`)**:
+  - Rimossa `Pachera | Verona`, aggiunta `Auto 11` (`Luca Fr.`, La Spezia → Ai Dossi → Milano), confermata `Auto 9` (`Luca Fe.` in auto), aggiornata `Auto 6` (`Spadino` da solo), completata `Auto 12` (`Nicola G.` da Campobasso, aggiunto hub `Campobasso` e anonimizzazione `Nicola Guglielmi`).
+
 ## [1.5.2] - 2026-12-26
 ### Changed 🎬🎵
 - **Videoclip Ufficiale 50° — Final Director's Cut (`v6`) su YouTube (`https://youtu.be/dqjTOBHSTP4`) e YouTube Music (`https://music.youtube.com/watch?v=dqjTOBHSTP4`)**:

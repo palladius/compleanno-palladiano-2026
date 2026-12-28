@@ -282,6 +282,35 @@ def apply_rsvp_deltas(rows, deltas_path=DELTAS_FILE):
     return updated_rows
 
 
+def parse_party_size(row, default: int = 0) -> int:
+    """Calcola il numero reale di persone, gestendo '3 o piu (Famiglia / Bambini)'."""
+    people_str = str(row.get("Quante persone sarete in totale (tu + accompagnatori)?", "") or "")
+    match = re.search(r"\d+", people_str)
+    base = int(match.group()) if match else default
+    if "piu" in people_str.lower() or "più" in people_str.lower():
+        companions_raw = str(row.get("Nomi degli eventuali accompagnatori (+1 e/o figli)", "") or "").strip()
+        companions = [c.strip() for c in re.split(r"[\n,;]+", companions_raw) if c.strip()] if companions_raw else []
+        from_plus = 1 + len(companions)
+        beds_str = str(row.get("Servono posti letto? Se si', quanti?", "0") or "0")
+        beds_match = re.search(r"\d+", beds_str)
+        beds_count = int(beds_match.group()) if beds_match else 0
+        return max(base, from_plus, beds_count)
+    return base
+
+
+def _has_real_dietary_restriction(raw_diet: str) -> bool:
+    """Scarta valori vuoti/placeholder ('-', 'no', 'none', 'n/a', 'nessuna...') ma tiene note miste tipo 'Sara non mangia carne ... io nessuna'."""
+    s = str(raw_diet or "").strip().lower()
+    if not s:
+        return False
+    exact_none = {"-", "no", "n/a", "none", "nessuna", "nessuno", "niente", "nessun", "mangiamo di tutto"}
+    if s in exact_none:
+        return False
+    if s.startswith(("mangiamo di tutto", "nessuna", "nessuno", "niente", "nessun")):
+        return False
+    return True
+
+
 def build_guests_data(
     rows,
     mappings_path=MAPPINGS_FILE,
@@ -344,8 +373,7 @@ def build_guests_data(
         city_display = meta.get("city_override") or region or raw_city
 
         people_str = str(row.get("Quante persone sarete in totale (tu + accompagnatori)?", "1"))
-        match = re.search(r"\d+", people_str)
-        people_count = int(match.group()) if match else 1
+        people_count = max(1, parse_party_size(row, default=1))
         extra_people = max(0, people_count - 1)
         is_family = "famiglia" in people_str.lower() or "bambini" in people_str.lower() or extra_people >= 2
         has_maybe_plus = "forse" in people_str.lower() and extra_people == 0
@@ -528,20 +556,21 @@ def crunch_data(rows, mappings_path=MAPPINGS_FILE):
             city_counts[city] += 1
             
         # Get number of people
-        people_str = str(row.get("Quante persone sarete in totale (tu + accompagnatori)?", "0"))
-        match = re.search(r'\d+', people_str)
-        people_count = int(match.group()) if match else 0
+        people_count = parse_party_size(row, default=0)
         
         if "si" in attendance or "sì" in attendance:
             respondents += 1
             confirmed += people_count
             is_confirmed = True
+            is_maybe = False
         elif "forse" in attendance:
             maybe_respondents += 1
             maybe += people_count
             is_confirmed = False
+            is_maybe = True
         else:
             is_confirmed = False
+            is_maybe = False
             
         # Get beds
         beds_str = str(row.get("Servono posti letto? Se si', quanti?", "0"))
@@ -553,9 +582,9 @@ def crunch_data(rows, mappings_path=MAPPINGS_FILE):
         else:
             maybe_beds += beds_count
         
-        # Dietary restrictions (rompicoglioni)
+        # Dietary restrictions (rompicoglioni) — solo confermati o in forse
         dietary_str = str(row.get("Intolleranze alimentari, allergie o diete particolari", "")).strip().lower()
-        if dietary_str and not any(x in dietary_str for x in ["mangiamo di tutto", "nessuna", "nessuno", "niente", "nessun"]):
+        if (is_confirmed or is_maybe) and _has_real_dietary_restriction(dietary_str):
             rompicoglioni += 1
             if "celiac" in dietary_str:
                 dietary_breakdown["celiaci"] += 1
