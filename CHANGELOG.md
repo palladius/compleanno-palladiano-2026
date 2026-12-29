@@ -1,5 +1,14 @@
 # Changelog 📝✨
 
+## [1.5.4] - 2026-12-29
+### Added & Changed 🛏️🚗🎉
+- **Nuove conferme D-Day (`src/data/verbal_guests.csv`, `src/data/invitati.csv`, `src/data/beds.json`, `src/data/guests.json`, `src/data/fomo.json`)**:
+  - Promosso **`Matteo T. (Toffolino) + 1`** a confermato (`+2`, `100%`), assegnata camera **`DOSSI-T3`** (`29→30/12`, 2 posti) ad Ai Dossi e promossa **`Auto 10`** (Villafranca VR) a **`Confermata 2/5` (`3` liberi)** sul foglio condiviso `Macchine` (`src/data/cars.json`, `src/data/macchine.csv`).
+  - Aggiunto **`Davide (Caipirinha)`** da Lissone (MB) (`+1`, `100%`), assegnata camera **`DOSSI-P3`** (`29→30/12`, 1 posto) ad Ai Dossi.
+- **UI & Test (`src/pages/invitati.astro`, `scripts/test_crunch_csv.py`)**:
+  - Abilitata la visualizzazione dei badge `+1` / `plus_ones` anche per le card verbali/chat su `/invitati`.
+  - Aggiornati i test offline di `crunch_csv.py` per `Toffolino + 1` e `Davide (Caipirinha)`.
+
 ## [1.5.3] - 2026-12-28
 ### Changed & Fixed 🚗🛏️🍽️
 - **Forfait e nuovi RSVP sincronizzati (`src/data/rsvp_deltas.csv`, `src/data/invitati.csv`, `src/data/nicknames.csv`, `src/data/fomo.json`, `src/data/guests.json`)**:

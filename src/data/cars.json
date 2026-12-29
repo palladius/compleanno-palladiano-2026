@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "sheet_url": "https://docs.google.com/spreadsheets/d/1jr_2bvt4lvjW5qdLK1gQ7v4n_Meraqy3Hl1ZLJ8E15U/edit",
   "venue": {
     "name": "Albergo Ristorante Ai Dossi",
@@ -13,11 +13,11 @@
   },
   "summary": {
     "total_cars": 12,
-    "confirmed_cars": 11,
-    "maybe_cars": 1,
+    "confirmed_cars": 12,
+    "maybe_cars": 0,
     "cities_count": 10,
-    "total_occupied": 27,
-    "total_free_seats": 30
+    "total_occupied": 28,
+    "total_free_seats": 29
   },
   "rides": [
     {
@@ -316,31 +316,31 @@
         10.9916
       ],
       "cars_count": 1,
-      "people_count": 1,
-      "free_seats_count": 4,
-      "status": "maybe",
-      "status_label_it": "In forse (1 pax, 4 liberi)",
-      "status_label_en": "Maybe (1 pax, 4 free)",
-      "color": "yellow",
+      "people_count": 2,
+      "free_seats_count": 3,
+      "status": "confirmed",
+      "status_label_it": "Confermata (2 pax, 3 liberi)",
+      "status_label_en": "Confirmed (2 pax, 3 free)",
+      "color": "green",
       "driver_or_group": "Toffol",
-      "hover_text": "Verona: 1 auto (1 pax, 4 liberi) 🟡🚗",
-      "hover_text_en": "Verona: 1 cars (1 pax, 4 free) 🟡🚗",
-      "details_it": "Toffol (1/5)",
-      "details_en": "Toffol (1/5)",
+      "hover_text": "Verona: 1 auto (2 pax, 3 liberi) 🟢🚗",
+      "hover_text_en": "Verona: 1 cars (2 pax, 3 free) 🟢🚗",
+      "details_it": "Toffol (2/5)",
+      "details_en": "Toffol (2/5)",
       "cars": [
         {
-          "name": "Villafranca (VR) · Toffol · 4 liberi",
+          "name": "Villafranca (VR) · Toffol · 3 liberi",
           "driver": "Toffol",
           "origin": "Villafranca (VR)",
           "origin_full": "Villafranca (VR)",
-          "status": "maybe",
-          "tag": "🟡 In Forse · 1/5",
+          "status": "confirmed",
+          "tag": "🟢 Confermata · 2/5",
           "capacity": 5,
-          "occupied": 1,
-          "free_seats": 4,
-          "seats_estimate": "1/5 (4 liberi)",
-          "note_it": "Toffol M. — viene in serata.",
-          "note_en": "Toffol M. — viene in serata."
+          "occupied": 2,
+          "free_seats": 3,
+          "seats_estimate": "2/5 (3 liberi)",
+          "note_it": "Toffolino + compagna (confermati, dormono ad Ai Dossi). 3 posti liberi.",
+          "note_en": "Toffolino + compagna (confermati, dormono ad Ai Dossi). 3 posti liberi."
         }
       ]
     },

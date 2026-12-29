@@ -260,8 +260,13 @@ def test_build_guests_data_naser_labs_missilis_and_goliardia_url():
     assert not any(v["nickname"] == "Bicio P." for v in res["maybe_verbal"])
 
     toffolino = next(v for v in res["maybe_verbal"] if v["nickname"] == "Toffolino")
-    assert toffolino["name"] == "Matteo T."
-    assert toffolino["prob"] == "50%"
+    assert toffolino["name"] == "Matteo T. + 1"
+    assert toffolino["prob"] == "100%"
+    assert toffolino["party_size"] == 2
+
+    davide_c = next(v for v in res["maybe_verbal"] if v["nickname"] == "Caipirinha")
+    assert davide_c["name"] == "Davide"
+    assert davide_c["prob"] == "100%"
 
     assert "Guernelli" not in str(res)
     assert "Guarino" not in str(res)

@@ -5,8 +5,8 @@
     "plus_ones_total": 23,
     "maybe_form_heads": 4,
     "maybe_form_cards": 3,
-    "maybe_verbal_cards": 6,
-    "total_maybe_heads": 10,
+    "maybe_verbal_cards": 7,
+    "total_maybe_heads": 12,
     "total_seats": 100
   },
   "confirmed": [
@@ -1033,27 +1033,54 @@
     },
     {
       "id": "verbal-9",
-      "name": "Matteo T.",
+      "name": "Matteo T. + 1",
       "nickname": "Toffolino",
       "status": "maybe_verbal",
-      "source": "WhatsApp 💬 (cena 29)",
+      "source": "WhatsApp 💬 (confermato +1 & MAT 29/12)",
+      "party_size": 2,
+      "plus_ones": 1,
+      "is_family": false,
+      "plus_label_it": "+1",
+      "plus_label_en": "+1",
+      "partner_friend": "",
+      "city": "Villafranca (VR) / Svizzera 🇨🇭",
+      "region": "Svizzera",
+      "group": "Amici",
+      "role_badge": "",
+      "music_note": "",
+      "emoji": "✅",
+      "hashtags": [
+        "amici",
+        "svizzera",
+        "verona"
+      ],
+      "prob": "100%",
+      "goliardia_url": ""
+    },
+    {
+      "id": "verbal-12",
+      "name": "Davide",
+      "nickname": "Caipirinha",
+      "status": "maybe_verbal",
+      "source": "WhatsApp 💬 (confermato + letto 29/12)",
       "party_size": 1,
       "plus_ones": 0,
       "is_family": false,
       "plus_label_it": "",
       "plus_label_en": "",
       "partner_friend": "",
-      "city": "Svizzera 🇨🇭",
-      "region": "Svizzera",
+      "city": "Lissone (MB)",
+      "region": "Lissone (Mb)",
       "group": "Amici",
       "role_badge": "",
       "music_note": "",
-      "emoji": "⏳",
+      "emoji": "✅",
       "hashtags": [
         "amici",
-        "svizzera"
+        "milano",
+        "brianza"
       ],
-      "prob": "50%",
+      "prob": "100%",
       "goliardia_url": ""
     }
   ]
