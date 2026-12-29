@@ -1,13 +1,13 @@
 {
   "updated_at": "2026-12-29",
   "summary": {
-    "total_rooms": 18,
+    "total_rooms": 19,
     "total_capacity": 60,
-    "confirmed_beds": 29,
+    "confirmed_beds": 31,
     "maybe_beds": 0,
-    "allocated_beds": 29,
+    "allocated_beds": 31,
     "dec28_guests": 9,
-    "dec29_guests": 29,
+    "dec29_guests": 31,
     "structures": [
       {
         "name": "Ristorante Ai Dossi",
@@ -27,10 +27,10 @@
       },
       {
         "name": "B&B 2 • Tenuta Garusola",
-        "rooms_count": 2,
+        "rooms_count": 3,
         "capacity": 12,
-        "occupied": 8,
-        "confirmed": 8,
+        "occupied": 10,
+        "confirmed": 10,
         "maybe": 0
       },
       {
@@ -399,7 +399,9 @@
       "room_type": "1 Piazza e Mezzo (1-2)",
       "short_type": "Piazza e Mezzo (2)",
       "compact_label": "Davide",
-      "stay_notes": [],
+      "stay_notes": [
+        "singola bagno in comune"
+      ],
       "capacity": 2,
       "occupied": 1,
       "status": "confirmed",
@@ -566,7 +568,7 @@
       "stay_notes": [
         "spostati da Jasmin alla Garusola"
       ],
-      "capacity": 8,
+      "capacity": 6,
       "occupied": 4,
       "status": "confirmed",
       "status_label": "🟢 CONFERMATO",
@@ -601,6 +603,43 @@
         },
         {
           "display_name": "Patricia P.",
+          "nickname": "",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        }
+      ]
+    },
+    {
+      "id": "BNB2-D1",
+      "structure": "B&B 2 • Tenuta Garusola",
+      "room_name": "Doppia 1 • Riccardo B. (Ridge) + 1",
+      "room_type": "Matrimoniale (2)",
+      "short_type": "Matrimoniale (2)",
+      "compact_label": "Riccardo B.+1",
+      "stay_notes": [
+        "Tenuta Garusola"
+      ],
+      "capacity": 2,
+      "occupied": 2,
+      "status": "confirmed",
+      "status_label": "🟢 CONFERMATO",
+      "check_in": "2026-12-29",
+      "check_out": "2026-12-30",
+      "nights": 1,
+      "has_early_arrival": false,
+      "occupants": [
+        {
+          "display_name": "Riccardo B.",
+          "nickname": "Ridge",
+          "check_in": "2026-12-29",
+          "check_out": "2026-12-30",
+          "nights": 1,
+          "stay_label": ""
+        },
+        {
+          "display_name": "Alice",
           "nickname": "",
           "check_in": "2026-12-29",
           "check_out": "2026-12-30",

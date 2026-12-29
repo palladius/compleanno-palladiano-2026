@@ -1,5 +1,10 @@
 # Changelog 📝✨
 
+## [1.5.5] - 2026-12-29
+### Changed 🛏️🔄
+- **Pernottamenti finali D-Day (`src/data/beds.json`):** aggiunta camera **`BNB2-D1`** in Tenuta Garusola per **`Riccardo B. (Ridge) + 1`** (`31` letti confermati totali: `21` Ai Dossi + `10` Garusola) e nota Jasmin su `DOSSI-P3` (`Davide Caipirinha`, singola bagno in comune).
+- **Resync finale D-Day** di Form e foglio condiviso `Macchine`.
+
 ## [1.5.4] - 2026-12-29
 ### Added & Changed 🛏️🚗🎉
 - **Nuove conferme D-Day (`src/data/verbal_guests.csv`, `src/data/invitati.csv`, `src/data/beds.json`, `src/data/guests.json`, `src/data/fomo.json`)**:
