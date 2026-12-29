@@ -1,10 +1,10 @@
 {
   "summary": {
-    "confirmed_heads": 59,
-    "confirmed_cards": 36,
+    "confirmed_heads": 60,
+    "confirmed_cards": 37,
     "plus_ones_total": 23,
-    "maybe_form_heads": 4,
-    "maybe_form_cards": 3,
+    "maybe_form_heads": 3,
+    "maybe_form_cards": 2,
     "maybe_verbal_cards": 7,
     "total_maybe_heads": 12,
     "total_seats": 100
@@ -392,6 +392,30 @@
         "modena"
       ],
       "goliardia_url": ""
+    },
+    {
+      "id": "guest-19",
+      "name": "Maurizio G.",
+      "nickname": "Fraffo",
+      "status": "confirmed",
+      "source": "form",
+      "party_size": 1,
+      "plus_ones": 0,
+      "is_family": false,
+      "plus_label_it": "",
+      "plus_label_en": "",
+      "partner_friend": "",
+      "city": "Bologna",
+      "region": "Bologna",
+      "group": "Amici Cretini • Goliardia BO 🍻",
+      "role_badge": "🍻 Amici Cretini",
+      "music_note": "",
+      "hashtags": [
+        "goliardia",
+        "cretini",
+        "bologna"
+      ],
+      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Fraffo"
     },
     {
       "id": "guest-21",
@@ -856,30 +880,6 @@
       "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Naser"
     },
     {
-      "id": "guest-19",
-      "name": "Maurizio G.",
-      "nickname": "Fraffo",
-      "status": "maybe",
-      "source": "form",
-      "party_size": 1,
-      "plus_ones": 0,
-      "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
-      "partner_friend": "",
-      "city": "Bologna",
-      "region": "Bologna",
-      "group": "Amici Cretini • Goliardia BO 🍻",
-      "role_badge": "🍻 Amici Cretini",
-      "music_note": "",
-      "hashtags": [
-        "goliardia",
-        "cretini",
-        "bologna"
-      ],
-      "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Fraffo"
-    },
-    {
       "id": "guest-29",
       "name": "Vanda L.",
       "nickname": "",
@@ -955,28 +955,29 @@
     },
     {
       "id": "verbal-4",
-      "name": "",
+      "name": "Levriero + 1",
       "nickname": "Levriero",
       "status": "maybe_verbal",
-      "source": "Foto-Annuncio 📸",
-      "party_size": 1,
-      "plus_ones": 0,
+      "source": "WhatsApp 💬 (confermato +1 solo cena 29/12)",
+      "party_size": 2,
+      "plus_ones": 1,
       "is_family": false,
-      "plus_label_it": "",
-      "plus_label_en": "",
+      "plus_label_it": "+1",
+      "plus_label_en": "+1",
       "partner_friend": "",
       "city": "Bologna",
       "region": "Bologna",
       "group": "Amici Cretini • Goliardia BO 🍻",
       "role_badge": "",
       "music_note": "",
-      "emoji": "🍻",
+      "emoji": "✅",
       "hashtags": [
         "goliardia",
         "cretini",
-        "bologna"
+        "bologna",
+        "cena-only"
       ],
-      "prob": "50%",
+      "prob": "100%",
       "goliardia_url": "https://www.goliardia.it/utente.php?nomeutente=Levriero"
     },
     {

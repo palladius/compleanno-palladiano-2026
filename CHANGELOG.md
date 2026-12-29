@@ -1,5 +1,11 @@
 # Changelog 📝✨
 
+## [1.5.6] - 2026-12-29
+### Added & Changed 🍽️🎉
+- **Nuove conferme cena D-Day (`src/data/rsvp_deltas.csv`, `src/data/verbal_guests.csv`, `src/data/invitati.csv`, `src/data/fomo.json`, `src/data/guests.json`):**
+  - Promosso **`Maurizio G. (Fraffo)`** (`maybe` → `confirmed`, `+1` solo cena, `0` letti, WA `14:48`).
+  - Promosso **`Levriero + 1`** (`+2` solo cena, `0` letti, da Bologna, WA `16:58` / comando Ricc `17:07`).
+
 ## [1.5.5] - 2026-12-29
 ### Changed 🛏️🔄
 - **Pernottamenti finali D-Day (`src/data/beds.json`):** aggiunta camera **`BNB2-D1`** in Tenuta Garusola per **`Riccardo B. (Ridge) + 1`** (`31` letti confermati totali: `21` Ai Dossi + `10` Garusola) e nota Jasmin su `DOSSI-P3` (`Davide Caipirinha`, singola bagno in comune).
